@@ -6,9 +6,7 @@
   <title>FriesFriday</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -16,82 +14,124 @@
       min-height: 100svh;
       display: grid;
       place-items: center;
-      background: #ef2b4d;
-    }
-
-    .frietenmenu {
-      position: relative;
-      /* 2048 × 1280: de verhouding van ontwerpen.png */
-      width: min(100vw, 160vh);
-      width: min(100vw, 160svh);
+      background: #ee2f4e;
+      color: #fdffff;
+      font-family: Arial, sans-serif;
     }
 
     .ontwerp {
       display: block;
-      width: 100%;
+      width: min(100vw, 160vh);
+      width: min(100vw, 160svh);
       height: auto;
     }
 
-    .editie {
-      position: absolute;
-      left: var(--links);
-      top: var(--boven);
-      width: var(--breedte);
-      height: var(--hoogte);
-      min-width: 24px;
-      min-height: 24px;
-      border-radius: 6px;
-      cursor: pointer;
+    .nummer {
+      fill: currentColor;
+      font-size: 70px;
+      font-weight: 700;
+    }
+
+    .friet {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 10px;
+    }
+
+    .klikzone {
+      fill: transparent;
+      rx: 12px;
+    }
+
+    .ontwerp a { cursor: pointer; }
+
+    .ontwerp a:focus-visible .klikzone {
+      fill: rgb(255 255 255 / 15%);
+      stroke: currentColor;
+      stroke-width: 6px;
     }
 
     @media (hover: hover) {
-      .editie:hover {
-        background: rgb(255 255 255 / 14%);
+      .ontwerp a:hover .klikzone {
+        fill: rgb(255 255 255 / 12%);
       }
-    }
-
-    .editie:focus-visible {
-      outline: 3px solid white;
-      outline-offset: -3px;
-      background: rgb(255 255 255 / 14%);
     }
   </style>
 </head>
-
 <body>
   <main>
-    <nav class="frietenmenu" aria-label="FriesFriday-edities">
-      <img
-        class="ontwerp"
-        src="ontwerpen.png"
-        width="2048"
-        height="1280"
-        alt="FriesFriday"
-      >
+    <nav aria-label="FriesFriday-edities">
+      <svg class="ontwerp" viewBox="0 0 2048 1280"
+           xmlns="http://www.w3.org/2000/svg">
 
-      <a class="editie" href="./01tekst/"
-         aria-label="01 – Tekst"
-         style="--links: 45.5%; --boven: 11.5%; --breedte: 12.5%; --hoogte: 11.5%;"></a>
+        <defs>
+          <rect id="friet" class="friet"
+                x="-80" y="-13" width="160" height="26"/>
+        </defs>
 
-      <a class="editie" href="./02hetbeeld/"
-         aria-label="02 – Het beeld"
-         style="--links: 72%; --boven: 0%; --breedte: 12%; --hoogte: 12.5%;"></a>
+        <!-- Logo -->
+        <g transform="translate(550 540) skewX(-11)"
+           role="img" aria-label="FriesFriday"
+           fill="currentColor" font-size="154" font-weight="900">
+          <text x="0" y="195" textLength="180" lengthAdjust="spacingAndGlyphs">FR</text>
+          <rect class="friet" x="198" y="7" width="31" height="180"/>
+          <text x="245" y="195" textLength="370" lengthAdjust="spacingAndGlyphs">ESFR</text>
+          <rect class="friet" x="634" y="7" width="31" height="180"/>
+          <text x="682" y="195" textLength="308" lengthAdjust="spacingAndGlyphs">DAY</text>
+        </g>
 
-      <a class="editie" href="./03tweeschermen/"
-         aria-label="03 – Twee schermen"
-         style="--links: 85.5%; --boven: 30%; --breedte: 9%; --hoogte: 18%;"></a>
+        <!-- Klikbare edities -->
+        <a href="./01tekst/" aria-label="01 – Tekst">
+          <rect class="klikzone" x="910" y="119" width="285" height="181"/>
+          <text class="nummer" x="949" y="216">01</text>
+          <use href="#friet" transform="translate(1080 234) rotate(-20)"/>
+        </a>
 
-      <a class="editie" href="./04dehandeling/"
-         aria-label="04 – De handeling"
-         style="--links: 91.5%; --boven: 61%; --breedte: 8.5%; --hoogte: 13%;"></a>
+        <a href="./02hetbeeld/" aria-label="02 – Het beeld">
+          <rect class="klikzone" x="1455" y="0" width="284" height="172"/>
+          <text class="nummer" x="1493" y="102">02</text>
+          <use href="#friet" transform="translate(1642 64) rotate(-55)"/>
+        </a>
 
-      <a class="editie" href="./05scrollistijd/"
-         aria-label="05 – Scroll is tijd"
-         style="--links: 72%; --boven: 76%; --breedte: 11%; --hoogte: 15.5%;"></a>
+        <a href="./03tweeschermen/" aria-label="03 – Twee schermen">
+          <rect class="klikzone" x="1710" y="383" width="241" height="242"/>
+          <text class="nummer" x="1773" y="595">03</text>
+          <use href="#friet" transform="translate(1851 490) rotate(58)"/>
+        </a>
 
-      <a class="editie" href="./06deplaats/"
-         aria-label="06 – De plaats"
-         style="--links: 47%; --boven: 68%; --breedte: 12%; --hoogte: 14%;"></a>
+        <a href="./04dehandeling/" aria-label="04 – De handeling">
+          <rect class="klikzone" x="1790" y="775" width="258" height="208"/>
+          <text class="nummer" x="1894" y="919">04</text>
+          <use href="#friet" transform="translate(2013 866) rotate(44)"/>
+        </a>
+
+        <a href="./05scrollistijd/" aria-label="05 – Scroll is tijd">
+          <rect class="klikzone" x="1450" y="968" width="273" height="203"/>
+          <text class="nummer" x="1495" y="1081">05</text>
+          <use href="#friet" transform="translate(1619 1074) rotate(-55)"/>
+        </a>
+
+        <a href="./06deplaats/" aria-label="06 – De plaats">
+          <rect class="klikzone" x="944" y="852" width="268" height="196"/>
+          <text class="nummer" x="984" y="944">06</text>
+          <use href="#friet" transform="translate(1102 959) rotate(-39)"/>
+        </a>
+
+        <!-- Edities zonder link -->
+        <g aria-hidden="true">
+          <text class="nummer" x="547" y="1116">07</text>
+          <use href="#friet" transform="translate(665 1057) rotate(40)"/>
+
+          <text class="nummer" x="195" y="927">08</text>
+          <use href="#friet" transform="translate(261 971) rotate(-20)"/>
+
+          <text class="nummer" x="55" y="515">09</text>
+          <use href="#friet" transform="translate(40 562) rotate(24)"/>
+
+          <text class="nummer" x="367" y="253">10</text>
+          <use href="#friet" transform="translate(336 275) rotate(57)"/>
+        </g>
+      </svg>
     </nav>
   </main>
 </body>
