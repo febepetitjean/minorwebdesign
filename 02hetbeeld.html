@@ -11,63 +11,53 @@
       background: #000;
     }
 
-    .beeld {
+    #beeldknop {
       position: relative;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      min-height: 100vh;
-      min-height: 100dvh;
-    }
-
-    .achtergrond {
-      position: absolute;
-      inset: 0;
+      display: block;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      pointer-events: none;
-    }
-
-    .zone {
-      position: relative;
+      height: 100vh;
+      height: 100dvh;
       padding: 0;
       border: 0;
-      background: transparent;
+      background: #000;
       cursor: pointer;
     }
 
-    .zone:focus-visible {
+    #beeldknop:focus-visible {
       outline: 2px solid white;
       outline-offset: -4px;
+    }
+
+    #achtergrond {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
   </style>
 </head>
 <body>
-  <main class="beeld" aria-label="Wisselende achtergronden">
-    <img class="achtergrond" src="./WEBDESIGN-13.png" alt="">
-
-    <button class="zone" type="button" data-beeld="13" aria-label="Toon beeld 13"></button>
-    <button class="zone" type="button" data-beeld="14" aria-label="Toon beeld 14"></button>
-    <button class="zone" type="button" data-beeld="15" aria-label="Toon beeld 15"></button>
-    <button class="zone" type="button" data-beeld="16" aria-label="Toon beeld 16"></button>
-    <button class="zone" type="button" data-beeld="17" aria-label="Toon beeld 17"></button>
-  </main>
+  <button id="beeldknop" type="button" aria-label="Toon het volgende beeld">
+    <img id="achtergrond" alt="" draggable="false">
+  </button>
 
   <script>
-    const achtergrond = document.querySelector('.achtergrond');
+    const beeldknop = document.querySelector('#beeldknop');
+    const achtergrond = document.querySelector('#achtergrond');
 
-    for (const zone of document.querySelectorAll('.zone')) {
+    const beelden = [13, 14, 15, 16, 17].map(nummer => {
       const afbeelding = new Image();
-      afbeelding.src = `./WEBDESIGN-${zone.dataset.beeld}.png`;
+      afbeelding.src = `./WEBDESIGN-${nummer}.png`;
+      return afbeelding;
+    });
 
-      function toonBeeld() {
-        achtergrond.src = afbeelding.src;
-      }
+    let huidigBeeld = 0;
+    achtergrond.src = beelden[huidigBeeld].src;
 
-      zone.addEventListener('pointerenter', toonBeeld);
-      zone.addEventListener('focus', toonBeeld);
-      zone.addEventListener('click', toonBeeld);
-    }
+    beeldknop.addEventListener('click', () => {
+      huidigBeeld = (huidigBeeld + 1) % beelden.length;
+      achtergrond.src = beelden[huidigBeeld].src;
+    });
   </script>
 </body>
 </html>
