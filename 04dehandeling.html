@@ -1,1303 +1,338 @@
-
-<!DOCTYPE html>
-<html lang="nl">
+<!doctype html>
+<html lang="nl-BE">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
-<title>FRIES FRIDAY — TIERLIST</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@600;700;800;900&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --pink: #EF2850;
-  --yellow: #FFBE36;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-html,
-body {
-  margin: 0;
-  min-height: 100%;
-  width: 100%;
-}
-
-body {
-  background: var(--pink);
-  color: var(--yellow);
-  font-family: "Jost", sans-serif;
-  font-weight: 800;
-  overflow-x: hidden;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-}
-
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* ==================================
-   TERUGKNOPPEN
-================================== */
-
-.back-home,
-.back-plateau {
-  position: fixed;
-  top: max(20px, env(safe-area-inset-top));
-  left: max(20px, env(safe-area-inset-left));
-  z-index: 50;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 10px 23px;
-  border: none;
-
-  background: var(--yellow);
-  color: var(--pink);
-
-  text-decoration: none;
-  font-size: 16px;
-  font-weight: 900;
-
-  transition: transform .2s ease;
-}
-
-.back-home:hover,
-.back-plateau:hover {
-  transform: translateX(-5px);
-}
-
-/* ==================================
-   DESKTOP — HOOFDINDELING
-================================== */
-
-#ranking {
-  min-height: 100vh;
-  min-height: 100dvh;
-
-  display: grid;
-  grid-template-columns:
-    minmax(155px, 22%)
-    minmax(0, 1fr);
-
-  column-gap: clamp(25px, 5vw, 90px);
-  align-items: center;
-
-  padding: 90px 4vw 35px 0;
-}
-
-/* ==================================
-   CATEGORIEËN LINKS
-================================== */
-
-#tiers {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(9px, 1.5vh, 18px);
-  min-width: 0;
-}
-
-.tier {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.tier-label {
-  width: 100%;
-  min-height: clamp(52px, 7vh, 70px);
-  padding: 5px;
-
-  background: var(--yellow);
-  color: var(--pink);
-  border: none;
-
-  font-size: clamp(18px, 2vw, 31px);
-  font-weight: 900;
-  text-align: center;
-
-  transition:
-    transform .2s ease,
-    box-shadow .2s ease;
-}
-
-.tier-label:hover {
-  transform: translateX(7px);
-}
-
-.tier-items {
-  min-height: 25px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 5px;
-
-  padding: 3px 5px;
-  border-radius: 7px;
-}
-
-/* ==================================
-   LOSSE SNACKS RECHTS
-================================== */
-
-#right-side {
-  min-width: 0;
-  width: 100%;
-  align-self: center;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 15px;
-}
-
-#pool {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  align-items: center;
-  justify-items: center;
-
-  gap: clamp(5px, 1.2vh, 15px) 8px;
-
-  width: 100%;
-  min-height: 300px;
-  padding: 10px;
-
-  border-radius: 8px;
-}
-
-/* ==================================
-   SNACKFOTO'S
-================================== */
-
-.snack {
-  display: block;
-  width: 100%;
-  max-width: 125px;
-  height: clamp(65px, 10vh, 105px);
-
-  object-fit: contain;
-
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
-  -webkit-user-drag: none;
-
-  filter: drop-shadow(
-    4px 6px 4px rgba(0,0,0,.22)
-  );
-
-  transition:
-    transform .2s ease,
-    opacity .2s ease;
-}
-
-.snack:hover {
-  transform: scale(1.12) rotate(-4deg);
-}
-
-.snack:active {
-  cursor: grabbing;
-}
-
-.snack.dragging {
-  opacity: .25;
-}
-
-/* Foto's die al ingedeeld zijn */
-
-.tier-items .snack {
-  width: 65px;
-  height: 55px;
-}
-
-/* ==================================
-   ALS EEN FOTO ONTBREEKT
-================================== */
-
-.snack-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 100%;
-  max-width: 125px;
-  min-height: 65px;
-  padding: 8px;
-
-  background: var(--yellow);
-  color: var(--pink);
-  border-radius: 7px;
-
-  font-size: 13px;
-  text-align: center;
-  line-height: 1.2;
-
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
-}
-
-.tier-items .snack-placeholder {
-  width: 75px;
-  min-height: 45px;
-  font-size: 10px;
-}
-
-/* ==================================
-   SLEEP- EN SELECTIE-EFFECTEN
-================================== */
-
-.drop-active {
-  background: rgba(255,190,54,.15);
-  outline: 2px dashed var(--yellow);
-  outline-offset: -2px;
-}
-
-.selected-snack {
-  outline: 3px solid var(--yellow);
-  outline-offset: 3px;
-  border-radius: 8px;
-
-  transform: scale(1.08);
-}
-
-.tier-label.selected-target {
-  box-shadow: 0 0 0 4px rgba(255,190,54,.35);
-}
-
-.floating {
-  position: fixed;
-  z-index: 9999;
-  pointer-events: none;
-
-  width: 135px;
-  height: 120px;
-  object-fit: contain;
-
-  transform: translate(-50%, -50%);
-
-  filter: drop-shadow(
-    5px 8px 5px rgba(0,0,0,.3)
-  );
-}
-
-.floating-text {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background: var(--yellow);
-  color: var(--pink);
-  border-radius: 8px;
-
-  padding: 10px;
-  font-size: 16px;
-  text-align: center;
-}
-
-/* ==================================
-   RESET
-================================== */
-
-.reset {
-  align-self: flex-start;
-
-  background: transparent;
-  color: var(--yellow);
-  border: 2px solid var(--yellow);
-
-  padding: 9px 18px;
-
-  font-size: 13px;
-  font-weight: 900;
-
-  transition:
-    background .2s ease,
-    color .2s ease;
-}
-
-.reset:hover {
-  background: var(--yellow);
-  color: var(--pink);
-}
-
-/* ==================================
-   PLATEAUSCHERM
-================================== */
-
-#plateau-page {
-  display: none;
-  min-height: 100vh;
-  min-height: 100dvh;
-
-  padding: 35px;
-  text-align: center;
-}
-
-#plateau-page.active {
-  display: block;
-}
-
-#ranking.hidden,
-#home-button.hidden {
-  display: none;
-}
-
-.plateau-title {
-  margin: 75px 0 0;
-
-  font-size: clamp(55px, 9vw, 145px);
-  font-weight: 900;
-  line-height: 1;
-}
-
-.plateau-subtitle {
-  margin: 12px 0 35px;
-  font-size: clamp(16px, 2vw, 28px);
-}
-
-/* Het frituurplateau */
-
-.plateau {
-  width: min(88vw, 950px);
-  min-height: 450px;
-
-  margin: 20px auto;
-  padding: 50px;
-
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  align-content: center;
-  justify-content: center;
-  gap: 8px;
-
-  background: #F5EEDF;
-
-  border: 20px solid #E7E0D1;
-  border-radius: 38px;
-
-  box-shadow:
-    inset 0 0 0 5px #D8D0C1,
-    14px 18px 0 rgba(0,0,0,.15);
-
-  transform: rotate(-1deg);
-}
-
-/* Foto's op plateau */
-
-.plateau-snack {
-  width: clamp(110px, 17vw, 195px);
-  height: 150px;
-
-  object-fit: contain;
-
-  transform: rotate(var(--rotation));
-
-  filter: drop-shadow(
-    5px 9px 5px rgba(0,0,0,.22)
-  );
-
-  transition: transform .25s ease;
-}
-
-.plateau-snack:hover {
-  transform: rotate(0deg) scale(1.15);
-  z-index: 10;
-}
-
-.snack-fallback {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 150px;
-  min-height: 100px;
-  padding: 15px;
-
-  background: var(--yellow);
-  color: var(--pink);
-  border-radius: 12px;
-
-  font-size: 18px;
-  text-align: center;
-
-  transform: rotate(var(--rotation));
-}
-
-.empty {
-  color: var(--pink);
-  font-size: 25px;
-}
-
-/* ==================================
-   TABLET
-================================== */
-
-@media (max-width: 1000px) and (min-width: 701px) {
-
-  #ranking {
-    grid-template-columns:
-      minmax(150px, 24%)
-      minmax(0, 1fr);
-
-    column-gap: 24px;
-    padding: 90px 24px 35px 0;
-  }
-
-  #pool {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .snack {
-    height: clamp(65px, 8vh, 95px);
-  }
-
-  .tier-label {
-    font-size: clamp(17px, 2.2vw, 25px);
-  }
-}
-
-/* ==================================
-   GSM — ANDERE LEZING VAN DE PAGINA
-================================== */
-
-@media (max-width: 700px) {
-
-  #ranking {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-
-    gap: 25px;
-
-    min-height: 100dvh;
-
-    padding:
-      calc(80px + env(safe-area-inset-top))
-      15px
-      calc(45px + env(safe-area-inset-bottom));
-  }
-
-  /* Eerst de snacks */
-
-  #right-side {
-    order: -1;
-    width: 100%;
-    align-self: stretch;
-    gap: 15px;
-  }
-
-  #pool {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-
-    justify-items: center;
-    align-items: center;
-
-    gap: 9px 5px;
-
-    width: 100%;
-    min-height: 0;
-    padding: 10px 0;
-  }
-
-  .snack {
-    width: 100%;
-    max-width: 85px;
-    height: 65px;
-  }
-
-  .snack-placeholder {
-    width: 100%;
-    min-height: 55px;
-    padding: 5px;
-    font-size: 10px;
-  }
-
-  /* Daarna de categorieën */
-
-  #tiers {
-    order: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    width: 100%;
-  }
-
-  .tier {
-    display: grid;
-    grid-template-columns:
-      minmax(115px, 36%)
-      minmax(0, 1fr);
-
-    align-items: center;
-    gap: 12px;
-    min-height: 75px;
-  }
-
-  .tier-label {
-    min-height: 65px;
-    padding: 6px;
-    font-size: clamp(15px, 4vw, 21px);
-  }
-
-  .tier-items {
-    min-height: 65px;
-
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 5px;
-
-    padding: 5px;
-  }
-
-  .tier-items .snack {
-    width: 55px;
-    height: 55px;
-  }
-
-  .tier-items .snack-placeholder {
-    width: 65px;
-    min-height: 45px;
-    font-size: 9px;
-  }
-
-  /* Resetknop */
-
-  .reset {
-    align-self: flex-start;
-    font-size: 12px;
-    padding: 8px 14px;
-  }
-
-  /* Terugknoppen */
-
-  .back-home,
-  .back-plateau {
-    top: calc(15px + env(safe-area-inset-top));
-    left: calc(15px + env(safe-area-inset-left));
-
-    padding: 9px 16px;
-    font-size: 14px;
-  }
-
-  /* Plateau op gsm */
-
-  #plateau-page {
-    padding:
-      calc(80px + env(safe-area-inset-top))
-      15px
-      30px;
-  }
-
-  .plateau-title {
-    margin-top: 25px;
-    font-size: clamp(42px, 12vw, 75px);
-    overflow-wrap: anywhere;
-  }
-
-  .plateau-subtitle {
-    font-size: 15px;
-    margin: 12px 0 25px;
-  }
-
-  .plateau {
-    width: 100%;
-    min-height: 320px;
-
-    padding: 20px 10px;
-    border-width: 12px;
-    border-radius: 25px;
-  }
-
-  .plateau-snack {
-    width: 90px;
-    height: 90px;
-  }
-
-  .snack-fallback {
-    width: 90px;
-    min-height: 70px;
-    font-size: 12px;
-  }
-
-  .floating {
-    width: 90px;
-    height: 90px;
-  }
-}
-
-/* ==================================
-   EXTRA KLEINE GSM
-================================== */
-
-@media (max-width: 380px) {
-
-  #ranking {
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-
-  #pool {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .tier {
-    grid-template-columns:
-      110px
-      minmax(0, 1fr);
-
-    gap: 8px;
-  }
-
-  .tier-label {
-    font-size: 14px;
-  }
-
-  .tier-items .snack {
-    width: 45px;
-    height: 45px;
-  }
-}
-
-/* Minder animaties indien ingesteld */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: .01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<!-- TERUG NAAR STARTPAGINA -->
-
-<a
-  href="index.html"
-  class="back-home"
-  id="home-button"
->
-  ← TERUG
-</a>
-
-<!-- TIERLIST -->
-
-<main id="ranking">
-
-  <div id="tiers"></div>
-
-  <div id="right-side">
-
-    <div
-      id="pool"
-      data-category="pool"
-      aria-label="Nog niet ingedeelde snacks"
-    ></div>
-
-    <button class="reset" id="reset">
-      RESET RANKING
-    </button>
-
-  </div>
-
-</main>
-
-<!-- PLATEAU -->
-
-<section id="plateau-page">
-
-  <button class="back-plateau" id="back">
-    ← TERUG
-  </button>
-
-  <h1 class="plateau-title" id="plateau-title">
-    GODLIKE
-  </h1>
-
-  <p class="plateau-subtitle">
-    JOUW FRITUURPLATEAU
-  </p>
-
-  <div class="plateau" id="plateau"></div>
-
-</section>
-
-<script>
-
-/* ==================================
-   CATEGORIEËN
-================================== */
-
-const categories = [
-  "GODLIKE",
-  "VERY GOOD",
-  "GOOD",
-  "AVERAGE",
-  "MEH",
-  "BAD",
-  "TRASH"
-];
-
-/* ==================================
-   SNACKS
-================================== */
-
-const snacks = [
-  "curryworst",
-  "curryworst speciaal",
-  "frikandel",
-  "viandel",
-  "mexicano",
-  "boulet",
-  "boulet speciaal",
-  "berepoot",
-  "cervela",
-  "kipcorn",
-  "kipnuggets",
-  "chicken fingers",
-  "bitterballen",
-  "kaaskroket",
-  "garnaalkroket",
-  "vleeskroket",
-  "kaassoufflé",
-  "mozzarellasticks",
-  "loempia",
-  "mini-loempia's",
-  "Bicky Burger",
-  "hamburger",
-  "fishstick",
-  "saté",
-  "lucifers"
-];
-
-/* ==================================
-   FOTO BESTANDSNAMEN
-================================== */
-
-function snackImagePath(name) {
-
-  const filename = name
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/['’]/g, "")
-    .replace(/\s+/g, "-");
-
-  return "snacks/" + filename + ".png";
-}
-
-/* ==================================
-   OPSLAG
-================================== */
-
-const storageKey = "friesfriday-ranking-v3";
-
-let ranking = {};
-
-try {
-  ranking =
-    JSON.parse(localStorage.getItem(storageKey)) || {};
-} catch {
-  ranking = {};
-}
-
-function save() {
-  try {
-    localStorage.setItem(
-      storageKey,
-      JSON.stringify(ranking)
-    );
-  } catch (error) {
-    console.warn("Opslaan niet gelukt:", error);
-  }
-}
-
-/* ==================================
-   ELEMENTEN
-================================== */
-
-const tiers = document.getElementById("tiers");
-const pool = document.getElementById("pool");
-const rankingPage = document.getElementById("ranking");
-const plateauPage = document.getElementById("plateau-page");
-const homeButton = document.getElementById("home-button");
-
-let selectedSnack = null;
-let drag = null;
-
-/* ==================================
-   SNACK MAKEN
-================================== */
-
-function createSnack(name) {
-
-  const img = document.createElement("img");
-
-  img.className = "snack";
-  img.src = snackImagePath(name);
-  img.alt = name;
-  img.title = name;
-  img.dataset.snack = name;
-  img.draggable = false;
-
-  img.addEventListener("pointerdown", startDrag);
-
-  img.onerror = () => {
-
-    const fallback = document.createElement("div");
-
-    fallback.className = "snack-placeholder";
-    fallback.textContent = name;
-    fallback.title = name;
-    fallback.dataset.snack = name;
-
-    fallback.addEventListener("pointerdown", startDrag);
-
-    img.replaceWith(fallback);
-  };
-
-  return img;
-}
-
-/* ==================================
-   SELECTIE TONEN OP GSM
-================================== */
-
-function updateSelection() {
-
-  document.querySelectorAll(
-    ".snack, .snack-placeholder"
-  ).forEach(el => {
-
-    el.classList.toggle(
-      "selected-snack",
-      el.dataset.snack === selectedSnack
-    );
-  });
-}
-
-function selectSnack(name) {
-
-  selectedSnack =
-    selectedSnack === name ? null : name;
-
-  updateSelection();
-}
-
-/* ==================================
-   RENDER
-================================== */
-
-function render() {
-
-  tiers.innerHTML = "";
-  pool.innerHTML = "";
-
-  categories.forEach(category => {
-
-    const row = document.createElement("div");
-    row.className = "tier";
-
-    const label = document.createElement("button");
-    label.className = "tier-label";
-    label.textContent = category;
-
-    label.addEventListener("click", () => {
-
-      /* Op gsm: geselecteerde snack indelen */
-
-      if (window.innerWidth <= 700 && selectedSnack) {
-        moveSnack(selectedSnack, category);
-        selectedSnack = null;
-        updateSelection();
-        return;
-      }
-
-      /* Anders: plateau bekijken */
-
-      openPlateau(category);
-    });
-
-    const area = document.createElement("div");
-    area.className = "tier-items";
-    area.dataset.category = category;
-
-    area.addEventListener("click", () => {
-
-      if (window.innerWidth <= 700 && selectedSnack) {
-        moveSnack(selectedSnack, category);
-        selectedSnack = null;
-        updateSelection();
-      }
-    });
-
-    snacks
-      .filter(name => ranking[name] === category)
-      .forEach(name => {
-        area.appendChild(createSnack(name));
-      });
-
-    row.append(label, area);
-    tiers.appendChild(row);
-  });
-
-  snacks
-    .filter(name => !categories.includes(ranking[name]))
-    .forEach(name => {
-      pool.appendChild(createSnack(name));
-    });
-
-  updateSelection();
-}
-
-/* ==================================
-   SNACK VERPLAATSEN
-================================== */
-
-function moveSnack(name, category) {
-
-  if (category === "pool") {
-    delete ranking[name];
-  } else {
-    ranking[name] = category;
-  }
-
-  selectedSnack = null;
-
-  save();
-  render();
-}
-
-/* ==================================
-   SLEPEN — START
-================================== */
-
-function startDrag(e) {
-
-  if (e.button !== 0) return;
-
-  e.preventDefault();
-
-  if (drag) return;
-
-  const original = e.currentTarget;
-
-  drag = {
-    pointerId: e.pointerId,
-    name: original.dataset.snack,
-    original,
-    startX: e.clientX,
-    startY: e.clientY,
-    moved: false,
-    ghost: null
-  };
-
-  original.setPointerCapture(e.pointerId);
-
-  original.addEventListener("pointermove", onDrag);
-  original.addEventListener("pointerup", endDrag);
-  original.addEventListener("pointercancel", cancelDrag);
-}
-
-/* ==================================
-   SLEPEN — BEWEGEN
-================================== */
-
-function onDrag(e) {
-
-  if (!drag || e.pointerId !== drag.pointerId) return;
-
-  const distance = Math.hypot(
-    e.clientX - drag.startX,
-    e.clientY - drag.startY
-  );
-
-  if (!drag.moved && distance < 7) return;
-
-  if (!drag.moved) {
-
-    drag.moved = true;
-
-    const ghost = document.createElement("img");
-
-    ghost.className = "floating";
-    ghost.src = snackImagePath(drag.name);
-    ghost.alt = drag.name;
-
-    ghost.onerror = () => {
-
-      const fallback = document.createElement("div");
-
-      fallback.className = "floating floating-text";
-      fallback.textContent = drag.name;
-
-      fallback.style.left = ghost.style.left;
-      fallback.style.top = ghost.style.top;
-
-      ghost.replaceWith(fallback);
-      drag.ghost = fallback;
-    };
-
-    drag.ghost = ghost;
-
-    document.body.appendChild(ghost);
-    drag.original.classList.add("dragging");
-  }
-
-  drag.ghost.style.left = e.clientX + "px";
-  drag.ghost.style.top = e.clientY + "px";
-
-  document.querySelectorAll(
-    ".drop-active"
-  ).forEach(el => el.classList.remove("drop-active"));
-
-  const target = document.elementFromPoint(
-    e.clientX,
-    e.clientY
-  );
-
-  const zone = target?.closest(
-    ".tier-items, #pool, .tier-label"
-  );
-
-  if (zone) {
-    zone.classList.add("drop-active");
-  }
-}
-
-/* ==================================
-   SLEPEN — OPRUIMEN
-================================== */
-
-function cleanupDrag() {
-
-  if (!drag) return;
-
-  drag.original.classList.remove("dragging");
-  drag.ghost?.remove();
-
-  drag.original.removeEventListener("pointermove", onDrag);
-  drag.original.removeEventListener("pointerup", endDrag);
-  drag.original.removeEventListener("pointercancel", cancelDrag);
-
-  document.querySelectorAll(
-    ".drop-active"
-  ).forEach(el => el.classList.remove("drop-active"));
-
-  drag = null;
-}
-
-/* ==================================
-   SLEPEN — LOSLATEN
-================================== */
-
-function endDrag(e) {
-
-  if (!drag || e.pointerId !== drag.pointerId) return;
-
-  const name = drag.name;
-  const moved = drag.moved;
-
-  const target = document.elementFromPoint(
-    e.clientX,
-    e.clientY
-  );
-
-  const zone = target?.closest(
-    ".tier-items, #pool, .tier-label"
-  );
-
-  let category = null;
-
-  if (zone) {
-
-    if (zone.id === "pool") {
-      category = "pool";
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>04 De handeling · Fries Friday</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #422006;
+      color: #fff3d4;
+      font: 600 1rem system-ui, sans-serif;
     }
 
-    else if (zone.classList.contains("tier-items")) {
-      category = zone.dataset.category;
+    main {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+      background: #6a350b;
     }
 
-    else if (zone.classList.contains("tier-label")) {
-      category = zone.textContent.trim();
+    .oil, .shade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
     }
-  }
 
-  cleanupDrag();
+    .oil {
+      background: url("istockphoto-1144472945-612x612.jpg") center / cover;
+      opacity: .44;
+      filter: blur(2px) brightness(.77);
+      transition: opacity .7s, filter .7s;
+    }
 
-  if (moved && category) {
+    [data-stage="fry"] .oil,
+    [data-stage="shake"] .oil,
+    [data-stage="lift"] .oil {
+      opacity: .93;
+      filter: brightness(.83) saturate(1.12);
+      animation: bubble .32s ease-in-out infinite alternate;
+    }
 
-    moveSnack(name, category);
+    @keyframes bubble {
+      from { transform: scale(1.025); }
+      to { transform: scale(1.048) translate(.2%, .2%); }
+    }
 
-  } else if (!moved && window.innerWidth <= 700) {
+    .basket {
+      position: absolute;
+      top: 44%;
+      left: 50%;
+      width: min(94vw, 73dvh, 650px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -55%);
+      transition: transform .8s ease, opacity .65s;
+    }
 
-    /* Op gsm: een tik selecteert de snack */
+    .basket img, .basket canvas, .fries {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
 
-    selectSnack(name);
-  }
-}
+    .basket img {
+      mix-blend-mode: multiply;
+    }
 
-function cancelDrag(e) {
-  if (drag && e.pointerId === drag.pointerId) {
-    cleanupDrag();
-  }
-}
-
-/* ==================================
-   OP GSM: TERUG NAAR LOSSE SNACKS
-================================== */
-
-pool.addEventListener("click", (e) => {
-
-  if (window.innerWidth > 700) return;
-  if (!selectedSnack) return;
-
-  /* Een tik op een andere snack mag niet
-     meteen de geselecteerde snack verplaatsen */
-
-  if (e.target.closest(
-    ".snack, .snack-placeholder"
-  )) return;
-
-  moveSnack(selectedSnack, "pool");
-});
-
-/* ==================================
-   PLATEAU OPENEN
-================================== */
-
-function openPlateau(category) {
-
-  selectedSnack = null;
-  updateSelection();
-
-  rankingPage.classList.add("hidden");
-  homeButton.classList.add("hidden");
-  plateauPage.classList.add("active");
-
-  document.getElementById(
-    "plateau-title"
-  ).textContent = category;
-
-  const plateau = document.getElementById("plateau");
-
-  plateau.innerHTML = "";
-
-  const selected = snacks.filter(
-    name => ranking[name] === category
-  );
-
-  if (selected.length === 0) {
-
-    const empty = document.createElement("p");
-
-    empty.className = "empty";
-    empty.textContent = "Nog geen snacks op dit plateau!";
-
-    plateau.appendChild(empty);
-
-  } else {
-
-    selected.forEach((name, index) => {
-
-      const img = document.createElement("img");
-
-      img.className = "plateau-snack";
-      img.src = snackImagePath(name);
-      img.alt = name;
-      img.title = name;
-
-      const rotation = ((index * 11) % 25) - 12;
-
-      img.style.setProperty(
-        "--rotation",
-        rotation + "deg"
+    .fries {
+      background: url("images-15.jpeg") 68% 61% / 65% auto no-repeat;
+      clip-path: polygon(
+        31% 57%, 40% 53%, 47% 54%, 55% 49%, 64% 52%,
+        75% 50%, 90% 56%, 88% 73%, 66% 86%, 32% 73%
       );
+      filter: brightness(.91) saturate(.76);
+      transition: filter .8s;
+    }
 
-      img.onerror = () => {
+    .basket .front {
+      opacity: .68;
+      clip-path: polygon(27% 48%, 65% 58%, 95% 47%, 94% 80%, 68% 92%, 28% 78%);
+    }
 
-        const fallback = document.createElement("div");
+    [data-stage="fry"] .basket,
+    [data-stage="shake"] .basket,
+    [data-stage="lift"] .basket {
+      transform: translate(-50%, -39%) scale(.91);
+      opacity: .64;
+    }
 
-        fallback.className = "snack-fallback";
-        fallback.textContent = name;
+    [data-round="1"] .fries {
+      filter: brightness(.98) saturate(.94);
+    }
 
-        fallback.style.setProperty(
-          "--rotation",
-          rotation + "deg"
-        );
+    [data-round="2"] .fries {
+      filter: brightness(1.04) saturate(1.14);
+    }
 
-        img.replaceWith(fallback);
+    [data-stage="done"] .basket {
+      transform: translate(-50%, -67%) scale(1.05);
+    }
+
+    .basket.jolt {
+      animation: shake .65s ease-in-out;
+    }
+
+    .basket.jolt .fries {
+      animation: toss .65s ease-in-out;
+    }
+
+    @keyframes shake {
+      25% { transform: translate(-54%, -47%) rotate(-5deg); }
+      55% { transform: translate(-46%, -45%) rotate(5deg); }
+      80% { transform: translate(-52%, -42%) rotate(-2deg); }
+    }
+
+    @keyframes toss {
+      35% { transform: translateY(-4%) rotate(-2deg); }
+      65% { transform: translateY(-1%) rotate(2deg); }
+    }
+
+    .shade {
+      background:
+        radial-gradient(ellipse at center, transparent 30%, #32140391 100%),
+        linear-gradient(transparent 62%, #211205eb);
+    }
+
+    .controls {
+      position: absolute;
+      inset: auto 1rem max(1.25rem, env(safe-area-inset-bottom)) 1rem;
+      display: grid;
+      justify-items: center;
+      gap: .65rem;
+      text-align: center;
+    }
+
+    #status {
+      margin: 0;
+      text-shadow: 0 2px 6px #211205;
+    }
+
+    #status:empty { display: none; }
+
+    button, a {
+      min-height: 44px;
+      padding: .7rem 1rem;
+      border: 0;
+      border-radius: 999px;
+      background: #ffe194;
+      color: #371905;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    a {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    #sound {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+    }
+
+    button:disabled {
+      opacity: .7;
+      cursor: default;
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid white;
+      outline-offset: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main data-stage="idle" data-round="0">
+    <div class="oil" aria-hidden="true"></div>
+
+    <div class="basket" aria-hidden="true">
+      <img class="mesh" src="images-14.jpeg" alt="">
+      <div class="fries"></div>
+      <img class="front" src="images-14.jpeg" alt="">
+    </div>
+
+    <div class="shade" aria-hidden="true"></div>
+
+    <a href="../">← Fries Friday</a>
+    <button id="sound" type="button" aria-pressed="false" hidden>Dempen</button>
+
+    <div class="controls">
+      <p id="status" role="status"></p>
+      <button id="action" type="button">Laat het mandje zakken</button>
+    </div>
+  </main>
+
+  <script>
+    const scene = document.querySelector("main");
+    const basket = document.querySelector(".basket");
+    const status = document.querySelector("#status");
+    const action = document.querySelector("#action");
+    const sound = document.querySelector("#sound");
+
+    let round = 0;
+    let audio;
+    let volume;
+    let sizzle;
+    let muted = false;
+
+    function show(stage, message, label, waiting = false) {
+      scene.dataset.stage = stage;
+      status.textContent = message;
+      action.textContent = label;
+      action.disabled = waiting;
+      if (!waiting && document.activeElement === document.body) action.focus();
+    }
+
+    function setVolume(level) {
+      if (volume) {
+        volume.gain.setTargetAtTime(muted ? 0 : level, audio.currentTime, .14);
+      }
+    }
+
+    async function startSound() {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return;
+
+      audio ??= new Audio();
+      await audio.resume();
+      if (scene.dataset.stage === "done" || sizzle) return;
+
+      const rate = audio.sampleRate;
+      const buffer = audio.createBuffer(1, rate * 4, rate);
+      const samples = buffer.getChannelData(0);
+      let pop = 0;
+
+      for (let i = 0; i < samples.length; i++) {
+        if (Math.random() < 68 / rate) pop = .4 + Math.random() * .6;
+        pop *= Math.exp(-1 / (rate * .003));
+        samples[i] = (Math.random() * 2 - 1) * (.13 + pop * .65);
+      }
+
+      const source = audio.createBufferSource();
+      source.buffer = buffer;
+      source.loop = true;
+
+      const filter = audio.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = 1650;
+      filter.Q.value = .6;
+
+      const gain = audio.createGain();
+      gain.gain.value = 0;
+      source.connect(filter).connect(gain).connect(audio.destination);
+      source.onended = () => {
+        source.disconnect();
+        filter.disconnect();
+        gain.disconnect();
       };
 
-      plateau.appendChild(img);
+      volume = gain;
+      sizzle = source;
+      source.start();
+      sound.hidden = false;
+      setVolume(.55);
+    }
+
+    function fry() {
+      show("fry", "De frieten bakken…", "Even wachten", true);
+
+      setTimeout(() => {
+        if (round < 2) {
+          show("shake", "Schud de frietjes los om verder te bakken.", "Schud het mandje");
+        } else {
+          show("lift", "Goudbruin! Haal de frietjes uit het vet.", "Haal het mandje omhoog");
+        }
+      }, 3200);
+    }
+
+    action.addEventListener("click", () => {
+      switch (scene.dataset.stage) {
+        case "idle":
+          startSound().catch(() => { sound.hidden = true; });
+          fry();
+          break;
+
+        case "shake":
+          round += 1;
+          scene.dataset.round = round;
+          basket.classList.add("jolt");
+          setVolume(.95);
+          fry();
+
+          setTimeout(() => {
+            basket.classList.remove("jolt");
+            setVolume(.55);
+          }, 650);
+          break;
+
+        case "lift":
+          setVolume(0);
+          if (sizzle) {
+            sizzle.stop(audio.currentTime + .8);
+            sizzle = null;
+          }
+          show("done", "Laat ze even uitlekken. Smakelijk!", "Bak opnieuw");
+          break;
+
+        case "done":
+          round = 0;
+          scene.dataset.round = 0;
+          show("idle", "", "Laat het mandje zakken");
+          break;
+      }
     });
-  }
 
-  window.scrollTo(0, 0);
-}
-
-/* ==================================
-   TERUG NAAR TIERLIST
-================================== */
-
-document.getElementById("back").onclick = () => {
-
-  plateauPage.classList.remove("active");
-  rankingPage.classList.remove("hidden");
-  homeButton.classList.remove("hidden");
-
-  window.scrollTo(0, 0);
-};
-
-/* ==================================
-   RESET
-================================== */
-
-document.getElementById("reset").onclick = () => {
-
-  if (confirm("Wil je jouw ranking opnieuw beginnen?")) {
-
-    ranking = {};
-    selectedSnack = null;
-
-    save();
-    render();
-  }
-};
-
-/* ==================================
-   START
-================================== */
-
-render();
-
-</script>
+    sound.addEventListener("click", () => {
+      muted = !muted;
+      sound.setAttribute("aria-pressed", String(muted));
+      setVolume(sizzle ? .55 : 0);
+    });
+  </script>
 </body>
 </html>
