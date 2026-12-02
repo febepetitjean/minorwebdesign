@@ -1,138 +1,506 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="nl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FriesFriday</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Friesfriday</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@1,800&display=swap" rel="stylesheet">
 
   <style>
-    * { box-sizing: border-box; }
+    :root {
+      --red: #EF2F4E;
+      --yellow: #FFBF31;
+    }
 
-    body {
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
       margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      background: #ee2f4e;
-      color: #fdffff;
-      font-family: Arial, sans-serif;
+      overflow: hidden;
+      background: var(--red);
     }
 
-    .ontwerp {
+    /* Achtergrond met vallende frietjes */
+
+    #pile {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #pile .slot {
+      position: absolute;
+    }
+
+    #pile .b {
+      position: absolute;
+      background: var(--yellow);
+    }
+
+    /* Logo */
+
+    #logo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    #logo text {
+      font-family: "Jost", "Futura", "Century Gothic", sans-serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 233px;
+      fill: var(--yellow);
+    }
+
+    #logo .lb {
+      fill: var(--yellow);
+    }
+
+    /* Replayknop */
+
+    .controls {
+      position: absolute;
+      z-index: 10;
+      top: calc(env(safe-area-inset-top, 0px) + 16px);
+      right: 16px;
+    }
+
+    .btn {
+      font: italic 800 14px/1 "Jost", sans-serif;
+      color: var(--yellow);
+      background: transparent;
+      border: 2px solid var(--yellow);
+      border-radius: 999px;
+      padding: 10px 18px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--yellow);
+      color: var(--red);
+    }
+
+    /* Klikbare frietjes */
+
+    #navigationFries {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .nav-fry {
+      position: absolute;
       display: block;
-      width: min(100vw, 160vh);
-      width: min(100vw, 160svh);
-      height: auto;
+      width: var(--fry-length);
+      height: var(--fry-thickness);
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      text-decoration: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .nummer {
-      fill: currentColor;
-      font-size: 70px;
-      font-weight: 700;
+    .nav-fry-shape {
+      position: absolute;
+      inset: 0;
+      background: var(--yellow);
+      box-shadow: 0 0 0 var(--outline) var(--red);
+      transform: rotate(var(--angle)) skewX(-11.5deg);
+      transition: transform .3s ease, background .3s ease, filter .3s ease;
     }
 
-    .friet {
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 10px;
+    /* Mayonaise op de friet */
+
+    .mayo {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(
+        calc(var(--fry-length) * .5),
+        calc(var(--fry-thickness) * 3.1)
+      );
+      aspect-ratio: 3 / 2;
+      background: url("./mayo.png") center / contain no-repeat;
+      filter: drop-shadow(0 2px 2px rgba(89, 49, 8, .25));
+      transform: translate(-50%, -58%) skewX(11.5deg);
+      transform-origin: center;
+      transition: transform .3s ease;
+      pointer-events: none;
     }
 
-    .klikzone {
-      fill: transparent;
-      rx: 12px;
+    .nav-fry:hover .nav-fry-shape,
+    .nav-fry:focus-visible .nav-fry-shape {
+      transform:
+        translateY(-18px)
+        rotate(var(--angle))
+        skewX(-11.5deg)
+        scale(1.08);
+      background: #FFE17A;
+      filter: drop-shadow(0 8px 5px rgba(0, 0, 0, .12));
     }
 
-    .ontwerp a { cursor: pointer; }
-
-    .ontwerp a:focus-visible .klikzone {
-      fill: rgb(255 255 255 / 15%);
-      stroke: currentColor;
-      stroke-width: 6px;
+    .nav-fry:hover .mayo,
+    .nav-fry:focus-visible .mayo {
+      transform: translate(-50%, -58%) skewX(11.5deg) scale(1.18);
     }
 
-    @media (hover: hover) {
-      .ontwerp a:hover .klikzone {
-        fill: rgb(255 255 255 / 12%);
+    /* Labels boven de frietjes */
+
+    .fry-label {
+      position: absolute;
+      bottom: calc(100% + 38px);
+      left: 50%;
+      transform: translate(-50%, 10px);
+      color: #fff;
+      font-family: "Jost", sans-serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: clamp(13px, 1.5vw, 21px);
+      white-space: nowrap;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: .25s ease;
+      pointer-events: none;
+    }
+
+    .nav-fry:hover .fry-label,
+    .nav-fry:focus-visible .fry-label {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    .nav-fry:focus-visible {
+      outline: 3px solid white;
+      outline-offset: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .fry-label {
+        font-size: 12px;
+        bottom: calc(100% + 22px);
+      }
+
+      .nav-fry:hover .nav-fry-shape {
+        transform: translateY(-10px) rotate(var(--angle)) skewX(-11.5deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nav-fry-shape,
+      .fry-label,
+      .mayo {
+        transition: none;
       }
     }
   </style>
 </head>
+
 <body>
-  <main>
-    <nav aria-label="FriesFriday-edities">
-      <svg class="ontwerp" viewBox="0 0 2048 1280"
-           xmlns="http://www.w3.org/2000/svg">
+  <div id="pile" aria-hidden="true"></div>
 
-        <defs>
-          <rect id="friet" class="friet"
-                x="-80" y="-13" width="160" height="26"/>
-        </defs>
+  <svg id="logo"
+       viewBox="0 0 2576 1449"
+       preserveAspectRatio="xMidYMid meet"
+       role="img"
+       aria-label="Friesfriday">
 
-        <!-- Logo -->
-        <g transform="translate(550 540) skewX(-11)"
-           role="img" aria-label="FriesFriday"
-           fill="currentColor" font-size="154" font-weight="900">
-          <text x="0" y="195" textLength="180" lengthAdjust="spacingAndGlyphs">FR</text>
-          <rect class="friet" x="198" y="7" width="31" height="180"/>
-          <text x="245" y="195" textLength="370" lengthAdjust="spacingAndGlyphs">ESFR</text>
-          <rect class="friet" x="634" y="7" width="31" height="180"/>
-          <text x="682" y="195" textLength="308" lengthAdjust="spacingAndGlyphs">DAY</text>
-        </g>
+    <text x="480" y="774"
+          textLength="297"
+          lengthAdjust="spacingAndGlyphs">FR</text>
 
-        <!-- Klikbare edities -->
-        <a href="./01tekst/" aria-label="01 – Tekst">
-          <rect class="klikzone" x="910" y="119" width="285" height="181"/>
-          <text class="nummer" x="949" y="216">01</text>
-          <use href="#friet" transform="translate(1080 234) rotate(-20)"/>
-        </a>
+    <text x="879" y="774"
+          textLength="593"
+          lengthAdjust="spacingAndGlyphs">ESFR</text>
 
-        <a href="./02hetbeeld/" aria-label="02 – Het beeld">
-          <rect class="klikzone" x="1455" y="0" width="284" height="172"/>
-          <text class="nummer" x="1493" y="102">02</text>
-          <use href="#friet" transform="translate(1642 64) rotate(-55)"/>
-        </a>
+    <text x="1575" y="774"
+          textLength="513"
+          lengthAdjust="spacingAndGlyphs">DAY</text>
 
-        <a href="./03tweeschermen/" aria-label="03 – Twee schermen">
-          <rect class="klikzone" x="1710" y="383" width="241" height="242"/>
-          <text class="nummer" x="1773" y="595">03</text>
-          <use href="#friet" transform="translate(1851 490) rotate(58)"/>
-        </a>
+    <polygon class="lb" points="886,328 938,330 847,774 795,774"/>
+    <polygon class="lb" points="1581,328 1633,330 1542,774 1490,774"/>
+  </svg>
 
-        <a href="./04dehandeling/" aria-label="04 – De handeling">
-          <rect class="klikzone" x="1790" y="775" width="258" height="208"/>
-          <text class="nummer" x="1894" y="919">04</text>
-          <use href="#friet" transform="translate(2013 866) rotate(44)"/>
-        </a>
+  <div class="controls">
+    <button class="btn replay" type="button">Replay</button>
+  </div>
 
-        <a href="./05scrollistijd/" aria-label="05 – Scroll is tijd">
-          <rect class="klikzone" x="1450" y="968" width="273" height="203"/>
-          <text class="nummer" x="1495" y="1081">05</text>
-          <use href="#friet" transform="translate(1619 1074) rotate(-55)"/>
-        </a>
+  <nav id="navigationFries" aria-label="Paginanavigatie">
+    <a class="nav-fry"
+       id="fry02"
+       href="02hetbeeld.html"
+       aria-label="02. Het beeld">
+      <span class="nav-fry-shape">
+        <span class="mayo" aria-hidden="true"></span>
+      </span>
+      <span class="fry-label">02. HET BEELD</span>
+    </a>
 
-        <a href="./06deplaats/" aria-label="06 – De plaats">
-          <rect class="klikzone" x="944" y="852" width="268" height="196"/>
-          <text class="nummer" x="984" y="944">06</text>
-          <use href="#friet" transform="translate(1102 959) rotate(-39)"/>
-        </a>
+    <a class="nav-fry"
+       id="fry03"
+       href="03tweeschermen.html"
+       aria-label="03. Twee schermen">
+      <span class="nav-fry-shape">
+        <span class="mayo" aria-hidden="true"></span>
+      </span>
+      <span class="fry-label">03. TWEE SCHERMEN</span>
+    </a>
 
-        <!-- Edities zonder link -->
-        <g aria-hidden="true">
-          <text class="nummer" x="547" y="1116">07</text>
-          <use href="#friet" transform="translate(665 1057) rotate(40)"/>
+    <a class="nav-fry"
+       id="fry04"
+       href="04dehandeling.html"
+       aria-label="04. De handeling">
+      <span class="nav-fry-shape">
+        <span class="mayo" aria-hidden="true"></span>
+      </span>
+      <span class="fry-label">04. DE HANDELING</span>
+    </a>
+  </nav>
 
-          <text class="nummer" x="195" y="927">08</text>
-          <use href="#friet" transform="translate(261 971) rotate(-20)"/>
+  <script>
+    (function () {
+      var SKEW = -11.5;
+      var LAYERS = 4;
+      var PITCH = 9.5;
+      var LAYER_STEP = 1.9;
+      var BASE = 2.4;
+      var L = 17.3;
+      var T = 2;
 
-          <text class="nummer" x="55" y="515">09</text>
-          <use href="#friet" transform="translate(40 562) rotate(24)"/>
+      var reduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
 
-          <text class="nummer" x="367" y="253">10</text>
-          <use href="#friet" transform="translate(336 275) rotate(57)"/>
-        </g>
-      </svg>
-    </nav>
-  </main>
+      var pile = document.getElementById("pile");
+      var svg = document.getElementById("logo");
+      var logoBars = svg.querySelectorAll(".lb");
+      var running = [];
+
+      function rnd(a, b) {
+        return a + Math.random() * (b - a);
+      }
+
+      function dropFrames(fromY, bounce, transform) {
+        return [
+          {
+            offset: 0,
+            transform: transform(fromY),
+            easing: "cubic-bezier(.55,0,.9,.6)"
+          },
+          {
+            offset: .60,
+            transform: transform(0),
+            easing: "cubic-bezier(.2,.7,.4,1)"
+          },
+          {
+            offset: .76,
+            transform: transform(-bounce),
+            easing: "cubic-bezier(.6,0,.9,.5)"
+          },
+          {
+            offset: .88,
+            transform: transform(0),
+            easing: "cubic-bezier(.2,.7,.4,1)"
+          },
+          {
+            offset: .94,
+            transform: transform(-bounce * .26),
+            easing: "cubic-bezier(.6,0,.9,.5)"
+          },
+          {
+            offset: 1,
+            transform: transform(0)
+          }
+        ];
+      }
+
+      function positionNavigation(u, H) {
+        var fries = [
+          { id: "fry02", x: .24, bottom: 4.8, angle: -13 },
+          { id: "fry03", x: .50, bottom: 6.5, angle: 12 },
+          { id: "fry04", x: .77, bottom: 4.5, angle: -10 }
+        ];
+
+        fries.forEach(function (item) {
+          var el = document.getElementById(item.id);
+
+          el.style.left = (item.x * 100) + "%";
+          el.style.top = (H - (item.bottom + T / 2) * u) + "px";
+          el.style.setProperty("--fry-length", (L * u) + "px");
+          el.style.setProperty("--fry-thickness", (T * u) + "px");
+          el.style.setProperty("--outline", (.22 * u) + "px");
+          el.style.setProperty("--angle", item.angle + "deg");
+
+          if (!reduced) {
+            running.push(
+              el.animate(
+                dropFrames(-(H + L * u), .035 * H, function (y) {
+                  return "translate(-50%, -50%) translateY(" + y + "px)";
+                }),
+                {
+                  duration: 1650,
+                  delay: 450,
+                  fill: "both"
+                }
+              )
+            );
+          }
+        });
+      }
+
+      function play() {
+        running.forEach(function (animation) {
+          animation.cancel();
+        });
+
+        running = [];
+        pile.innerHTML = "";
+
+        var W = window.innerWidth;
+        var H = window.innerHeight;
+        var rect = svg.getBoundingClientRect();
+        var s = Math.min(rect.width / 2576, rect.height / 1449);
+        var top0 = rect.top + (rect.height - 1449 * s) / 2;
+        var u = s * 25.76;
+
+        /* De twee logobalken vallen op hun plek. */
+
+        if (!reduced) {
+          var from = -(top0 + 774 * s) / s - 60;
+
+          logoBars.forEach(function (el, k) {
+            running.push(
+              el.animate(
+                dropFrames(from, .035 * H / s, function (y) {
+                  return "translateY(" + y + "px)";
+                }),
+                {
+                  duration: 1500,
+                  delay: k * 140,
+                  fill: "both"
+                }
+              )
+            );
+          });
+        }
+
+        /* De gele frietjes vormen onderaan een stapel. */
+
+        var perLayer = Math.ceil(W / (PITCH * u)) + 2;
+        var n = 0;
+
+        for (var r = 0; r < LAYERS; r++) {
+          for (var i = 0; i < perLayer; i++) {
+            var sign = ((i + r) % 2 === 0) ? 1 : -1;
+            var tilt = sign * rnd(7, 17);
+
+            var x = (
+              i * PITCH +
+              (r % 2 ? PITCH / 2 : 0) -
+              8 +
+              rnd(-1.2, 1.2)
+            ) * u;
+
+            var y = (BASE + r * LAYER_STEP + rnd(-.3, .3)) * u;
+            var endRot = "rotate(" + (90 + tilt) + "deg) skewX(" + SKEW + "deg)";
+
+            var slot = document.createElement("div");
+            slot.className = "slot";
+            slot.style.zIndex = n;
+            slot.style.left = x + "px";
+            slot.style.bottom = y + "px";
+            slot.style.width = (L * u) + "px";
+            slot.style.height = (T * u) + "px";
+
+            var fry = document.createElement("div");
+            fry.className = "b";
+            fry.style.width = (T * u) + "px";
+            fry.style.height = (L * u) + "px";
+            fry.style.left = (((L - T) / 2) * u) + "px";
+            fry.style.top = (((T - L) / 2) * u) + "px";
+            fry.style.boxShadow = "0 0 0 " + (.22 * u) + "px #EF2F4E";
+            fry.style.transform = endRot;
+
+            slot.appendChild(fry);
+            pile.appendChild(slot);
+
+            if (!reduced) {
+              var delay = 80 + n * 45 + rnd(0, 120);
+              var duration = 1400 + rnd(0, 300);
+              var start =
+                "rotate(" + rnd(-14, 14).toFixed(1) + "deg) skewX(" + SKEW + "deg)";
+
+              running.push(
+                slot.animate(
+                  dropFrames(
+                    -(H + L * u + r * 40),
+                    .035 * H,
+                    function (positionY) {
+                      return "translateY(" + positionY + "px)";
+                    }
+                  ),
+                  {
+                    duration: duration,
+                    delay: delay,
+                    fill: "both"
+                  }
+                )
+              );
+
+              running.push(
+                fry.animate(
+                  [
+                    { offset: 0, transform: start },
+                    { offset: .30, transform: start, easing: "ease-in-out" },
+                    { offset: .60, transform: endRot },
+                    { offset: 1, transform: endRot }
+                  ],
+                  {
+                    duration: duration,
+                    delay: delay,
+                    fill: "both"
+                  }
+                )
+              );
+            }
+
+            n++;
+          }
+        }
+
+        positionNavigation(u, H);
+      }
+
+      document.querySelector(".replay").addEventListener("click", play);
+
+      var resizeTimer;
+
+      window.addEventListener("resize", function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(play, 250);
+      });
+
+      (
+        document.fonts && document.fonts.ready
+          ? document.fonts.ready
+          : Promise.resolve()
+      ).then(play);
+    })();
+  </script>
 </body>
 </html>
