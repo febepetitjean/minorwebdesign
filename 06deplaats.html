@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>06 De plaats · Fries Friday</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: #ee2f4e;
+    }
+
+    main {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+    }
+
+    svg {
+      display: block;
+      width: min(58.2vw, 122svh);
+      height: auto;
+      transform: translateX(-2.34vw);
+    }
+
+    a {
+      cursor: pointer;
+    }
+
+    circle {
+      fill: #ffbd34;
+      stroke: transparent;
+      stroke-width: 3px;
+      vector-effect: non-scaling-stroke;
+    }
+
+    a:hover circle,
+    a:focus-visible circle {
+      stroke: #242025;
+    }
+
+    @media (max-width: 700px) {
+      svg {
+        width: min(96vw, 110svh);
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main aria-label="Mijn zeven frietadresjes in België">
+    <svg viewBox="380 100 1192 970"
+         aria-label="Kaart van België met zeven klikbare locaties">
+
+      <!-- Omtrek van België -->
+      <path fill="#fdffff" d="
+        M1054,146 1070,152 1066,178 1058,180 1065,188 1087,186 1098,190
+        1130,158 1135,160 1144,175 1140,198 1148,204 1156,222 1188,229
+        1187,250 1257,240 1270,249 1286,276 1328,282 1352,296 1346,327
+        1332,347 1336,363 1326,387 1298,426 1314,455 1312,468 1339,460
+        1342,470 1403,474 1429,492 1456,528 1470,531 1468,542 1452,553
+        1452,572 1464,584 1490,590 1502,605 1500,638 1514,659 1502,668
+        1484,662 1476,686 1454,692 1450,719 1438,730 1440,742 1433,742
+        1429,732 1417,734 1408,720 1390,726 1386,743 1370,752 1358,773
+        1358,788 1344,797 1352,811 1324,847 1334,858 1326,875 1330,897
+        1344,896 1352,919 1364,928 1360,941 1372,952 1372,960 1354,996
+        1339,992 1323,1006 1295,1004 1291,1018 1273,1008 1263,1020
+        1249,1024 1234,976 1221,968 1205,972 1202,964 1212,956 1202,946
+        1169,938 1156,928 1149,910 1124,904 1115,890 1100,896 1074,895
+        1086,845 1078,827 1062,816 1074,764 1089,738 1069,734 1060,738
+        1036,765 1030,802 993,820 955,830 928,820 897,822 879,814
+        884,787 902,771 896,750 878,746 882,711 902,689 897,680 882,681
+        890,694 877,690 874,677 850,650 813,662 795,652 764,652 764,669
+        755,670 746,646 750,610 732,590 700,588 706,579 696,572 686,584
+        670,588 638,574 636,543 630,529 634,499 620,489 601,460 548,476
+        538,488 540,496 530,498 504,486 484,446 466,442 461,448 450,430
+        454,412 446,397 456,384 452,370 442,364 436,327 575,244 617,222
+        664,202 666,240 682,260 702,260 712,238 728,234 744,244 775,248
+        790,274 820,274 879,244 912,200 933,200 956,210 948,181 950,168
+        992,156 996,182 1022,178 Z
+      "/>
+
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Le%20Grand%20Caf%C3%A9%2C%20Zeedijk%20145%2C%208370%20Blankenberge"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Blankenberge – Le Grand Café, opent in een nieuw tabblad">
+        <title>Blankenberge – Le Grand Café</title>
+        <circle cx="599" cy="237" r="24"/>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Joey%20-%20Smash%20Burgers%2C%20Emile%20Braunplein%2012%2C%209000%20Gent"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Gent – Joey Smash Burgers, opent in een nieuw tabblad">
+        <title>Gent – Joey - Smash Burgers</title>
+        <circle cx="771" cy="347" r="24"/>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=La%20Patate%2C%20De%20Keyserlei%2055%2C%202018%20Antwerpen"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Antwerpen – La Patate, opent in een nieuw tabblad">
+        <title>Antwerpen – La Patate</title>
+        <circle cx="1014" cy="226" r="24"/>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Manhattn%27s%20Burgers%2C%20Tiensestraat%2026%2C%203000%20Leuven"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Leuven – Manhattn's Burgers, opent in een nieuw tabblad">
+        <title>Leuven – Manhattn's Burgers</title>
+        <circle cx="1035" cy="424" r="24"/>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Frituur%20Spoor33%2C%20Stationsplein%2015%2C%203350%20Linter"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Linter – Frituur Spoor33, opent in een nieuw tabblad">
+        <title>Linter – Frituur Spoor33</title>
+        <circle cx="1134" cy="441" r="24"/>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Frietjes%20Halen%2C%20Fonteinstraat%2014%2C%203545%20Halen"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Halen – Frietjes Halen, opent in een nieuw tabblad">
+        <title>Halen – Frietjes Halen</title>
+        <circle cx="1154" cy="392" r="24"/>
+      </a>
+
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=VET%2C%20Slachthuiskaai%205B%2C%203500%20Hasselt"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Hasselt – VET, opent in een nieuw tabblad">
+        <title>Hasselt – VET</title>
+        <circle cx="1202" cy="413" r="24"/>
+      </a>
+
+    </svg>
+  </main>
+</body>
+</html>
