@@ -4,235 +4,241 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>04 De handeling · Fries Friday</title>
-
   <style>
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
-      background: #422006;
-      color: #fff3d4;
-      font: 600 1rem system-ui, sans-serif;
+      background: white;
+      color: #ef2f4e;
+      font: 800 1rem system-ui, sans-serif;
     }
-
     main {
       position: relative;
-      isolation: isolate;
-      overflow: hidden;
       height: 100vh;
       height: 100dvh;
-      background: #6a350b;
+      overflow: hidden;
     }
-
-    .oil, .shade {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
-
-    .oil {
-      background: url("istockphoto-1144472945-612x612.jpg") center / cover;
-      opacity: .44;
-      filter: blur(2px) brightness(.77);
-      transition: opacity .7s, filter .7s;
-    }
-
-    [data-stage="fry"] .oil,
-    [data-stage="shake"] .oil,
-    [data-stage="lift"] .oil {
-      opacity: .93;
-      filter: brightness(.83) saturate(1.12);
-      animation: bubble .32s ease-in-out infinite alternate;
-    }
-
-    @keyframes bubble {
-      from { transform: scale(1.025); }
-      to { transform: scale(1.048) translate(.2%, .2%); }
-    }
-
-    .basket {
-      position: absolute;
-      top: 44%;
-      left: 50%;
-      width: min(94vw, 73dvh, 650px);
-      aspect-ratio: 1;
-      transform: translate(-50%, -55%);
-      transition: transform .8s ease, opacity .65s;
-    }
-
-    .basket img, .basket canvas, .fries {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    .basket img {
-      mix-blend-mode: multiply;
-    }
-
-    .fries {
-      background: url("images-15.jpeg") 68% 61% / 65% auto no-repeat;
-      clip-path: polygon(
-        31% 57%, 40% 53%, 47% 54%, 55% 49%, 64% 52%,
-        75% 50%, 90% 56%, 88% 73%, 66% 86%, 32% 73%
-      );
-      filter: brightness(.91) saturate(.76);
-      transition: filter .8s;
-    }
-
-    .basket .front {
-      opacity: .68;
-      clip-path: polygon(27% 48%, 65% 58%, 95% 47%, 94% 80%, 68% 92%, 28% 78%);
-    }
-
-    [data-stage="fry"] .basket,
-    [data-stage="shake"] .basket,
-    [data-stage="lift"] .basket {
-      transform: translate(-50%, -39%) scale(.91);
-      opacity: .64;
-    }
-
-    [data-round="1"] .fries {
-      filter: brightness(.98) saturate(.94);
-    }
-
-    [data-round="2"] .fries {
-      filter: brightness(1.04) saturate(1.14);
-    }
-
-    [data-stage="done"] .basket {
-      transform: translate(-50%, -67%) scale(1.05);
-    }
-
-    .basket.jolt {
-      animation: shake .65s ease-in-out;
-    }
-
-    .basket.jolt .fries {
-      animation: toss .65s ease-in-out;
-    }
-
-    @keyframes shake {
-      25% { transform: translate(-54%, -47%) rotate(-5deg); }
-      55% { transform: translate(-46%, -45%) rotate(5deg); }
-      80% { transform: translate(-52%, -42%) rotate(-2deg); }
-    }
-
-    @keyframes toss {
-      35% { transform: translateY(-4%) rotate(-2deg); }
-      65% { transform: translateY(-1%) rotate(2deg); }
-    }
-
-    .shade {
-      background:
-        radial-gradient(ellipse at center, transparent 30%, #32140391 100%),
-        linear-gradient(transparent 62%, #211205eb);
-    }
-
-    .controls {
-      position: absolute;
-      inset: auto 1rem max(1.25rem, env(safe-area-inset-bottom)) 1rem;
-      display: grid;
-      justify-items: center;
-      gap: .65rem;
-      text-align: center;
-    }
-
-    #status {
-      margin: 0;
-      text-shadow: 0 2px 6px #211205;
-    }
-
-    #status:empty { display: none; }
-
-    button, a {
-      min-height: 44px;
-      padding: .7rem 1rem;
-      border: 0;
-      border-radius: 999px;
-      background: #ffe194;
-      color: #371905;
-      font: inherit;
-      cursor: pointer;
-    }
-
+    canvas { display: block; width: 100%; height: 100%; }
+    a, p { position: absolute; z-index: 1; margin: 0; }
     a {
-      position: absolute;
-      top: 1rem;
+      top: max(1rem, env(safe-area-inset-top));
       left: 1rem;
-      display: inline-flex;
-      align-items: center;
+      padding: .5rem;
+      color: inherit;
       text-decoration: none;
     }
-
-    #sound {
+    p {
+      top: max(4.2rem, 11%);
+      left: 50%;
+      width: min(88%, 29rem);
+      transform: translateX(-50%);
+      text-align: center;
+      text-shadow: 0 0 6px white, 0 0 8px white;
+      pointer-events: none;
+    }
+    button {
       position: absolute;
-      top: 1rem;
-      right: 1rem;
+      inset: 0;
+      border: 0;
+      background: transparent;
+      clip-path: polygon(
+        var(--left) var(--top), var(--right) var(--top),
+        var(--right) var(--bottom), var(--handle-right) var(--bottom),
+        var(--handle-right) 100%, var(--handle-left) 100%,
+        var(--handle-left) var(--bottom), var(--left) var(--bottom)
+      );
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
-
-    button:disabled {
-      opacity: .7;
-      cursor: default;
-    }
-
-    button:focus-visible, a:focus-visible {
-      outline: 3px solid white;
-      outline-offset: 4px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before { animation: none !important; transition: none !important; }
-    }
+    button:focus-visible { background: #ffbf3133; }
   </style>
 </head>
 <body>
-  <main data-stage="idle" data-round="0">
-    <div class="oil" aria-hidden="true"></div>
-
-    <div class="basket" aria-hidden="true">
-      <img class="mesh" src="images-14.jpeg" alt="">
-      <div class="fries"></div>
-      <img class="front" src="images-14.jpeg" alt="">
-    </div>
-
-    <div class="shade" aria-hidden="true"></div>
-
+  <main>
+    <canvas aria-hidden="true"></canvas>
+    <button id="basket" type="button" aria-label="Laat het mandje zakken" hidden></button>
     <a href="../">← Fries Friday</a>
-    <button id="sound" type="button" aria-pressed="false" hidden>Dempen</button>
-
-    <div class="controls">
-      <p id="status" role="status"></p>
-      <button id="action" type="button">Laat het mandje zakken</button>
-    </div>
+    <p id="status" role="status">Het mandje wordt geladen…</p>
   </main>
 
   <script>
-    const scene = document.querySelector("main");
-    const basket = document.querySelector(".basket");
+    // De twee lagen van je illustratie zitten rechtstreeks in deze code.
+    const basketImage = new Image();
+    basketImage.src = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIgAAABuAQMAAADGacmOAAAABlBMVEX////vL050BBAZAAAAAXRSTlMAQObYZgAAA5VJREFUeNqdlUFoHGUUx3/z9svuVNfsFIRucDWT2kMuysZ6MFHaCSr0IHjtwcPGXrzZXqRgS2bTtCcJOeagsHryuBShFUL9UrAYkBAKQpGqIxRTMeqQrDoms/N5mN2ZsSkKfYcZ5s977//e+/7vG3iYVczQggEynyExYAEmd7fSZ9CWcrXebK1dqvkgIIHXHrj0AMkjAj2Pl1KdyTLf0qCAaub2/DYImPW5hdITYxOzi5XJNI8dpeEWSZhyWZ7GBzDIMgC1c1nmpRCAp3/IkP1uytWfOjy78KT98etyvA8C+6vBeALoPe4AClwvBPAE59nvAJi+q000bowJTr68CgLqKT311a9jby+6tz9LK5yZ9zeJMAZzsZn23gViOuAgIPCLAyu0uIinAyjB1fDoZrB3bJO15fLERwgoPqVHh7al5RAIjL41mI5h2gXB2oqi4cTiD1KucAi0ue4jsO1kUz0FCDJybAiY1xIPASc/oQ0PBD55JT+zd0BQvSQDargI6IyL+CoIZnC0AD+/CsKh9GgGtozA40H2Le+BkHRzj/4kCLXvC0FiA42vC8hMhIBbUO3fGuFoLh/Ocw84cT1HJs41gOMrBfHuNhA8Vcj80wJCuSBXcxPg3T/zmhm9AWzttHJkYwvBLOY+paUA4cdyIY8LYrFdmEbU8IVnThea31UIhhxJ8KC0qgsV7kxr4W6hd+tLEHyn4GNHiFIaaA7YvzWuULoPlj9c3FNYlerI/Tzqc+eI2J0G+b562lHGs97IfXpln+qZwjB4c6Mpjhm2ZWNxLbGFrByFwV5AGtvFCqMmon6zgVZapY57quS2JzqwCSQ7RN9MPid/ZBH3oIvVkmRdQ5reRllLXTEzDOkieqM3fabWg9Z5XqoZsALMkQ+V3a10XmzeuTamPTq8cMUopW87QMwCxiaIxxkfewzlZt2vRNTMvy2U6IHrMhxKxchwBBJnS5q+AkUlUU69ucWZSrlaD11fkguiQGMFCeC1tTBHFAbEPsRRGNzyYcDa/iJ9I2wOVDGQCxaticvlav2wN3KlWndmL+8Jm148qDIK21IGTu6aE+/v9ts3+vtx38QogiprkGCJADFQb62VbWfOLNpN75KqI/Q0FxSC52AZ+zTCvuMDCpfQV9ZZoGSMMeYvfjfGGJNre5ThdmSrlF0MGeIeQPwDSKYjOfCn+g+kdQDR/H89HR6BK+FRoh6CBAd99ANIvkD/AHtCekqFU/QtAAAAAElFTkSuQmCC";
+
+    const friesImage = new Image();
+    friesImage.src = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIgAAABuAQMAAADGacmOAAAABlBMVEX/////vzHZ2VXeAAAAAXRSTlMAQObYZgAAAW1JREFUeNrtlM9Kw0AQxn/5QxJBaE5SUGi8e/ANWt/AR+hjeGtfQPDYW30E38AFQY/16DHozVOwhQatGQ+7m2YTi2ehAyHMx7fzfTOTLOyjFQkBQASAD3AECjjYIqeEGWhYI6gkJSA9q5FRliackL1tOf0iImeUTq3WcBNLLMhcGU4wDu6Ycc2tMpT4SUREpBraU/HSIBNbOTlsN9ETE9VWvRk+UNrEs+qfHU73VNRB+nVmbQysumx21nGz3zmZg3jgVXUmPvjOwY9OnRv9Cmo78tKp8x3+7cfTiGRglzBtdyodzwYJ8hoxqr15ez7nRcfBZdtPzmPTTwhkSVPLrP3e9QM8O5VLEOX0FpdO6sNm61Z2TSNsbHLqcEqEkf5UjZcvqSaFwwnxVAI+JGZRK92UDyn6Aa7MfyIiCxGRtSxL1887kUXMEI+ngdbK8xnlhQe+CvRaeoOHhYKBVD3RntdFpTJ4hRXj/eW3j/8TP9gWqs5jf2fdAAAAAElFTkSuQmCC";
+
+    const canvas = document.querySelector("canvas");
+    const ctx = canvas.getContext("2d");
+    const button = document.querySelector("#basket");
     const status = document.querySelector("#status");
-    const action = document.querySelector("#action");
-    const sound = document.querySelector("#sound");
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const circle = Math.PI * 2;
 
+    const bubbles = Array.from({ length: 76 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      phase: Math.random(),
+      speed: .5 + Math.random() * 1.4,
+      size: 2 + Math.random() ** 2 * 15
+    }));
+
+    let width, height, ratio, scale, top;
+    let state = "idle";
     let round = 0;
-    let audio;
-    let volume;
-    let sizzle;
-    let muted = false;
+    let depth = 0;
+    let shakeAt = -10;
+    let liftAt = -10;
+    let audio, sound, volume, noise;
 
-    function show(stage, message, label, waiting = false) {
-      scene.dataset.stage = stage;
-      status.textContent = message;
-      action.textContent = label;
-      action.disabled = waiting;
-      if (!waiting && document.activeElement === document.body) action.focus();
+    function resize() {
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      scale = Math.min(width / 530, height / 680, 1.6);
+      top = height * .48 - 185 * scale;
     }
 
-    function setVolume(level) {
-      if (volume) {
-        volume.gain.setTargetAtTime(muted ? 0 : level, audio.currentTime, .14);
+    function show(next, text, label) {
+      state = next;
+      status.textContent = text;
+      button.setAttribute("aria-label", label);
+    }
+
+    function bubble(x, y, radius, alpha) {
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = "#ffbf31";
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, circle);
+      ctx.fill();
+
+      if (radius > 4) {
+        ctx.strokeStyle = "white";
+        ctx.lineWidth = radius * .18;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(x, y, radius * .62, 3.45, 4.65);
+        ctx.stroke();
+
+        ctx.fillStyle = "white";
+        ctx.beginPath();
+        ctx.arc(x - radius * .58, y + radius * .25, radius * .11, 0, circle);
+        ctx.fill();
       }
+
+      ctx.globalAlpha = 1;
+    }
+
+    function drawBubbles(time, heat, shake, foreground) {
+      const first = foreground ? 48 : 0;
+      const last = foreground ? bubbles.length : 48;
+
+      for (let i = first; i < last; i++) {
+        const b = bubbles[i];
+        const age = (b.phase + time * b.speed * (.52 + heat * .6)) % 1;
+        const pulse = Math.sin(age * Math.PI);
+        const drift = Math.sin(age * 5 + b.phase * 9) * 13;
+        const radius = b.size * (.45 + age * .7);
+        const x = foreground
+          ? width / 2 + (b.x - .5) * 465 * scale + drift
+          : b.x * width + drift;
+        const y = foreground
+          ? top + (60 + b.y * 285 + depth * 40) * scale - age * 28
+          : b.y * height - age * 25;
+        const alpha = foreground
+          ? pulse * Math.min(.95, heat * .72 + shake * .22)
+          : pulse * (.38 + heat * .42);
+
+        bubble(x, y, radius, alpha);
+      }
+    }
+
+    function drawBasket(time, shake) {
+      ctx.save();
+      ctx.translate(width / 2, top);
+      ctx.scale(scale, scale);
+      ctx.translate(Math.sin(time * 42) * shake * 16, depth * 40 - shake * 28);
+      ctx.translate(0, 190);
+      ctx.rotate(Math.sin(time * 33) * shake * .065);
+      ctx.translate(0, -190);
+      ctx.imageSmoothingQuality = "high";
+
+      // Trek het onderste stukje van het handvat door tot voorbij het scherm.
+      ctx.drawImage(basketImage, 56, 108, 24, 2, -40.6, 365, 81.2, 650);
+      ctx.drawImage(basketImage, -230, 0, 460, 373);
+
+      ctx.translate(Math.sin(time * 31) * 15 * shake, -44 * shake);
+      ctx.translate(0, 155);
+      ctx.rotate(Math.sin(time * 28) * .14 * shake);
+      ctx.translate(0, -155);
+      ctx.drawImage(friesImage, -230, 0, 460, 373);
+      ctx.restore();
+    }
+
+    function drawDrips(seconds) {
+      if (seconds >= 1.45) return;
+
+      for (let i = 0; i < 10; i++) {
+        const age = (seconds * 1.6 + i * .17) % 1;
+        bubble(
+          width / 2 + Math.sin(i * 7) * 130 * scale,
+          top + (303 + depth * 40 + age * age * 115) * scale,
+          (2 + i % 3) * scale,
+          (1 - seconds / 1.45) * (1 - age)
+        );
+      }
+    }
+
+    function updateHitArea(shake) {
+      const offset = (depth * 40 - shake * 28) * scale;
+      button.style.setProperty("--top", `${top + offset}px`);
+      button.style.setProperty("--bottom", `${top + 315 * scale + offset}px`);
+      button.style.setProperty("--left", `${width / 2 - 230 * scale}px`);
+      button.style.setProperty("--right", `${width / 2 + 230 * scale}px`);
+      button.style.setProperty("--handle-left", `${width / 2 - 44 * scale}px`);
+      button.style.setProperty("--handle-right", `${width / 2 + 44 * scale}px`);
+    }
+
+    function frame(ms) {
+      const time = ms / 1000;
+      const still = reducedMotion.matches;
+      const hot = state === "frying" || state === "shake" || state === "lift";
+      const goal = hot ? 1 : state === "done" ? -1.1 : 0;
+      depth = still ? goal : depth + (goal - depth) * .09;
+
+      const age = time - shakeAt;
+      const shake = !still && age >= 0 && age < .7
+        ? Math.sin(Math.PI * age / .7)
+        : 0;
+      const heat = Math.max(0, depth);
+      const bubbleTime = still ? .65 : time;
+
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.fillStyle = "white";
+      ctx.fillRect(0, 0, width, height);
+
+      drawBubbles(bubbleTime, heat, shake, false);
+      if (!still && state === "done") drawDrips(time - liftAt);
+      drawBasket(time, shake);
+      if (heat > .01) drawBubbles(bubbleTime, heat, shake, true);
+      updateHitArea(shake);
+      requestAnimationFrame(frame);
+    }
+
+    function bake() {
+      show("frying", "De frietjes bakken…", "Mandje in het vet");
+
+      setTimeout(() => {
+        if (round < 2) {
+          show("shake", "Tik op het mandje om de frietjes los te schudden.", "Schud het mandje");
+        } else {
+          show("lift", "Goudbruin! Tik om de frietjes uit het vet te halen.", "Haal het mandje omhoog");
+        }
+      }, 3300);
     }
 
     async function startSound() {
@@ -241,98 +247,95 @@
 
       audio ??= new Audio();
       await audio.resume();
-      if (scene.dataset.stage === "done" || sizzle) return;
+      if (sound || state === "done") return;
 
-      const rate = audio.sampleRate;
-      const buffer = audio.createBuffer(1, rate * 4, rate);
-      const samples = buffer.getChannelData(0);
-      let pop = 0;
+      if (!noise) {
+        const rate = audio.sampleRate;
+        noise = audio.createBuffer(1, rate * 4, rate);
+        const samples = noise.getChannelData(0);
+        const decay = Math.exp(-1 / (rate * .004));
+        let pop = 0;
 
-      for (let i = 0; i < samples.length; i++) {
-        if (Math.random() < 68 / rate) pop = .4 + Math.random() * .6;
-        pop *= Math.exp(-1 / (rate * .003));
-        samples[i] = (Math.random() * 2 - 1) * (.13 + pop * .65);
+        for (let i = 0; i < samples.length; i++) {
+          if (Math.random() < 90 / rate) pop = .2 + Math.random() * .8;
+          pop *= decay;
+          samples[i] = (Math.random() * 2 - 1) * (.13 + pop * .8);
+        }
       }
 
-      const source = audio.createBufferSource();
-      source.buffer = buffer;
-      source.loop = true;
-
+      const player = audio.createBufferSource();
       const filter = audio.createBiquadFilter();
-      filter.type = "bandpass";
-      filter.frequency.value = 1650;
-      filter.Q.value = .6;
-
       const gain = audio.createGain();
+      player.buffer = noise;
+      player.loop = true;
+      filter.type = "bandpass";
+      filter.frequency.value = 1750;
+      filter.Q.value = .55;
       gain.gain.value = 0;
-      source.connect(filter).connect(gain).connect(audio.destination);
-      source.onended = () => {
-        source.disconnect();
+
+      player.connect(filter).connect(gain).connect(audio.destination);
+      player.onended = () => {
+        player.disconnect();
         filter.disconnect();
         gain.disconnect();
       };
 
+      sound = player;
       volume = gain;
-      sizzle = source;
-      source.start();
-      sound.hidden = false;
-      setVolume(.55);
+      player.start();
+      volume.gain.setTargetAtTime(.45, audio.currentTime, .14);
     }
 
-    function fry() {
-      show("fry", "De frieten bakken…", "Even wachten", true);
-
-      setTimeout(() => {
-        if (round < 2) {
-          show("shake", "Schud de frietjes los om verder te bakken.", "Schud het mandje");
-        } else {
-          show("lift", "Goudbruin! Haal de frietjes uit het vet.", "Haal het mandje omhoog");
-        }
-      }, 3200);
-    }
-
-    action.addEventListener("click", () => {
-      switch (scene.dataset.stage) {
+    button.addEventListener("click", () => {
+      switch (state) {
         case "idle":
-          startSound().catch(() => { sound.hidden = true; });
-          fry();
+        case "done":
+          round = 0;
+          bake();
+          startSound().catch(() => {});
           break;
 
         case "shake":
-          round += 1;
-          scene.dataset.round = round;
-          basket.classList.add("jolt");
-          setVolume(.95);
-          fry();
+          round++;
+          shakeAt = performance.now() / 1000;
 
-          setTimeout(() => {
-            basket.classList.remove("jolt");
-            setVolume(.55);
-          }, 650);
+          if (sound) {
+            const now = audio.currentTime;
+            volume.gain.setTargetAtTime(.82, now, .05);
+            volume.gain.setTargetAtTime(.45, now + .3, .18);
+          }
+
+          bake();
           break;
 
         case "lift":
-          setVolume(0);
-          if (sizzle) {
-            sizzle.stop(audio.currentTime + .8);
-            sizzle = null;
-          }
-          show("done", "Laat ze even uitlekken. Smakelijk!", "Bak opnieuw");
-          break;
+          liftAt = performance.now() / 1000;
 
-        case "done":
-          round = 0;
-          scene.dataset.round = 0;
-          show("idle", "", "Laat het mandje zakken");
+          if (sound) {
+            const now = audio.currentTime;
+            volume.gain.cancelScheduledValues(now);
+            volume.gain.setTargetAtTime(0, now, .15);
+            sound.stop(now + .85);
+            sound = null;
+          }
+
+          show("done", "Even laten uitlekken. Smakelijk! Tik voor een nieuwe portie.", "Bak opnieuw");
           break;
       }
     });
 
-    sound.addEventListener("click", () => {
-      muted = !muted;
-      sound.setAttribute("aria-pressed", String(muted));
-      setVolume(sizzle ? .55 : 0);
-    });
+    Promise.all([basketImage.decode(), friesImage.decode()])
+      .then(() => {
+        window.addEventListener("resize", resize);
+        resize();
+        updateHitArea(0);
+        button.hidden = false;
+        show("idle", "Tik op het mandje om te beginnen.", "Laat het mandje zakken");
+        requestAnimationFrame(frame);
+      })
+      .catch(() => {
+        status.textContent = "Het mandje kon niet laden. Controleer of de twee lange afbeeldingsregels volledig zijn gekopieerd.";
+      });
   </script>
 </body>
 </html>
