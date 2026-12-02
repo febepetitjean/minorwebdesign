@@ -1,1 +1,261 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fries Friday — Scroll is tijd</title>
 
+  <style>
+    :root {
+      --sun-x: 13%;
+      --sun-y: 66%;
+      --sun-alpha: 1;
+      --dusk: 0;
+      --progress: 0%;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: white;
+    }
+
+    main {
+      height: 610vh;
+      height: 610svh;
+    }
+
+    .scene {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100svh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: white;
+    }
+
+    .art {
+      position: relative;
+      width: min(77vw, 61svh, 34rem);
+      aspect-ratio: 1;
+      margin: 0;
+    }
+
+    .shot {
+      position: absolute;
+      inset: 7%;
+      opacity: 0;
+      transform: translateY(.6rem) scale(.98);
+      transition: opacity .32s ease, transform .38s ease;
+    }
+
+    .shot.active {
+      opacity: 1;
+      transform: none;
+    }
+
+    .shot svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .sun {
+      position: absolute;
+      left: var(--sun-x);
+      top: var(--sun-y);
+      width: clamp(3rem, 9vw, 8rem);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: #ffbe38;
+      box-shadow: 0 0 3rem #ffcd6780;
+      opacity: var(--sun-alpha);
+    }
+
+    .moon {
+      position: absolute;
+      top: 19%;
+      right: 16%;
+      width: clamp(2rem, 6vw, 5.25rem);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #b49deb;
+      box-shadow: 0 0 2rem #b49deb55;
+      opacity: var(--dusk);
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0;
+      color: #ac91e0;
+      opacity: var(--dusk);
+      pointer-events: none;
+    }
+
+    .stars span {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+    }
+
+    .clock {
+      position: fixed;
+      z-index: 2;
+      top: max(1rem, env(safe-area-inset-top));
+      right: max(1rem, env(safe-area-inset-right));
+      padding: .55em .75em;
+      border: 1px solid #35161f;
+      border-radius: .45rem;
+      background: #fff6dd;
+      color: #35161f;
+      font: 800 clamp(1rem, 2vw, 1.4rem) ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress {
+      position: fixed;
+      inset: auto auto 0 0;
+      width: var(--progress);
+      height: 4px;
+      background: #ef2f4e;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .shot { transform: none; transition: none; }
+      .sun { left: 15%; top: 34%; }
+    }
+  </style>
+</head>
+
+<body>
+  <main aria-label="Scroll is tijd — van patat tot friet">
+    <div class="scene">
+      <div class="sun" aria-hidden="true"></div>
+      <div class="moon" aria-hidden="true"></div>
+
+      <div class="stars" aria-hidden="true">
+        <span style="--x:10%; --y:20%">✦</span>
+        <span style="--x:27%; --y:13%">·</span>
+        <span style="--x:39%; --y:19%">✧</span>
+        <span style="--x:64%; --y:12%">✦</span>
+        <span style="--x:91%; --y:26%">✧</span>
+        <span style="--x:90%; --y:60%">✦</span>
+        <span style="--x:14%; --y:72%">·</span>
+      </div>
+
+      <figure class="art">
+        <div class="shot active">
+          <svg role="img" aria-label="Een hele patat">
+            <use href="friet-illustraties.svg#stap-1" width="100%" height="100%"></use>
+          </svg>
+        </div>
+
+        <div class="shot" aria-hidden="true">
+          <svg role="img" aria-label="Een patat die onder de kraan wordt gewassen">
+            <use href="friet-illustraties.svg#stap-2" width="100%" height="100%"></use>
+          </svg>
+        </div>
+
+        <div class="shot" aria-hidden="true">
+          <svg role="img" aria-label="Een patat die in frietjes wordt gesneden">
+            <use href="friet-illustraties.svg#stap-3" width="100%" height="100%"></use>
+          </svg>
+        </div>
+
+        <div class="shot" aria-hidden="true">
+          <svg role="img" aria-label="Frietjes op een rooster">
+            <use href="friet-illustraties.svg#stap-4" width="100%" height="100%"></use>
+          </svg>
+        </div>
+
+        <div class="shot" aria-hidden="true">
+          <svg role="img" aria-label="Frietjes in het mandje voor de eerste bakbeurt">
+            <use href="friet-illustraties.svg#stap-5" width="100%" height="100%"></use>
+          </svg>
+        </div>
+
+        <div class="shot" aria-hidden="true">
+          <svg role="img" aria-label="Goudgele frietjes na de tweede bakbeurt">
+            <use href="friet-illustraties.svg#stap-6" width="100%" height="100%"></use>
+          </svg>
+        </div>
+
+        <div class="shot" aria-hidden="true">
+          <svg role="img" aria-label="Frietjes in een gestreepte puntzak">
+            <use href="friet-illustraties.svg#stap-7" width="100%" height="100%"></use>
+          </svg>
+        </div>
+      </figure>
+    </div>
+  </main>
+
+  <time class="clock" id="clock" datetime="08:00">08:00</time>
+  <div class="progress" aria-hidden="true"></div>
+
+  <script>
+    const root = document.documentElement;
+    const shots = [...document.querySelectorAll(".shot")];
+    const clock = document.querySelector("#clock");
+
+    // Tijdstippen in minuten na middernacht, van 08:00 tot 21:00.
+    const times = [480, 600, 720, 900, 1080, 1170, 1260];
+
+    let active = 0;
+    let scheduled = false;
+
+    const clamp = value => Math.max(0, Math.min(1, value));
+    const set = (property, value) => root.style.setProperty(property, value);
+
+    function draw() {
+      scheduled = false;
+
+      const distance = root.scrollHeight - window.innerHeight;
+      const progress = distance > 0 ? clamp(window.scrollY / distance) : 0;
+      const position = progress * (shots.length - 1);
+      const previous = Math.min(shots.length - 2, Math.floor(position));
+      const fraction = position - previous;
+      const next = Math.round(position);
+
+      const minute = Math.round(
+        times[previous] + (times[previous + 1] - times[previous]) * fraction
+      );
+      const hours = String(Math.floor(minute / 60)).padStart(2, "0");
+      const minutes = String(minute % 60).padStart(2, "0");
+      const label = hours + ":" + minutes;
+
+      clock.textContent = label;
+      clock.dateTime = label;
+
+      if (next !== active) {
+        shots[active].classList.remove("active");
+        shots[active].setAttribute("aria-hidden", "true");
+        shots[next].classList.add("active");
+        shots[next].removeAttribute("aria-hidden");
+        active = next;
+      }
+
+      const daylight = clamp(progress / .9);
+      set("--sun-x", (13 + daylight * 74) + "%");
+      set("--sun-y", (66 - Math.sin(Math.PI * daylight) * 51) + "%");
+      set("--sun-alpha", 1 - clamp((progress - .74) / .19));
+      set("--dusk", clamp((progress - .8) / .17));
+      set("--progress", (progress * 100) + "%");
+    }
+
+    function scheduleDraw() {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener("scroll", scheduleDraw, { passive: true });
+    window.addEventListener("resize", scheduleDraw);
+    window.addEventListener("pageshow", scheduleDraw);
+    draw();
+  </script>
+</body>
+</html>
