@@ -1,506 +1,98 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="nl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Friesfriday</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@1,800&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FriesFriday</title>
 
   <style>
-    :root {
-      --red: #EF2F4E;
-      --yellow: #FFBF31;
-    }
-
     * {
       box-sizing: border-box;
     }
 
-    html, body {
-      height: 100%;
+    body {
       margin: 0;
-      overflow: hidden;
-      background: var(--red);
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: #ef2b4d;
     }
 
-    /* Achtergrond met vallende frietjes */
-
-    #pile {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 1;
+    .frietenmenu {
+      position: relative;
+      /* 2048 × 1280: de verhouding van ontwerpen.png */
+      width: min(100vw, 160vh);
+      width: min(100vw, 160svh);
     }
 
-    #pile .slot {
-      position: absolute;
-    }
-
-    #pile .b {
-      position: absolute;
-      background: var(--yellow);
-    }
-
-    /* Logo */
-
-    #logo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 2;
-      overflow: visible;
-      pointer-events: none;
-    }
-
-    #logo text {
-      font-family: "Jost", "Futura", "Century Gothic", sans-serif;
-      font-style: italic;
-      font-weight: 800;
-      font-size: 233px;
-      fill: var(--yellow);
-    }
-
-    #logo .lb {
-      fill: var(--yellow);
-    }
-
-    /* Replayknop */
-
-    .controls {
-      position: absolute;
-      z-index: 10;
-      top: calc(env(safe-area-inset-top, 0px) + 16px);
-      right: 16px;
-    }
-
-    .btn {
-      font: italic 800 14px/1 "Jost", sans-serif;
-      color: var(--yellow);
-      background: transparent;
-      border: 2px solid var(--yellow);
-      border-radius: 999px;
-      padding: 10px 18px;
-      cursor: pointer;
-    }
-
-    .btn:hover {
-      background: var(--yellow);
-      color: var(--red);
-    }
-
-    /* Klikbare frietjes */
-
-    #navigationFries {
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      pointer-events: none;
-    }
-
-    .nav-fry {
-      position: absolute;
+    .ontwerp {
       display: block;
-      width: var(--fry-length);
-      height: var(--fry-thickness);
-      transform: translate(-50%, -50%);
-      pointer-events: auto;
-      text-decoration: none;
+      width: 100%;
+      height: auto;
+    }
+
+    .editie {
+      position: absolute;
+      left: var(--links);
+      top: var(--boven);
+      width: var(--breedte);
+      height: var(--hoogte);
+      min-width: 24px;
+      min-height: 24px;
+      border-radius: 6px;
       cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
     }
 
-    .nav-fry-shape {
-      position: absolute;
-      inset: 0;
-      background: var(--yellow);
-      box-shadow: 0 0 0 var(--outline) var(--red);
-      transform: rotate(var(--angle)) skewX(-11.5deg);
-      transition: transform .3s ease, background .3s ease, filter .3s ease;
+    @media (hover: hover) {
+      .editie:hover {
+        background: rgb(255 255 255 / 14%);
+      }
     }
 
-    /* Mayonaise op de friet */
-
-    .mayo {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: min(
-        calc(var(--fry-length) * .5),
-        calc(var(--fry-thickness) * 3.1)
-      );
-      aspect-ratio: 3 / 2;
-      background: url("./mayo.png") center / contain no-repeat;
-      filter: drop-shadow(0 2px 2px rgba(89, 49, 8, .25));
-      transform: translate(-50%, -58%) skewX(11.5deg);
-      transform-origin: center;
-      transition: transform .3s ease;
-      pointer-events: none;
-    }
-
-    .nav-fry:hover .nav-fry-shape,
-    .nav-fry:focus-visible .nav-fry-shape {
-      transform:
-        translateY(-18px)
-        rotate(var(--angle))
-        skewX(-11.5deg)
-        scale(1.08);
-      background: #FFE17A;
-      filter: drop-shadow(0 8px 5px rgba(0, 0, 0, .12));
-    }
-
-    .nav-fry:hover .mayo,
-    .nav-fry:focus-visible .mayo {
-      transform: translate(-50%, -58%) skewX(11.5deg) scale(1.18);
-    }
-
-    /* Labels boven de frietjes */
-
-    .fry-label {
-      position: absolute;
-      bottom: calc(100% + 38px);
-      left: 50%;
-      transform: translate(-50%, 10px);
-      color: #fff;
-      font-family: "Jost", sans-serif;
-      font-style: italic;
-      font-weight: 800;
-      font-size: clamp(13px, 1.5vw, 21px);
-      white-space: nowrap;
-      text-align: center;
-      opacity: 0;
-      visibility: hidden;
-      transition: .25s ease;
-      pointer-events: none;
-    }
-
-    .nav-fry:hover .fry-label,
-    .nav-fry:focus-visible .fry-label {
-      opacity: 1;
-      visibility: visible;
-      transform: translate(-50%, 0);
-    }
-
-    .nav-fry:focus-visible {
+    .editie:focus-visible {
       outline: 3px solid white;
-      outline-offset: 12px;
-    }
-
-    @media (max-width: 600px) {
-      .fry-label {
-        font-size: 12px;
-        bottom: calc(100% + 22px);
-      }
-
-      .nav-fry:hover .nav-fry-shape {
-        transform: translateY(-10px) rotate(var(--angle)) skewX(-11.5deg);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .nav-fry-shape,
-      .fry-label,
-      .mayo {
-        transition: none;
-      }
+      outline-offset: -3px;
+      background: rgb(255 255 255 / 14%);
     }
   </style>
 </head>
 
 <body>
-  <div id="pile" aria-hidden="true"></div>
+  <main>
+    <nav class="frietenmenu" aria-label="FriesFriday-edities">
+      <img
+        class="ontwerp"
+        src="ontwerpen.png"
+        width="2048"
+        height="1280"
+        alt="FriesFriday"
+      >
 
-  <svg id="logo"
-       viewBox="0 0 2576 1449"
-       preserveAspectRatio="xMidYMid meet"
-       role="img"
-       aria-label="Friesfriday">
+      <a class="editie" href="./01tekst/"
+         aria-label="01 – Tekst"
+         style="--links: 45.5%; --boven: 11.5%; --breedte: 12.5%; --hoogte: 11.5%;"></a>
 
-    <text x="480" y="774"
-          textLength="297"
-          lengthAdjust="spacingAndGlyphs">FR</text>
+      <a class="editie" href="./02hetbeeld/"
+         aria-label="02 – Het beeld"
+         style="--links: 72%; --boven: 0%; --breedte: 12%; --hoogte: 12.5%;"></a>
 
-    <text x="879" y="774"
-          textLength="593"
-          lengthAdjust="spacingAndGlyphs">ESFR</text>
+      <a class="editie" href="./03tweeschermen/"
+         aria-label="03 – Twee schermen"
+         style="--links: 85.5%; --boven: 30%; --breedte: 9%; --hoogte: 18%;"></a>
 
-    <text x="1575" y="774"
-          textLength="513"
-          lengthAdjust="spacingAndGlyphs">DAY</text>
+      <a class="editie" href="./04dehandeling/"
+         aria-label="04 – De handeling"
+         style="--links: 91.5%; --boven: 61%; --breedte: 8.5%; --hoogte: 13%;"></a>
 
-    <polygon class="lb" points="886,328 938,330 847,774 795,774"/>
-    <polygon class="lb" points="1581,328 1633,330 1542,774 1490,774"/>
-  </svg>
+      <a class="editie" href="./05scrollistijd/"
+         aria-label="05 – Scroll is tijd"
+         style="--links: 72%; --boven: 76%; --breedte: 11%; --hoogte: 15.5%;"></a>
 
-  <div class="controls">
-    <button class="btn replay" type="button">Replay</button>
-  </div>
-
-  <nav id="navigationFries" aria-label="Paginanavigatie">
-    <a class="nav-fry"
-       id="fry02"
-       href="02hetbeeld.html"
-       aria-label="02. Het beeld">
-      <span class="nav-fry-shape">
-        <span class="mayo" aria-hidden="true"></span>
-      </span>
-      <span class="fry-label">02. HET BEELD</span>
-    </a>
-
-    <a class="nav-fry"
-       id="fry03"
-       href="03tweeschermen.html"
-       aria-label="03. Twee schermen">
-      <span class="nav-fry-shape">
-        <span class="mayo" aria-hidden="true"></span>
-      </span>
-      <span class="fry-label">03. TWEE SCHERMEN</span>
-    </a>
-
-    <a class="nav-fry"
-       id="fry04"
-       href="04dehandeling.html"
-       aria-label="04. De handeling">
-      <span class="nav-fry-shape">
-        <span class="mayo" aria-hidden="true"></span>
-      </span>
-      <span class="fry-label">04. DE HANDELING</span>
-    </a>
-  </nav>
-
-  <script>
-    (function () {
-      var SKEW = -11.5;
-      var LAYERS = 4;
-      var PITCH = 9.5;
-      var LAYER_STEP = 1.9;
-      var BASE = 2.4;
-      var L = 17.3;
-      var T = 2;
-
-      var reduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-
-      var pile = document.getElementById("pile");
-      var svg = document.getElementById("logo");
-      var logoBars = svg.querySelectorAll(".lb");
-      var running = [];
-
-      function rnd(a, b) {
-        return a + Math.random() * (b - a);
-      }
-
-      function dropFrames(fromY, bounce, transform) {
-        return [
-          {
-            offset: 0,
-            transform: transform(fromY),
-            easing: "cubic-bezier(.55,0,.9,.6)"
-          },
-          {
-            offset: .60,
-            transform: transform(0),
-            easing: "cubic-bezier(.2,.7,.4,1)"
-          },
-          {
-            offset: .76,
-            transform: transform(-bounce),
-            easing: "cubic-bezier(.6,0,.9,.5)"
-          },
-          {
-            offset: .88,
-            transform: transform(0),
-            easing: "cubic-bezier(.2,.7,.4,1)"
-          },
-          {
-            offset: .94,
-            transform: transform(-bounce * .26),
-            easing: "cubic-bezier(.6,0,.9,.5)"
-          },
-          {
-            offset: 1,
-            transform: transform(0)
-          }
-        ];
-      }
-
-      function positionNavigation(u, H) {
-        var fries = [
-          { id: "fry02", x: .24, bottom: 4.8, angle: -13 },
-          { id: "fry03", x: .50, bottom: 6.5, angle: 12 },
-          { id: "fry04", x: .77, bottom: 4.5, angle: -10 }
-        ];
-
-        fries.forEach(function (item) {
-          var el = document.getElementById(item.id);
-
-          el.style.left = (item.x * 100) + "%";
-          el.style.top = (H - (item.bottom + T / 2) * u) + "px";
-          el.style.setProperty("--fry-length", (L * u) + "px");
-          el.style.setProperty("--fry-thickness", (T * u) + "px");
-          el.style.setProperty("--outline", (.22 * u) + "px");
-          el.style.setProperty("--angle", item.angle + "deg");
-
-          if (!reduced) {
-            running.push(
-              el.animate(
-                dropFrames(-(H + L * u), .035 * H, function (y) {
-                  return "translate(-50%, -50%) translateY(" + y + "px)";
-                }),
-                {
-                  duration: 1650,
-                  delay: 450,
-                  fill: "both"
-                }
-              )
-            );
-          }
-        });
-      }
-
-      function play() {
-        running.forEach(function (animation) {
-          animation.cancel();
-        });
-
-        running = [];
-        pile.innerHTML = "";
-
-        var W = window.innerWidth;
-        var H = window.innerHeight;
-        var rect = svg.getBoundingClientRect();
-        var s = Math.min(rect.width / 2576, rect.height / 1449);
-        var top0 = rect.top + (rect.height - 1449 * s) / 2;
-        var u = s * 25.76;
-
-        /* De twee logobalken vallen op hun plek. */
-
-        if (!reduced) {
-          var from = -(top0 + 774 * s) / s - 60;
-
-          logoBars.forEach(function (el, k) {
-            running.push(
-              el.animate(
-                dropFrames(from, .035 * H / s, function (y) {
-                  return "translateY(" + y + "px)";
-                }),
-                {
-                  duration: 1500,
-                  delay: k * 140,
-                  fill: "both"
-                }
-              )
-            );
-          });
-        }
-
-        /* De gele frietjes vormen onderaan een stapel. */
-
-        var perLayer = Math.ceil(W / (PITCH * u)) + 2;
-        var n = 0;
-
-        for (var r = 0; r < LAYERS; r++) {
-          for (var i = 0; i < perLayer; i++) {
-            var sign = ((i + r) % 2 === 0) ? 1 : -1;
-            var tilt = sign * rnd(7, 17);
-
-            var x = (
-              i * PITCH +
-              (r % 2 ? PITCH / 2 : 0) -
-              8 +
-              rnd(-1.2, 1.2)
-            ) * u;
-
-            var y = (BASE + r * LAYER_STEP + rnd(-.3, .3)) * u;
-            var endRot = "rotate(" + (90 + tilt) + "deg) skewX(" + SKEW + "deg)";
-
-            var slot = document.createElement("div");
-            slot.className = "slot";
-            slot.style.zIndex = n;
-            slot.style.left = x + "px";
-            slot.style.bottom = y + "px";
-            slot.style.width = (L * u) + "px";
-            slot.style.height = (T * u) + "px";
-
-            var fry = document.createElement("div");
-            fry.className = "b";
-            fry.style.width = (T * u) + "px";
-            fry.style.height = (L * u) + "px";
-            fry.style.left = (((L - T) / 2) * u) + "px";
-            fry.style.top = (((T - L) / 2) * u) + "px";
-            fry.style.boxShadow = "0 0 0 " + (.22 * u) + "px #EF2F4E";
-            fry.style.transform = endRot;
-
-            slot.appendChild(fry);
-            pile.appendChild(slot);
-
-            if (!reduced) {
-              var delay = 80 + n * 45 + rnd(0, 120);
-              var duration = 1400 + rnd(0, 300);
-              var start =
-                "rotate(" + rnd(-14, 14).toFixed(1) + "deg) skewX(" + SKEW + "deg)";
-
-              running.push(
-                slot.animate(
-                  dropFrames(
-                    -(H + L * u + r * 40),
-                    .035 * H,
-                    function (positionY) {
-                      return "translateY(" + positionY + "px)";
-                    }
-                  ),
-                  {
-                    duration: duration,
-                    delay: delay,
-                    fill: "both"
-                  }
-                )
-              );
-
-              running.push(
-                fry.animate(
-                  [
-                    { offset: 0, transform: start },
-                    { offset: .30, transform: start, easing: "ease-in-out" },
-                    { offset: .60, transform: endRot },
-                    { offset: 1, transform: endRot }
-                  ],
-                  {
-                    duration: duration,
-                    delay: delay,
-                    fill: "both"
-                  }
-                )
-              );
-            }
-
-            n++;
-          }
-        }
-
-        positionNavigation(u, H);
-      }
-
-      document.querySelector(".replay").addEventListener("click", play);
-
-      var resizeTimer;
-
-      window.addEventListener("resize", function () {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(play, 250);
-      });
-
-      (
-        document.fonts && document.fonts.ready
-          ? document.fonts.ready
-          : Promise.resolve()
-      ).then(play);
-    })();
-  </script>
+      <a class="editie" href="./06deplaats/"
+         aria-label="06 – De plaats"
+         style="--links: 47%; --boven: 68%; --breedte: 12%; --hoogte: 14%;"></a>
+    </nav>
+  </main>
 </body>
 </html>
