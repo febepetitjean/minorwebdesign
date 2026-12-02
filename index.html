@@ -26,8 +26,6 @@
       background: var(--red);
     }
 
-    /* Achtergrond met vallende frietjes */
-
     #pile {
       position: absolute;
       inset: 0;
@@ -44,8 +42,6 @@
       position: absolute;
       background: var(--yellow);
     }
-
-    /* Logo */
 
     #logo {
       position: absolute;
@@ -69,8 +65,6 @@
       fill: var(--yellow);
     }
 
-    /* Replayknop */
-
     .controls {
       position: absolute;
       z-index: 10;
@@ -92,8 +86,6 @@
       background: var(--yellow);
       color: var(--red);
     }
-
-    /* Klikbare frietjes */
 
     #navigationFries {
       position: absolute;
@@ -123,8 +115,6 @@
       transition: transform .3s ease, background .3s ease, filter .3s ease;
     }
 
-    /* Mayonaise op de friet */
-
     .mayo {
       position: absolute;
       left: 50%;
@@ -144,11 +134,7 @@
 
     .nav-fry:hover .nav-fry-shape,
     .nav-fry:focus-visible .nav-fry-shape {
-      transform:
-        translateY(-18px)
-        rotate(var(--angle))
-        skewX(-11.5deg)
-        scale(1.08);
+      transform: translateY(-18px) rotate(var(--angle)) skewX(-11.5deg) scale(1.08);
       background: #FFE17A;
       filter: drop-shadow(0 8px 5px rgba(0, 0, 0, .12));
     }
@@ -158,11 +144,9 @@
       transform: translate(-50%, -58%) skewX(11.5deg) scale(1.18);
     }
 
-    /* Labels boven de frietjes */
-
     .fry-label {
       position: absolute;
-      bottom: calc(100% + 38px);
+      bottom: calc(100% + 24px);
       left: 50%;
       transform: translate(-50%, 10px);
       color: #fff;
@@ -176,6 +160,11 @@
       visibility: hidden;
       transition: .25s ease;
       pointer-events: none;
+    }
+
+    .nav-fry:hover,
+    .nav-fry:focus-visible {
+      z-index: 1;
     }
 
     .nav-fry:hover .fry-label,
@@ -193,11 +182,25 @@
     @media (max-width: 600px) {
       .fry-label {
         font-size: 12px;
-        bottom: calc(100% + 22px);
+        bottom: calc(100% + 14px);
       }
 
-      .nav-fry:hover .nav-fry-shape {
+      .nav-fry:hover .nav-fry-shape,
+      .nav-fry:focus-visible .nav-fry-shape {
         transform: translateY(-10px) rotate(var(--angle)) skewX(-11.5deg);
+      }
+    }
+
+    @media (hover: none) {
+      #fry05 .fry-label,
+      #fry06 .fry-label {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0);
+        pointer-events: auto;
+        padding: 3px 6px;
+        border-radius: 5px;
+        background: var(--red);
       }
     }
 
@@ -219,17 +222,11 @@
        preserveAspectRatio="xMidYMid meet"
        role="img"
        aria-label="Friesfriday">
-
-    <text x="480" y="774"
-          textLength="297"
+    <text x="480" y="774" textLength="297"
           lengthAdjust="spacingAndGlyphs">FR</text>
-
-    <text x="879" y="774"
-          textLength="593"
+    <text x="879" y="774" textLength="593"
           lengthAdjust="spacingAndGlyphs">ESFR</text>
-
-    <text x="1575" y="774"
-          textLength="513"
+    <text x="1575" y="774" textLength="513"
           lengthAdjust="spacingAndGlyphs">DAY</text>
 
     <polygon class="lb" points="886,328 938,330 847,774 795,774"/>
@@ -241,34 +238,45 @@
   </div>
 
   <nav id="navigationFries" aria-label="Paginanavigatie">
-    <a class="nav-fry"
-       id="fry02"
-       href="02hetbeeld.html"
-       aria-label="02. Het beeld">
+    <a class="nav-fry" id="fry02" href="02hetbeeld.html" aria-label="02. Het beeld">
       <span class="nav-fry-shape">
         <span class="mayo" aria-hidden="true"></span>
       </span>
       <span class="fry-label">02. HET BEELD</span>
     </a>
 
-    <a class="nav-fry"
-       id="fry03"
-       href="03tweeschermen.html"
-       aria-label="03. Twee schermen">
+    <a class="nav-fry" id="fry03" href="03tweeschermen.html" aria-label="03. Twee schermen">
       <span class="nav-fry-shape">
         <span class="mayo" aria-hidden="true"></span>
       </span>
       <span class="fry-label">03. TWEE SCHERMEN</span>
     </a>
 
-    <a class="nav-fry"
-       id="fry04"
-       href="04dehandeling.html"
-       aria-label="04. De handeling">
+    <a class="nav-fry" id="fry04" href="04dehandeling.html" aria-label="04. De handeling">
       <span class="nav-fry-shape">
         <span class="mayo" aria-hidden="true"></span>
       </span>
       <span class="fry-label">04. DE HANDELING</span>
+    </a>
+
+    <a class="nav-fry"
+       id="fry05"
+       href="https://febepetitjean.github.io/minorwebdesign/05scrollistijd"
+       aria-label="05. Scroll is tijd">
+      <span class="nav-fry-shape">
+        <span class="mayo" aria-hidden="true"></span>
+      </span>
+      <span class="fry-label">05. SCROLL IS TIJD</span>
+    </a>
+
+    <a class="nav-fry"
+       id="fry06"
+       href="https://febepetitjean.github.io/minorwebdesign/06deplaats"
+       aria-label="06. De plaats">
+      <span class="nav-fry-shape">
+        <span class="mayo" aria-hidden="true"></span>
+      </span>
+      <span class="fry-label">06. DE PLAATS</span>
     </a>
   </nav>
 
@@ -297,50 +305,31 @@
 
       function dropFrames(fromY, bounce, transform) {
         return [
-          {
-            offset: 0,
-            transform: transform(fromY),
-            easing: "cubic-bezier(.55,0,.9,.6)"
-          },
-          {
-            offset: .60,
-            transform: transform(0),
-            easing: "cubic-bezier(.2,.7,.4,1)"
-          },
-          {
-            offset: .76,
-            transform: transform(-bounce),
-            easing: "cubic-bezier(.6,0,.9,.5)"
-          },
-          {
-            offset: .88,
-            transform: transform(0),
-            easing: "cubic-bezier(.2,.7,.4,1)"
-          },
-          {
-            offset: .94,
-            transform: transform(-bounce * .26),
-            easing: "cubic-bezier(.6,0,.9,.5)"
-          },
-          {
-            offset: 1,
-            transform: transform(0)
-          }
+          { offset: 0, transform: transform(fromY), easing: "cubic-bezier(.55,0,.9,.6)" },
+          { offset: .60, transform: transform(0), easing: "cubic-bezier(.2,.7,.4,1)" },
+          { offset: .76, transform: transform(-bounce), easing: "cubic-bezier(.6,0,.9,.5)" },
+          { offset: .88, transform: transform(0), easing: "cubic-bezier(.2,.7,.4,1)" },
+          { offset: .94, transform: transform(-bounce * .26), easing: "cubic-bezier(.6,0,.9,.5)" },
+          { offset: 1, transform: transform(0) }
         ];
       }
 
       function positionNavigation(u, H) {
+        var rowGap = Math.max(6 * u, 42);
+
         var fries = [
-          { id: "fry02", x: .24, bottom: 4.8, angle: -13 },
-          { id: "fry03", x: .50, bottom: 6.5, angle: 12 },
-          { id: "fry04", x: .77, bottom: 4.5, angle: -10 }
+          { id: "fry02", x: .24, bottom: 4.8 * u + rowGap, angle: -13 },
+          { id: "fry03", x: .50, bottom: 6.5 * u + rowGap, angle: 12 },
+          { id: "fry04", x: .77, bottom: 4.5 * u + rowGap, angle: -10 },
+          { id: "fry05", x: .35, bottom: 4.8 * u, angle: 10 },
+          { id: "fry06", x: .65, bottom: 4.5 * u, angle: -12 }
         ];
 
         fries.forEach(function (item) {
           var el = document.getElementById(item.id);
 
           el.style.left = (item.x * 100) + "%";
-          el.style.top = (H - (item.bottom + T / 2) * u) + "px";
+          el.style.top = (H - item.bottom - (T / 2) * u) + "px";
           el.style.setProperty("--fry-length", (L * u) + "px");
           el.style.setProperty("--fry-thickness", (T * u) + "px");
           el.style.setProperty("--outline", (.22 * u) + "px");
@@ -378,8 +367,6 @@
         var top0 = rect.top + (rect.height - 1449 * s) / 2;
         var u = s * 25.76;
 
-        /* De twee logobalken vallen op hun plek. */
-
         if (!reduced) {
           var from = -(top0 + 774 * s) / s - 60;
 
@@ -398,8 +385,6 @@
             );
           });
         }
-
-        /* De gele frietjes vormen onderaan een stapel. */
 
         var perLayer = Math.ceil(W / (PITCH * u)) + 2;
         var n = 0;
