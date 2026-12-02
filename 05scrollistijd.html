@@ -18,12 +18,12 @@
 
     body {
       margin: 0;
-      background: white;
+      background: #fff;
     }
 
     main {
-      height: 610vh;
-      height: 610svh;
+      min-height: 610vh;
+      min-height: 610svh;
     }
 
     .scene {
@@ -34,33 +34,28 @@
       display: grid;
       place-items: center;
       overflow: hidden;
-      background: white;
     }
 
-    .art {
+    .illustrations {
       position: relative;
-      width: min(77vw, 61svh, 34rem);
+      width: min(80vw, 61svh, 34rem);
       aspect-ratio: 1;
       margin: 0;
     }
 
-    .shot {
+    .illustration {
       position: absolute;
       inset: 7%;
+      width: 86%;
+      height: 86%;
       opacity: 0;
       transform: translateY(.6rem) scale(.98);
       transition: opacity .32s ease, transform .38s ease;
     }
 
-    .shot.active {
+    .illustration.active {
       opacity: 1;
       transform: none;
-    }
-
-    .shot svg {
-      display: block;
-      width: 100%;
-      height: 100%;
     }
 
     .sun {
@@ -93,7 +88,6 @@
       inset: 0;
       color: #ac91e0;
       opacity: var(--dusk);
-      pointer-events: none;
     }
 
     .stars span {
@@ -125,7 +119,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .shot { transform: none; transition: none; }
+      .illustration { transform: none; transition: none; }
       .sun { left: 15%; top: 34%; }
     }
   </style>
@@ -147,48 +141,34 @@
         <span style="--x:14%; --y:72%">·</span>
       </div>
 
-      <figure class="art">
-        <div class="shot active">
-          <svg role="img" aria-label="Een hele patat">
-            <use href="friet-illustraties.svg#stap-1" width="100%" height="100%"></use>
-          </svg>
-        </div>
+      <figure class="illustrations">
+        <svg class="illustration active" role="img" aria-label="Een hele patat">
+          <use href="./friet-illustraties.svg#stap-1" width="100%" height="100%"></use>
+        </svg>
 
-        <div class="shot" aria-hidden="true">
-          <svg role="img" aria-label="Een patat die onder de kraan wordt gewassen">
-            <use href="friet-illustraties.svg#stap-2" width="100%" height="100%"></use>
-          </svg>
-        </div>
+        <svg class="illustration" role="img" aria-label="Een patat die onder de kraan wordt gewassen" aria-hidden="true">
+          <use href="./friet-illustraties.svg#stap-2" width="100%" height="100%"></use>
+        </svg>
 
-        <div class="shot" aria-hidden="true">
-          <svg role="img" aria-label="Een patat die in frietjes wordt gesneden">
-            <use href="friet-illustraties.svg#stap-3" width="100%" height="100%"></use>
-          </svg>
-        </div>
+        <svg class="illustration" role="img" aria-label="Een patat die in frietjes wordt gesneden" aria-hidden="true">
+          <use href="./friet-illustraties.svg#stap-3" width="100%" height="100%"></use>
+        </svg>
 
-        <div class="shot" aria-hidden="true">
-          <svg role="img" aria-label="Frietjes op een rooster">
-            <use href="friet-illustraties.svg#stap-4" width="100%" height="100%"></use>
-          </svg>
-        </div>
+        <svg class="illustration" role="img" aria-label="Frietjes op een rooster" aria-hidden="true">
+          <use href="./friet-illustraties.svg#stap-4" width="100%" height="100%"></use>
+        </svg>
 
-        <div class="shot" aria-hidden="true">
-          <svg role="img" aria-label="Frietjes in het mandje voor de eerste bakbeurt">
-            <use href="friet-illustraties.svg#stap-5" width="100%" height="100%"></use>
-          </svg>
-        </div>
+        <svg class="illustration" role="img" aria-label="Frietjes tijdens de eerste bakbeurt" aria-hidden="true">
+          <use href="./friet-illustraties.svg#stap-5" width="100%" height="100%"></use>
+        </svg>
 
-        <div class="shot" aria-hidden="true">
-          <svg role="img" aria-label="Goudgele frietjes na de tweede bakbeurt">
-            <use href="friet-illustraties.svg#stap-6" width="100%" height="100%"></use>
-          </svg>
-        </div>
+        <svg class="illustration" role="img" aria-label="Goudgele frietjes na de tweede bakbeurt" aria-hidden="true">
+          <use href="./friet-illustraties.svg#stap-6" width="100%" height="100%"></use>
+        </svg>
 
-        <div class="shot" aria-hidden="true">
-          <svg role="img" aria-label="Frietjes in een gestreepte puntzak">
-            <use href="friet-illustraties.svg#stap-7" width="100%" height="100%"></use>
-          </svg>
-        </div>
+        <svg class="illustration" role="img" aria-label="Frietjes in een gestreepte puntzak" aria-hidden="true">
+          <use href="./friet-illustraties.svg#stap-7" width="100%" height="100%"></use>
+        </svg>
       </figure>
     </div>
   </main>
@@ -198,7 +178,7 @@
 
   <script>
     const root = document.documentElement;
-    const shots = [...document.querySelectorAll(".shot")];
+    const illustrations = [...document.querySelectorAll(".illustration")];
     const clock = document.querySelector("#clock");
 
     // Tijdstippen in minuten na middernacht, van 08:00 tot 21:00.
@@ -215,26 +195,26 @@
 
       const distance = root.scrollHeight - window.innerHeight;
       const progress = distance > 0 ? clamp(window.scrollY / distance) : 0;
-      const position = progress * (shots.length - 1);
-      const previous = Math.min(shots.length - 2, Math.floor(position));
+      const position = progress * (illustrations.length - 1);
+      const previous = Math.min(times.length - 2, Math.floor(position));
       const fraction = position - previous;
       const next = Math.round(position);
 
-      const minute = Math.round(
+      const time = Math.round(
         times[previous] + (times[previous + 1] - times[previous]) * fraction
       );
-      const hours = String(Math.floor(minute / 60)).padStart(2, "0");
-      const minutes = String(minute % 60).padStart(2, "0");
+      const hours = String(Math.floor(time / 60)).padStart(2, "0");
+      const minutes = String(time % 60).padStart(2, "0");
       const label = hours + ":" + minutes;
 
       clock.textContent = label;
       clock.dateTime = label;
 
       if (next !== active) {
-        shots[active].classList.remove("active");
-        shots[active].setAttribute("aria-hidden", "true");
-        shots[next].classList.add("active");
-        shots[next].removeAttribute("aria-hidden");
+        illustrations[active].classList.remove("active");
+        illustrations[active].setAttribute("aria-hidden", "true");
+        illustrations[next].classList.add("active");
+        illustrations[next].removeAttribute("aria-hidden");
         active = next;
       }
 
