@@ -3,61 +3,256 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>02hetbeeld</title>
+  <title>Fries Friday — Scheur je bestelling open</title>
 
   <style>
-    body {
+    * { box-sizing: border-box; }
+
+    html, body {
       margin: 0;
-      background: #000;
+      overflow: hidden;
+      background: #e2d9c6;
     }
 
-    #beeldknop {
+    main {
       position: relative;
-      display: block;
-      width: 100%;
       height: 100vh;
       height: 100dvh;
-      padding: 0;
-      border: 0;
-      background: #000;
-      cursor: pointer;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 42% 52%, #ad864f38, transparent 47%),
+        repeating-linear-gradient(124deg, #fff5 0 1px, transparent 1px 41px),
+        linear-gradient(148deg, #fffdf6, #e1d7c3 65%, #f9f4e8);
     }
 
-    #beeldknop:focus-visible {
-      outline: 2px solid white;
-      outline-offset: -4px;
+    .frieten {
+      position: absolute;
+      left: 44%;
+      top: 50%;
+      translate: -50% -50%;
+      width: min(67vw, 105vh);
+      height: min(72vh, 58vw);
+      background: radial-gradient(ellipse, #74501e49, transparent 66%);
     }
 
-    #achtergrond {
-      display: block;
+    .frieten img {
+      position: absolute;
+      translate: -50% -50%;
+      rotate: var(--hoek);
+      height: var(--lengte);
+      width: auto;
+      filter: drop-shadow(2px 4px 3px #50270063);
+    }
+
+    canvas {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    @media (orientation: portrait) {
+      .frieten {
+        left: 47%;
+        top: 44%;
+        width: 95vw;
+        height: min(55vh, 112vw);
+      }
     }
   </style>
 </head>
 <body>
-  <button id="beeldknop" type="button" aria-label="Toon het volgende beeld">
-    <img id="achtergrond" alt="" draggable="false">
-  </button>
+  <main>
+    <div class="frieten" role="img" aria-label="Een stapel goudbruine frieten"></div>
+    <canvas aria-hidden="true"></canvas>
+  </main>
 
   <script>
-    const beeldknop = document.querySelector('#beeldknop');
-    const achtergrond = document.querySelector('#achtergrond');
+    const bestanden = [
+      './friet-1-gebakken(1).png',
+      './friet-2-gebakken(1).png',
+      './friet-3-gebakken(1).png',
+      './friet-4-gebakken(1).png',
+      './friet-5-gebakken(1).png',
+      './friet-6-gebakken(1).png'
+    ];
 
-    const beelden = [13, 14, 15, 16, 17].map(nummer => {
-      const afbeelding = new Image();
-      afbeelding.src = `./WEBDESIGN-${nummer}.png`;
-      return afbeelding;
+    const stapel = document.querySelector('.frieten');
+    const canvas = document.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    const papier = document.createElement('canvas');
+    const papierCtx = papier.getContext('2d');
+    const scheuren = [];
+    let breedte, hoogte, vorigPunt, frame;
+
+    function maakToeval(seed) {
+      return () => {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+    }
+
+    const frietToeval = maakToeval(41);
+
+    for (let i = 0; i < 104; i++) {
+      const hoek = frietToeval() * Math.PI * 2;
+      const afstand = Math.sqrt(frietToeval()) * (i < 86 ? 0.79 : 1);
+      const friet = new Image();
+
+      friet.alt = '';
+      friet.draggable = false;
+      friet.src = bestanden[i % bestanden.length];
+      friet.style.left = `${50 + 47 * Math.cos(hoek) * afstand}%`;
+      friet.style.top = `${50 + 46 * Math.sin(hoek) * afstand}%`;
+      friet.style.setProperty('--lengte', `${23 + frietToeval() * 18}%`);
+      friet.style.setProperty('--hoek', `${frietToeval() * 360}deg`);
+      stapel.append(friet);
+    }
+
+    function tekenPapier() {
+      const toeval = maakToeval(73);
+      const basis = papierCtx.createLinearGradient(0, 0, breedte, hoogte);
+      basis.addColorStop(0, '#fdfbf4');
+      basis.addColorStop(0.52, '#e9e1d2');
+      basis.addColorStop(1, '#f8f3e7');
+      papierCtx.fillStyle = basis;
+      papierCtx.fillRect(0, 0, breedte, hoogte);
+
+      for (let i = 0; i < 38; i++) {
+        const x = toeval() * breedte;
+        const y = toeval() * hoogte;
+        const dx = (toeval() - 0.5) * breedte * 0.9;
+        const dy = (toeval() - 0.5) * hoogte * 0.7;
+        const lengte = Math.hypot(dx, dy) || 1;
+        const diepte = 8 + toeval() * Math.min(breedte, hoogte) * 0.13;
+
+        for (const kant of [-1, 1]) {
+          const vx = -dy / lengte * diepte * kant;
+          const vy = dx / lengte * diepte * kant;
+          const tint = papierCtx.createLinearGradient(x, y, x + vx, y + vy);
+          tint.addColorStop(0, kant < 0 ? '#fffdf8b8' : '#79664832');
+          tint.addColorStop(1, '#ffffff00');
+
+          papierCtx.fillStyle = tint;
+          papierCtx.beginPath();
+          papierCtx.moveTo(x, y);
+          papierCtx.lineTo(x + dx * 0.42 + vx, y + dy * 0.42 + vy);
+          papierCtx.lineTo(x + dx, y + dy);
+          papierCtx.fill();
+        }
+      }
+
+      for (let i = 0; i < 13000; i++) {
+        papierCtx.fillStyle = toeval() < 0.5 ? '#564a3210' : '#ffffff66';
+        papierCtx.fillRect(toeval() * breedte, toeval() * hoogte, 1, 1);
+      }
+    }
+
+    function teken() {
+      frame = undefined;
+      ctx.clearRect(0, 0, breedte, hoogte);
+      ctx.drawImage(papier, 0, 0, breedte, hoogte);
+
+      if (!scheuren.length) return;
+
+      ctx.beginPath();
+
+      for (const { x, y, punten } of scheuren) {
+        punten.forEach(([dx, dy], index) => {
+          const px = x * breedte + dx;
+          const py = y * hoogte + dy;
+
+          if (index === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.closePath();
+      }
+
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#78684b57';
+      ctx.lineWidth = 9;
+      ctx.stroke();
+      ctx.strokeStyle = '#fffcf1';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    function vraagTekening() {
+      if (frame === undefined) frame = requestAnimationFrame(teken);
+    }
+
+    function pasFormaatAan() {
+      const vak = canvas.getBoundingClientRect();
+      breedte = vak.width;
+      hoogte = vak.height;
+      const schaal = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = papier.width = Math.round(breedte * schaal);
+      canvas.height = papier.height = Math.round(hoogte * schaal);
+      ctx.setTransform(schaal, 0, 0, schaal, 0, 0);
+      papierCtx.setTransform(schaal, 0, 0, schaal, 0, 0);
+
+      vorigPunt = null;
+      tekenPapier();
+      vraagTekening();
+    }
+
+    function scheur(event) {
+      const vak = canvas.getBoundingClientRect();
+      const x = event.clientX - vak.left;
+      const y = event.clientY - vak.top;
+      const straal = Math.max(19, Math.min(42, Math.min(breedte, hoogte) * 0.046));
+      const begin = vorigPunt || { x, y };
+      const afstand = Math.hypot(x - begin.x, y - begin.y);
+
+      if (vorigPunt && afstand < 7) return;
+
+      const stappen = Math.max(1, Math.ceil(afstand / (straal * 0.72)));
+
+      for (let stap = 1; stap <= stappen; stap++) {
+        const deel = stap / stappen;
+        const punten = Array.from({ length: 14 }, (_, index) => {
+          const hoek = index * Math.PI * 2 / 14;
+          const radius = straal * (0.72 + Math.random() * 0.57);
+
+          return [radius * Math.cos(hoek), radius * Math.sin(hoek)];
+        });
+
+        scheuren.push({
+          x: (begin.x + (x - begin.x) * deel) / breedte,
+          y: (begin.y + (y - begin.y) * deel) / hoogte,
+          punten
+        });
+      }
+
+      vorigPunt = { x, y };
+      vraagTekening();
+    }
+
+    canvas.addEventListener('pointermove', event => {
+      if (event.isPrimary && (event.pointerType === 'mouse' || event.buttons === 1)) {
+        scheur(event);
+      }
     });
 
-    let huidigBeeld = 0;
-    achtergrond.src = beelden[huidigBeeld].src;
-
-    beeldknop.addEventListener('click', () => {
-      huidigBeeld = (huidigBeeld + 1) % beelden.length;
-      achtergrond.src = beelden[huidigBeeld].src;
+    canvas.addEventListener('pointerdown', event => {
+      if (!event.isPrimary) return;
+      if (event.pointerType !== 'mouse') canvas.setPointerCapture(event.pointerId);
+      scheur(event);
     });
+
+    for (const naam of ['pointerleave', 'pointerup', 'pointercancel']) {
+      canvas.addEventListener(naam, () => { vorigPunt = null; });
+    }
+
+    pasFormaatAan();
+    new ResizeObserver(pasFormaatAan).observe(canvas);
   </script>
 </body>
 </html>
