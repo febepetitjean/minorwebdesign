@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fries Friday — Scheur je bestelling open</title>
+  <title>Fries Friday — Frietpapier</title>
 
   <style>
     * { box-sizing: border-box; }
@@ -11,7 +11,7 @@
     html, body {
       margin: 0;
       overflow: hidden;
-      background: #e2d9c6;
+      background: #e9e1d2;
     }
 
     main {
@@ -19,73 +19,39 @@
       height: 100vh;
       height: 100dvh;
       overflow: hidden;
-      background:
-        radial-gradient(ellipse at 42% 52%, #ad864f38, transparent 47%),
-        repeating-linear-gradient(124deg, #fff5 0 1px, transparent 1px 41px),
-        linear-gradient(148deg, #fffdf6, #e1d7c3 65%, #f9f4e8);
-    }
-
-    .frieten {
-      position: absolute;
-      left: 44%;
-      top: 50%;
-      translate: -50% -50%;
-      width: min(67vw, 105vh);
-      height: min(72vh, 58vw);
-      background: radial-gradient(ellipse, #74501e49, transparent 66%);
-    }
-
-    .frieten img {
-      position: absolute;
-      translate: -50% -50%;
-      rotate: var(--hoek);
-      height: var(--lengte);
-      width: auto;
-      filter: drop-shadow(2px 4px 3px #50270063);
+      background: linear-gradient(145deg, #fffdf6, #e0d5c1 68%, #f8f2e7);
     }
 
     canvas {
       position: absolute;
       inset: 0;
+      display: block;
       width: 100%;
       height: 100%;
-      touch-action: none;
-      cursor: crosshair;
     }
 
-    @media (orientation: portrait) {
-      .frieten {
-        left: 47%;
-        top: 44%;
-        width: 95vw;
-        height: min(55vh, 112vw);
-      }
+    #papier {
+      touch-action: none;
+      cursor: crosshair;
     }
   </style>
 </head>
 <body>
   <main>
-    <div class="frieten" role="img" aria-label="Een stapel goudbruine frieten"></div>
-    <canvas aria-hidden="true"></canvas>
+    <canvas id="frieten" role="img" aria-label="Een stapel goudbruine frieten"></canvas>
+    <canvas id="papier" aria-hidden="true"></canvas>
   </main>
 
   <script>
-    const bestanden = [
-      './friet-1-gebakken(1).png',
-      './friet-2-gebakken(1).png',
-      './friet-3-gebakken(1).png',
-      './friet-4-gebakken(1).png',
-      './friet-5-gebakken(1).png',
-      './friet-6-gebakken(1).png'
-    ];
+    const frieten = document.querySelector('#frieten');
+    const papier = document.querySelector('#papier');
+    const origineel = document.createElement('canvas');
+    const eten = frieten.getContext('2d');
+    const buitenkant = papier.getContext('2d');
+    const vouwen = origineel.getContext('2d');
 
-    const stapel = document.querySelector('.frieten');
-    const canvas = document.querySelector('canvas');
-    const ctx = canvas.getContext('2d');
-    const papier = document.createElement('canvas');
-    const papierCtx = papier.getContext('2d');
     const scheuren = [];
-    let breedte, hoogte, vorigPunt, frame;
+    let breedte, hoogte, vorige, frame;
 
     function maakToeval(seed) {
       return () => {
@@ -94,31 +60,98 @@
       };
     }
 
-    const frietToeval = maakToeval(41);
+    function maakFriet(variant) {
+      const afbeelding = document.createElement('canvas');
+      afbeelding.width = 224;
+      afbeelding.height = 72;
+      const ctx = afbeelding.getContext('2d');
+      const toeval = maakToeval(217 + variant);
+      const dikte = 20 + variant * 2;
+      const bocht = (variant - 2.5) * 3;
+      const punt = 13 + variant * 2;
 
-    for (let i = 0; i < 104; i++) {
-      const hoek = frietToeval() * Math.PI * 2;
-      const afstand = Math.sqrt(frietToeval()) * (i < 86 ? 0.79 : 1);
-      const friet = new Image();
+      const vorm = new Path2D();
+      vorm.moveTo(6, 33);
+      vorm.quadraticCurveTo(8, 24, 21, 22);
+      vorm.quadraticCurveTo(98, 18 + bocht, 209 - punt, 15);
+      vorm.quadraticCurveTo(218, 11, 219, 21);
+      vorm.lineTo(211 - punt * 0.3, 18 + dikte);
+      vorm.quadraticCurveTo(208, 21 + dikte, 193, 22 + dikte);
+      vorm.quadraticCurveTo(100, 26 + dikte + bocht, 19, 28 + dikte);
+      vorm.quadraticCurveTo(5, 28 + dikte, 6, 33);
+      vorm.closePath();
 
-      friet.alt = '';
-      friet.draggable = false;
-      friet.src = bestanden[i % bestanden.length];
-      friet.style.left = `${50 + 47 * Math.cos(hoek) * afstand}%`;
-      friet.style.top = `${50 + 46 * Math.sin(hoek) * afstand}%`;
-      friet.style.setProperty('--lengte', `${23 + frietToeval() * 18}%`);
-      friet.style.setProperty('--hoek', `${frietToeval() * 360}deg`);
-      stapel.append(friet);
+      const kleur = ctx.createLinearGradient(0, 15, 0, 32 + dikte);
+      kleur.addColorStop(0, '#d58a32');
+      kleur.addColorStop(0.25, '#ffdb83');
+      kleur.addColorStop(0.49, '#f7be55');
+      kleur.addColorStop(0.72, '#e99f39');
+      kleur.addColorStop(1, '#a95818');
+      ctx.fillStyle = kleur;
+      ctx.fill(vorm);
+
+      ctx.save();
+      ctx.clip(vorm);
+      for (let i = 0; i < 1450; i++) {
+        const x = toeval() * 224;
+        const y = 12 + toeval() * 55;
+        ctx.fillStyle = toeval() < 0.5 ? '#fff1aa52' : '#963e1042';
+        ctx.fillRect(x, y, 0.5 + toeval() * 2, 0.5 + toeval() * 1.4);
+      }
+
+      ctx.strokeStyle = '#fff2a875';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(22, 27);
+      ctx.quadraticCurveTo(100, 23 + bocht, 199, 20);
+      ctx.stroke();
+      ctx.restore();
+
+      return afbeelding;
+    }
+
+    const frietvormen = Array.from({ length: 6 }, (_, index) => maakFriet(index));
+
+    function tekenFrieten() {
+      const toeval = maakToeval(41);
+      const formaat = Math.min(breedte, hoogte);
+      const straalX = Math.min(breedte * 0.34, hoogte * 0.55);
+      const straalY = Math.min(hoogte * 0.32, breedte * 0.40);
+      const middenX = breedte / 2;
+      const middenY = hoogte / 2;
+
+      eten.clearRect(0, 0, breedte, hoogte);
+
+      for (let i = 0; i < 105; i++) {
+        const richting = toeval() * Math.PI * 2;
+        const afstand = Math.sqrt(toeval()) * (i < 86 ? 0.76 : 0.97);
+        const x = middenX + Math.cos(richting) * straalX * afstand;
+        const y = middenY + Math.sin(richting) * straalY * afstand;
+        const lengte = formaat * (0.18 + toeval() * 0.15);
+        const dikte = lengte * 72 / 224;
+
+        eten.save();
+        eten.translate(x, y);
+        eten.rotate(toeval() * Math.PI * 2);
+        eten.shadowColor = '#55280665';
+        eten.shadowBlur = Math.max(2, formaat * 0.007);
+        eten.shadowOffsetY = Math.max(2, formaat * 0.004);
+        eten.drawImage(
+          frietvormen[i % frietvormen.length],
+          -lengte / 2, -dikte / 2, lengte, dikte
+        );
+        eten.restore();
+      }
     }
 
     function tekenPapier() {
       const toeval = maakToeval(73);
-      const basis = papierCtx.createLinearGradient(0, 0, breedte, hoogte);
-      basis.addColorStop(0, '#fdfbf4');
-      basis.addColorStop(0.52, '#e9e1d2');
-      basis.addColorStop(1, '#f8f3e7');
-      papierCtx.fillStyle = basis;
-      papierCtx.fillRect(0, 0, breedte, hoogte);
+      const kleur = vouwen.createLinearGradient(0, 0, breedte, hoogte);
+      kleur.addColorStop(0, '#fdfbf4');
+      kleur.addColorStop(0.52, '#e9e1d2');
+      kleur.addColorStop(1, '#f8f3e7');
+      vouwen.fillStyle = kleur;
+      vouwen.fillRect(0, 0, breedte, hoogte);
 
       for (let i = 0; i < 38; i++) {
         const x = toeval() * breedte;
@@ -131,128 +164,134 @@
         for (const kant of [-1, 1]) {
           const vx = -dy / lengte * diepte * kant;
           const vy = dx / lengte * diepte * kant;
-          const tint = papierCtx.createLinearGradient(x, y, x + vx, y + vy);
-          tint.addColorStop(0, kant < 0 ? '#fffdf8b8' : '#79664832');
-          tint.addColorStop(1, '#ffffff00');
+          const verloop = vouwen.createLinearGradient(x, y, x + vx, y + vy);
+          verloop.addColorStop(0, kant < 0 ? '#fffdf8b8' : '#79664832');
+          verloop.addColorStop(1, '#ffffff00');
 
-          papierCtx.fillStyle = tint;
-          papierCtx.beginPath();
-          papierCtx.moveTo(x, y);
-          papierCtx.lineTo(x + dx * 0.42 + vx, y + dy * 0.42 + vy);
-          papierCtx.lineTo(x + dx, y + dy);
-          papierCtx.fill();
+          vouwen.fillStyle = verloop;
+          vouwen.beginPath();
+          vouwen.moveTo(x, y);
+          vouwen.lineTo(x + dx * 0.42 + vx, y + dy * 0.42 + vy);
+          vouwen.lineTo(x + dx, y + dy);
+          vouwen.fill();
         }
       }
 
       for (let i = 0; i < 13000; i++) {
-        papierCtx.fillStyle = toeval() < 0.5 ? '#564a3210' : '#ffffff66';
-        papierCtx.fillRect(toeval() * breedte, toeval() * hoogte, 1, 1);
+        vouwen.fillStyle = toeval() < 0.5 ? '#564a3210' : '#ffffff66';
+        vouwen.fillRect(toeval() * breedte, toeval() * hoogte, 1, 1);
       }
     }
 
-    function teken() {
+    function tekenScheuren() {
       frame = undefined;
-      ctx.clearRect(0, 0, breedte, hoogte);
-      ctx.drawImage(papier, 0, 0, breedte, hoogte);
+      buitenkant.clearRect(0, 0, breedte, hoogte);
+      buitenkant.drawImage(origineel, 0, 0, breedte, hoogte);
 
       if (!scheuren.length) return;
 
-      ctx.beginPath();
+      buitenkant.beginPath();
 
-      for (const { x, y, punten } of scheuren) {
-        punten.forEach(([dx, dy], index) => {
+      for (const { x, y, rand } of scheuren) {
+        rand.forEach(([dx, dy], index) => {
           const px = x * breedte + dx;
           const py = y * hoogte + dy;
 
-          if (index === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
+          if (index === 0) buitenkant.moveTo(px, py);
+          else buitenkant.lineTo(px, py);
         });
-        ctx.closePath();
+        buitenkant.closePath();
       }
 
-      ctx.lineJoin = 'round';
-      ctx.strokeStyle = '#78684b57';
-      ctx.lineWidth = 9;
-      ctx.stroke();
-      ctx.strokeStyle = '#fffcf1';
-      ctx.lineWidth = 4;
-      ctx.stroke();
+      buitenkant.lineJoin = 'round';
+      buitenkant.strokeStyle = '#79694d55';
+      buitenkant.lineWidth = 8;
+      buitenkant.stroke();
+      buitenkant.strokeStyle = '#fffaf0';
+      buitenkant.lineWidth = 3;
+      buitenkant.stroke();
 
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.fill();
-      ctx.globalCompositeOperation = 'source-over';
+      buitenkant.globalCompositeOperation = 'destination-out';
+      buitenkant.fill();
+      buitenkant.globalCompositeOperation = 'source-over';
     }
 
     function vraagTekening() {
-      if (frame === undefined) frame = requestAnimationFrame(teken);
+      if (frame === undefined) frame = requestAnimationFrame(tekenScheuren);
     }
 
     function pasFormaatAan() {
-      const vak = canvas.getBoundingClientRect();
+      const vak = papier.getBoundingClientRect();
       breedte = vak.width;
       hoogte = vak.height;
+      vorige = null;
+
       const schaal = Math.min(window.devicePixelRatio || 1, 2);
 
-      canvas.width = papier.width = Math.round(breedte * schaal);
-      canvas.height = papier.height = Math.round(hoogte * schaal);
-      ctx.setTransform(schaal, 0, 0, schaal, 0, 0);
-      papierCtx.setTransform(schaal, 0, 0, schaal, 0, 0);
+      for (const [canvas, ctx] of [
+        [frieten, eten],
+        [papier, buitenkant],
+        [origineel, vouwen]
+      ]) {
+        canvas.width = Math.round(breedte * schaal);
+        canvas.height = Math.round(hoogte * schaal);
+        ctx.setTransform(schaal, 0, 0, schaal, 0, 0);
+      }
 
-      vorigPunt = null;
+      tekenFrieten();
       tekenPapier();
       vraagTekening();
     }
 
     function scheur(event) {
-      const vak = canvas.getBoundingClientRect();
+      const vak = papier.getBoundingClientRect();
       const x = event.clientX - vak.left;
       const y = event.clientY - vak.top;
-      const straal = Math.max(19, Math.min(42, Math.min(breedte, hoogte) * 0.046));
-      const begin = vorigPunt || { x, y };
-      const afstand = Math.hypot(x - begin.x, y - begin.y);
+      const start = vorige || { x, y };
+      const afstand = Math.hypot(x - start.x, y - start.y);
+      const straal = Math.max(20, Math.min(44, Math.min(breedte, hoogte) * 0.05));
 
-      if (vorigPunt && afstand < 7) return;
+      if (vorige && afstand < 7) return;
 
-      const stappen = Math.max(1, Math.ceil(afstand / (straal * 0.72)));
+      const stappen = Math.max(1, Math.ceil(afstand / (straal * 0.7)));
 
       for (let stap = 1; stap <= stappen; stap++) {
         const deel = stap / stappen;
-        const punten = Array.from({ length: 14 }, (_, index) => {
-          const hoek = index * Math.PI * 2 / 14;
-          const radius = straal * (0.72 + Math.random() * 0.57);
-
-          return [radius * Math.cos(hoek), radius * Math.sin(hoek)];
+        const rand = Array.from({ length: 15 }, (_, index) => {
+          const hoek = index / 15 * Math.PI * 2;
+          const radius = straal * (0.73 + Math.random() * 0.55);
+          return [Math.cos(hoek) * radius, Math.sin(hoek) * radius];
         });
 
         scheuren.push({
-          x: (begin.x + (x - begin.x) * deel) / breedte,
-          y: (begin.y + (y - begin.y) * deel) / hoogte,
-          punten
+          x: (start.x + (x - start.x) * deel) / breedte,
+          y: (start.y + (y - start.y) * deel) / hoogte,
+          rand
         });
       }
 
-      vorigPunt = { x, y };
+      vorige = { x, y };
       vraagTekening();
     }
 
-    canvas.addEventListener('pointermove', event => {
+    papier.addEventListener('pointermove', event => {
       if (event.isPrimary && (event.pointerType === 'mouse' || event.buttons === 1)) {
         scheur(event);
       }
     });
 
-    canvas.addEventListener('pointerdown', event => {
+    papier.addEventListener('pointerdown', event => {
       if (!event.isPrimary) return;
-      if (event.pointerType !== 'mouse') canvas.setPointerCapture(event.pointerId);
+      if (event.pointerType !== 'mouse') papier.setPointerCapture(event.pointerId);
       scheur(event);
     });
 
-    for (const naam of ['pointerleave', 'pointerup', 'pointercancel']) {
-      canvas.addEventListener(naam, () => { vorigPunt = null; });
+    for (const gebeurtenis of ['pointerup', 'pointerleave', 'pointercancel']) {
+      papier.addEventListener(gebeurtenis, () => { vorige = null; });
     }
 
     pasFormaatAan();
-    new ResizeObserver(pasFormaatAan).observe(canvas);
+    new ResizeObserver(pasFormaatAan).observe(papier);
   </script>
 </body>
 </html>
