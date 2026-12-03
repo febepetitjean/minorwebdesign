@@ -6,321 +6,111 @@
   <title>Fries Friday — Scroll is tijd</title>
 
   <style>
-    :root {
-      --pink: #ef2f4e;
-      --sun-x: 13%;
-      --sun-y: 66%;
-      --sun-opacity: 1;
-      --night: 0;
-      --progress: 0%;
+    body {
+      margin: 0;
+      background: #fff;
     }
 
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #fff; }
-    main { min-height: 610vh; min-height: 610svh; }
+    main {
+      min-height: 610vh;
+      min-height: 610svh;
+    }
 
     .scene {
       position: sticky;
       top: 0;
-      height: 100vh;
-      height: 100svh;
       display: grid;
       place-items: center;
-      overflow: hidden;
+      height: 100vh;
+      height: 100svh;
     }
 
-    .art {
-      position: relative;
-      width: min(86vw, 66svh, 36rem);
-      aspect-ratio: 1;
-    }
-
-    .step {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity .32s ease, transform .32s ease;
-    }
-
-    .step.active { opacity: 1; transform: none; }
-
-    .sun, .moon {
-      position: absolute;
-      border-radius: 50%;
-      aspect-ratio: 1;
-    }
-
-    .sun {
-      left: var(--sun-x);
-      top: var(--sun-y);
-      width: clamp(2.6rem, 8vw, 7rem);
-      transform: translate(-50%, -50%);
-      background: #ffbf31;
-      box-shadow: 0 0 2.25rem #ffbf3166;
-      opacity: var(--sun-opacity);
-    }
-
-    .moon {
-      top: 20%;
-      right: 15%;
-      width: clamp(2.4rem, 6vw, 5rem);
-      background: #b49deb;
-      box-shadow: 0 0 1.8rem #b49deb66;
-      opacity: var(--night);
-    }
-
-    .stars {
-      position: absolute;
-      inset: 0;
-      color: #b49deb;
-      opacity: var(--night);
-    }
-
-    .stars span {
-      position: absolute;
-      left: var(--x);
-      top: var(--y);
-    }
-
-    .clock {
-      position: fixed;
-      z-index: 2;
-      top: 1rem;
-      right: 1rem;
-      padding: .55em .75em;
-      border: 1px solid #35161f;
-      border-radius: .45rem;
-      background: #fff6dd;
-      color: #35161f;
-      font: 800 1.1rem ui-monospace, monospace;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .progress {
-      position: fixed;
-      inset: auto auto 0 0;
-      width: var(--progress);
-      height: 4px;
-      background: var(--pink);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .step { transform: none; transition: none; }
-      .sun { left: 15%; top: 32%; }
+    canvas {
+      width: min(82vw, 58vh, 19rem);
+      width: min(82vw, 58svh, 19rem);
+      height: auto;
     }
   </style>
 </head>
 <body>
-
-  <!-- Deze vormen worden hergebruikt in de illustraties. -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <g id="patat" stroke="#ef2f4e" stroke-width="5" stroke-linecap="round">
-        <path fill="#ffd556"
-          d="M75 143C72 116 96 97 120 85C146 72 160 43 198 47C235 51 250 83 234 117C217 151 177 178 132 182C104 185 80 171 75 143Z"/>
-        <path fill="none"
-          d="M103 134q7-6 13-1m27-28q6 4 12-2m33-28q6-5 12-1m13 26q6 3 12-3m-65 54q6 3 12-3m-50 13q6 3 12-3"/>
-      </g>
-
-      <g id="rooster" fill="none" stroke="#ef2f4e" stroke-width="4"
-        stroke-linecap="round" stroke-linejoin="round">
-        <path fill="#fff" d="M65 165L147 101L254 132L189 205Z"/>
-        <path d="M65 165v17l124 41 65-72v-19M189 205v18"/>
-        <path d="M84 151l120 37M100 138l118 34M116 126l117 32M133 114l114 33"/>
-        <path d="M86 172l80-65m-58 72l78-66m-57 73l76-68m-55 75l75-69m-55 75l73-70"/>
-      </g>
-
-      <g id="mandje" fill="none" stroke="#ef2f4e" stroke-width="4"
-        stroke-linecap="round" stroke-linejoin="round">
-        <path d="M133 137l-12-27-43-32m51 60l-13-24-43-30"/>
-        <path fill="#fff" d="M76 84L48 60Q43 54 50 51Q55 48 62 54L84 77Z"/>
-        <path fill="#fff" d="M90 147Q87 143 95 139l65-32q6-3 13 0l82 29q8 3 5 10l-10 60q-1 6-7 10l-58 33q-7 4-14 1l-67-36q-5-3-6-10Z"/>
-        <path d="M90 147l83 38q8 4 15 0l72-39M179 188v62M98 202l76 39q6 3 13 0l64-36"/>
-        <path d="M92 159l82 39q6 3 13 0l71-40M95 172l79 39q6 3 13 0l69-40M97 185l77 39q6 3 13 0l66-39"/>
-        <path d="M107 154l7 64m7-57l6 65m9-58l5 65m10-58l4 66m10-60l3 67m27-67l-3 63m17-70l-3 62m17-69l-4 62m17-69l-4 61m17-68l-5 61"/>
-        <path d="M110 132l68 35 62-37M127 124l66 34m-49-43l64 35m-44-44l60 36"/>
-      </g>
-
-      <g id="frietjes" fill="currentColor">
-        <rect x="122" y="146" width="64" height="10" rx="1" transform="rotate(18 122 146)"/>
-        <rect x="153" y="123" width="57" height="10" rx="1" transform="rotate(45 153 123)"/>
-        <rect x="181" y="124" width="53" height="10" rx="1" transform="rotate(112 181 124)"/>
-        <rect x="202" y="132" width="46" height="10" rx="1" transform="rotate(111 202 132)"/>
-        <rect x="186" y="170" width="42" height="10" rx="1" transform="rotate(-32 186 170)"/>
-      </g>
-
-      <g id="bubbels" fill="currentColor">
-        <circle cx="229" cy="95" r="8"/>
-        <circle cx="212" cy="104" r="4"/>
-        <circle cx="248" cy="82" r="5"/>
-        <circle cx="230" cy="71" r="3"/>
-        <path d="M223 95q0-4 4-5" fill="none" stroke="#fff"
-          stroke-width="2" stroke-linecap="round"/>
-      </g>
-    </defs>
-  </svg>
-
   <main aria-label="Scroll is tijd — van patat tot friet">
     <div class="scene">
-      <div class="sun" aria-hidden="true"></div>
-      <div class="moon" aria-hidden="true"></div>
-
-      <div class="stars" aria-hidden="true">
-        <span style="--x:10%;--y:20%">✦</span>
-        <span style="--x:24%;--y:37%">·</span>
-        <span style="--x:42%;--y:15%">✧</span>
-        <span style="--x:68%;--y:12%">✦</span>
-        <span style="--x:93%;--y:43%">✧</span>
-        <span style="--x:89%;--y:64%">✦</span>
-      </div>
-
-      <div class="art">
-        <!-- 1. Patat -->
-        <svg class="step active" viewBox="0 0 320 280" role="img"
-          aria-label="Een hele patat">
-          <use href="#patat" transform="translate(0 26)"/>
-        </svg>
-
-        <!-- 2. Wassen -->
-        <svg class="step" viewBox="0 0 320 280" role="img"
-          aria-label="Een patat die onder de kraan wordt gewassen" aria-hidden="true">
-          <use href="#patat" transform="translate(72 112) scale(.57)"/>
-          <path fill="none" stroke="#ef2f4e" stroke-width="5"
-            stroke-linecap="round" stroke-linejoin="round"
-            d="M103 99V87a52 52 0 0 1 104 0v12h19v23h-35V87a36 36 0 0 0-72 0v12m107-7v37m-129-30h29v14H97Z"/>
-          <path fill="none" stroke="#baf5f3" stroke-width="6" stroke-linecap="round"
-            d="M102 121l-10 42m20-42l-3 47m13-47l10 37m-52 3l-10-7m81 3l9-10m-77 30l-11 2m79-1l13 2"/>
-        </svg>
-
-        <!-- 3. Snijden -->
-        <svg class="step" viewBox="0 0 320 280" role="img"
-          aria-label="Een patat die in frietjes wordt gesneden" aria-hidden="true">
-          <use href="#patat" transform="translate(-1 80) scale(.62)"/>
-          <g fill="#ffd556">
-            <path d="M128 171l53-48 12 11-48 53-18-5z"/>
-            <path d="M155 186l53-48 12 11-48 53-18-5z"/>
-            <path d="M181 198l53-48 12 11-48 53-18-5z"/>
-            <path d="M208 210l49-45 12 11-45 50-17-5z"/>
-          </g>
-          <path fill="#fff" stroke="#ef2f4e" stroke-width="5" stroke-linejoin="round"
-            d="M115 153L233 58q10-8 17 0t-3 16l-98 80q-17 13-34-1Z"/>
-          <path d="M201 84l12 15" stroke="#ef2f4e" stroke-width="5"/>
-          <circle cx="224" cy="78" r="4" fill="#ef2f4e"/>
-          <circle cx="237" cy="67" r="4" fill="#ef2f4e"/>
-        </svg>
-
-        <!-- 4. Op het rooster -->
-        <svg class="step" viewBox="0 0 320 280" role="img"
-          aria-label="Frietjes op een rooster" aria-hidden="true">
-          <use href="#rooster"/>
-          <use href="#frietjes" color="#ffe78c" transform="translate(-6 -19)"/>
-          <path fill="#baf5f3"
-            d="M128 185q8 11 0 11t0-11m30 7q8 11 0 11t0-11"/>
-        </svg>
-
-        <!-- 5. Voorbakken -->
-        <svg class="step" viewBox="0 0 320 280" role="img"
-          aria-label="Frietjes tijdens de eerste bakbeurt" aria-hidden="true">
-          <use href="#mandje"/>
-          <use href="#frietjes" color="#ffe78c"/>
-          <use href="#bubbels" color="#ffe78c"/>
-        </svg>
-
-        <!-- 6. Afbakken -->
-        <svg class="step" viewBox="0 0 320 280" role="img"
-          aria-label="Goudgele frietjes tijdens de tweede bakbeurt" aria-hidden="true">
-          <use href="#mandje"/>
-          <use href="#frietjes" color="#ffbf31"/>
-          <use href="#bubbels" color="#ffbf31"/>
-          <circle cx="254" cy="57" r="8" fill="#ffbf31"/>
-          <circle cx="272" cy="81" r="4" fill="#ffbf31"/>
-          <circle cx="243" cy="55" r="3" fill="#ffbf31"/>
-        </svg>
-
-        <!-- 7. Puntzak -->
-        <svg class="step" viewBox="0 0 320 280" role="img"
-          aria-label="Frietjes in een gestreepte puntzak" aria-hidden="true">
-          <g fill="#ffbf31" stroke="#ef2f4e" stroke-width="4" stroke-linejoin="round">
-            <path d="M118 131L92 79l15-8 30 55Z"/>
-            <path d="M135 130L111 59l17-5 23 71Z"/>
-            <path d="M152 128L140 47l17-3 17 84Z"/>
-            <path d="M169 130l3-72 17 1-4 74Z"/>
-            <path d="M183 131l19-73 16 6-20 73Z"/>
-            <path d="M196 132l28-51 15 9-27 53Z"/>
-          </g>
-          <path fill="#fff" stroke="#ef2f4e" stroke-width="5" stroke-linejoin="round"
-            d="M98 118Q153 153 227 113L161 244Z"/>
-          <path fill="none" stroke="#ef2f4e" stroke-width="6"
-            d="M113 149l100-10m-86 39l70-10m-55 38l38-9"/>
-        </svg>
-      </div>
+      <canvas
+        id="illustration"
+        width="224"
+        height="224"
+        role="img"
+        aria-label="Een hele patat"
+      ></canvas>
+      <p id="image-error" hidden>De illustraties konden niet worden geladen.</p>
     </div>
   </main>
 
-  <time id="clock" class="clock" datetime="08:00">08:00</time>
-  <div class="progress" aria-hidden="true"></div>
-
   <script>
-    const root = document.documentElement;
-    const steps = [...document.querySelectorAll(".step")];
-    const clock = document.querySelector("#clock");
+    const frames = [
+      { bounds: [110, 92, 259, 224], label: "Een hele patat" },
+      { bounds: [108, 333, 262, 498], label: "Een patat onder de kraan" },
+      { bounds: [92, 612, 281, 766], label: "Een patat wordt in frietjes gesneden" },
+      { bounds: [91, 870, 278, 995], label: "Rauwe frietjes op een rooster" },
+      { bounds: [79, 1104, 272, 1297], label: "Frietjes tijdens de eerste bakbeurt" },
+      { bounds: [79, 1380, 272, 1594], label: "Goudgele frietjes tijdens de tweede bakbeurt" },
+      { bounds: [136, 1706, 248, 1884], label: "Frietjes in een gestreepte puntzak" }
+    ];
 
-    // De zeven tijdstippen, uitgedrukt in minuten na middernacht.
-    const times = [480, 600, 720, 900, 1080, 1170, 1260];
+    const canvas = document.querySelector("#illustration");
+    const context = canvas.getContext("2d");
+    const artwork = new Image();
 
-    let active = 0;
+    let activeFrame = -1;
     let scheduled = false;
 
-    const clamp = value => Math.max(0, Math.min(1, value));
-    const set = (name, value) => root.style.setProperty(name, value);
-
-    function draw() {
+    function update() {
       scheduled = false;
+      if (!artwork.naturalWidth) return;
 
-      const distance = root.scrollHeight - window.innerHeight;
-      const progress = distance > 0 ? clamp(window.scrollY / distance) : 0;
-      const position = progress * (steps.length - 1);
-      const next = Math.round(position);
-      const first = Math.min(times.length - 2, Math.floor(position));
-      const fraction = position - first;
-      const minute = Math.round(times[first] + (times[first + 1] - times[first]) * fraction);
+      const distance = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = distance > 0
+        ? Math.max(0, Math.min(1, window.scrollY / distance))
+        : 0;
 
-      const hours = String(Math.floor(minute / 60)).padStart(2, "0");
-      const minutes = String(minute % 60).padStart(2, "0");
-      const label = hours + ":" + minutes;
+      const index = Math.round(progress * (frames.length - 1));
+      if (index === activeFrame) return;
 
-      clock.textContent = label;
-      clock.dateTime = label;
+      const { bounds, label } = frames[index];
+      const [left, top, right, bottom] = bounds;
+      const padding = 4;
+      const width = right - left + padding * 2;
+      const height = bottom - top + padding * 2;
+      const x = Math.floor((canvas.width - width) / 2);
+      const y = Math.floor((canvas.height - height) / 2);
 
-      if (next !== active) {
-        steps[active].classList.remove("active");
-        steps[active].setAttribute("aria-hidden", "true");
-        steps[next].classList.add("active");
-        steps[next].removeAttribute("aria-hidden");
-        active = next;
-      }
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(
+        artwork,
+        left - padding, top - padding, width, height,
+        x, y, width, height
+      );
 
-      const daylight = clamp(progress / .9);
-      set("--sun-x", (13 + daylight * 74) + "%");
-      set("--sun-y", (66 - Math.sin(Math.PI * daylight) * 51) + "%");
-      set("--sun-opacity", 1 - clamp((progress - .74) / .19));
-      set("--night", clamp((progress - .8) / .17));
-      set("--progress", (progress * 100) + "%");
+      canvas.setAttribute("aria-label", label);
+      activeFrame = index;
     }
 
-    function onScroll() {
+    function scheduleUpdate() {
       if (scheduled) return;
       scheduled = true;
-      requestAnimationFrame(draw);
+      requestAnimationFrame(update);
     }
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    window.addEventListener("pageshow", onScroll);
-    draw();
+    artwork.addEventListener("load", scheduleUpdate);
+    artwork.addEventListener("error", () => {
+      canvas.hidden = true;
+      document.querySelector("#image-error").hidden = false;
+    });
+    artwork.src = "./ontwerpen-07.png";
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("pageshow", scheduleUpdate);
   </script>
 </body>
 </html>
