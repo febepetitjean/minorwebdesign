@@ -25,48 +25,82 @@
       height: 100svh;
     }
 
-    canvas {
+    .illustration {
+      display: block;
       width: min(82vw, 58vh, 19rem);
       width: min(82vw, 58svh, 19rem);
       height: auto;
+    }
+
+    .illustration[hidden] {
+      display: none;
+    }
+
+    .error {
+      max-width: 32rem;
+      margin: 1.5rem;
+      color: #35161f;
+      font: 1rem/1.5 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+      text-align: center;
     }
   </style>
 </head>
 <body>
   <main aria-label="Scroll is tijd — van patat tot friet">
     <div class="scene">
-      <canvas
+      <svg
         id="illustration"
+        class="illustration"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="72 46 224 224"
         width="224"
         height="224"
         role="img"
-        aria-label="Een hele patat"
-      ></canvas>
-      <p id="image-error" hidden>De illustraties konden niet worden geladen.</p>
+        aria-labelledby="illustration-title"
+      >
+        <title id="illustration-title">Een hele patat</title>
+        <image href="./ontwerpen-07.png" width="379" height="2047"/>
+      </svg>
+
+      <p id="image-error" class="error" hidden></p>
     </div>
   </main>
 
   <script>
     const frames = [
-      { bounds: [110, 92, 259, 224], label: "Een hele patat" },
-      { bounds: [108, 333, 262, 498], label: "Een patat onder de kraan" },
-      { bounds: [92, 612, 281, 766], label: "Een patat wordt in frietjes gesneden" },
-      { bounds: [91, 870, 278, 995], label: "Rauwe frietjes op een rooster" },
-      { bounds: [79, 1104, 272, 1297], label: "Frietjes tijdens de eerste bakbeurt" },
-      { bounds: [79, 1380, 272, 1594], label: "Goudgele frietjes tijdens de tweede bakbeurt" },
-      { bounds: [136, 1706, 248, 1884], label: "Frietjes in een gestreepte puntzak" }
+      { center: [184.5, 158], title: "Een hele patat" },
+      { center: [185, 415.5], title: "Een patat onder de kraan" },
+      { center: [186.5, 689], title: "Een patat wordt in frietjes gesneden" },
+      { center: [184.5, 932.5], title: "Rauwe frietjes op een rooster" },
+      { center: [175.5, 1200.5], title: "Frietjes tijdens de eerste bakbeurt" },
+      { center: [175.5, 1487], title: "Frietjes tijdens de tweede bakbeurt" },
+      { center: [192, 1795], title: "Frietjes in een gestreepte puntzak" }
     ];
 
-    const canvas = document.querySelector("#illustration");
-    const context = canvas.getContext("2d");
+    const illustration = document.querySelector("#illustration");
+    const title = document.querySelector("#illustration-title");
+    const image = illustration.querySelector("image");
+    const error = document.querySelector("#image-error");
+    const artworkPath = image.getAttribute("href");
     const artwork = new Image();
 
     let activeFrame = -1;
     let scheduled = false;
 
+    artwork.addEventListener("error", () => {
+      illustration.hidden = true;
+      error.hidden = false;
+      error.textContent =
+        "De afbeelding ontbreekt. Zet ontwerpen-07.png naast " +
+        "05scrollistijd.html. Gezocht op " +
+        new URL(artworkPath, document.baseURI).pathname;
+    });
+
+    artwork.src = artworkPath;
+
     function update() {
       scheduled = false;
-      if (!artwork.naturalWidth) return;
 
       const distance = document.documentElement.scrollHeight - window.innerHeight;
       const progress = distance > 0
@@ -76,22 +110,14 @@
       const index = Math.round(progress * (frames.length - 1));
       if (index === activeFrame) return;
 
-      const { bounds, label } = frames[index];
-      const [left, top, right, bottom] = bounds;
-      const padding = 4;
-      const width = right - left + padding * 2;
-      const height = bottom - top + padding * 2;
-      const x = Math.floor((canvas.width - width) / 2);
-      const y = Math.floor((canvas.height - height) / 2);
+      const frame = frames[index];
+      const [x, y] = frame.center;
 
-      context.clearRect(0, 0, canvas.width, canvas.height);
-      context.drawImage(
-        artwork,
-        left - padding, top - padding, width, height,
-        x, y, width, height
+      illustration.setAttribute(
+        "viewBox",
+        `${Math.floor(x - 112)} ${Math.floor(y - 112)} 224 224`
       );
-
-      canvas.setAttribute("aria-label", label);
+      title.textContent = frame.title;
       activeFrame = index;
     }
 
@@ -101,16 +127,11 @@
       requestAnimationFrame(update);
     }
 
-    artwork.addEventListener("load", scheduleUpdate);
-    artwork.addEventListener("error", () => {
-      canvas.hidden = true;
-      document.querySelector("#image-error").hidden = false;
-    });
-    artwork.src = "./ontwerpen-07.png";
-
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate);
     window.addEventListener("pageshow", scheduleUpdate);
+
+    scheduleUpdate();
   </script>
 </body>
 </html>
