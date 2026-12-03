@@ -3,136 +3,450 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>06 De plaats · Fries Friday</title>
-
+  <title>Gent · Fries Friday</title>
   <style>
+    :root {
+      --roze: #ee2f4e;
+      --geel: #ffbf31;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      background: #ee2f4e;
+      background: var(--roze);
+      font-family: system-ui, sans-serif;
     }
 
-    main {
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
+    main { max-width: 1800px; margin: auto; }
+
+    h1 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
 
-    svg {
+    #kaart {
       display: block;
-      width: min(58.2vw, 122svh);
+      width: 100%;
       height: auto;
-      transform: translateX(-2.34vw);
+      aspect-ratio: 2048 / 1152;
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
     }
 
-    a {
-      cursor: pointer;
+    #kaart.slepen { cursor: grabbing; }
+
+    .titel {
+      fill: var(--geel);
+      font-size: 145px;
+      font-weight: 900;
     }
 
-    circle {
-      fill: #ffbd34;
-      stroke: transparent;
-      stroke-width: 3px;
-      vector-effect: non-scaling-stroke;
+    .frituur { cursor: pointer; }
+
+    .bol {
+      fill: var(--geel);
+      pointer-events: all;
     }
 
-    a:hover circle,
-    a:focus-visible circle {
-      stroke: #242025;
+    .tikvlak {
+      fill: transparent;
+      pointer-events: all;
     }
 
-    @media (max-width: 700px) {
-      svg {
-        width: min(96vw, 110svh);
-        transform: none;
+    .frituur:is(:hover, :focus-visible) .bol {
+      fill: var(--roze);
+    }
+
+    footer {
+      padding: .5rem 1rem;
+      text-align: center;
+      color: white;
+      font-size: .75rem;
+    }
+
+    footer a { color: inherit; }
+
+    @media (max-width: 720px) {
+      h1 {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0;
+        padding: 1rem 1rem 0;
+        clip-path: none;
+        color: var(--geel);
+        font-size: clamp(3rem, 14vw, 6rem);
+        font-weight: 900;
+        line-height: 1;
       }
+
+      #kaart { aspect-ratio: 745 / 910; }
+      .titel { display: none; }
     }
   </style>
 </head>
-
 <body>
-  <main aria-label="Mijn zeven frietadresjes in België">
-    <svg viewBox="380 100 1192 970"
-         aria-label="Kaart van België met zeven klikbare locaties">
+  <main>
+    <h1>GENT</h1>
 
-      <!-- Omtrek van België -->
-      <path fill="#fdffff" d="
-        M1054,146 1070,152 1066,178 1058,180 1065,188 1087,186 1098,190
-        1130,158 1135,160 1144,175 1140,198 1148,204 1156,222 1188,229
-        1187,250 1257,240 1270,249 1286,276 1328,282 1352,296 1346,327
-        1332,347 1336,363 1326,387 1298,426 1314,455 1312,468 1339,460
-        1342,470 1403,474 1429,492 1456,528 1470,531 1468,542 1452,553
-        1452,572 1464,584 1490,590 1502,605 1500,638 1514,659 1502,668
-        1484,662 1476,686 1454,692 1450,719 1438,730 1440,742 1433,742
-        1429,732 1417,734 1408,720 1390,726 1386,743 1370,752 1358,773
-        1358,788 1344,797 1352,811 1324,847 1334,858 1326,875 1330,897
-        1344,896 1352,919 1364,928 1360,941 1372,952 1372,960 1354,996
-        1339,992 1323,1006 1295,1004 1291,1018 1273,1008 1263,1020
-        1249,1024 1234,976 1221,968 1205,972 1202,964 1212,956 1202,946
-        1169,938 1156,928 1149,910 1124,904 1115,890 1100,896 1074,895
-        1086,845 1078,827 1062,816 1074,764 1089,738 1069,734 1060,738
-        1036,765 1030,802 993,820 955,830 928,820 897,822 879,814
-        884,787 902,771 896,750 878,746 882,711 902,689 897,680 882,681
-        890,694 877,690 874,677 850,650 813,662 795,652 764,652 764,669
-        755,670 746,646 750,610 732,590 700,588 706,579 696,572 686,584
-        670,588 638,574 636,543 630,529 634,499 620,489 601,460 548,476
-        538,488 540,496 530,498 504,486 484,446 466,442 461,448 450,430
-        454,412 446,397 456,384 452,370 442,364 436,327 575,244 617,222
-        664,202 666,240 682,260 702,260 712,238 728,234 744,244 775,248
-        790,274 820,274 879,244 912,200 933,200 956,210 948,181 950,168
-        992,156 996,182 1022,178 Z
+    <svg id="kaart" viewBox="0 0 2048 1152"
+         aria-label="Kaart met 100 frituren in Gent">
+      <text class="titel" x="305" y="310" aria-hidden="true">GENT</text>
+
+      <polygon fill="#fcfefe" points="
+        671,799 720,833 730,821 733,806 740,807 747,792 764,779
+        775,778 802,799 811,799 826,820 829,833 839,830 841,819
+        868,847 857,860 854,872 862,897 875,891 891,866 895,876
+        920,898 936,931 969,944 997,978 998,986 991,996 1005,1004
+        1011,1001 1014,1010 1049,955 1048,931 1054,919 1065,912
+        1095,918 1105,912 1105,897 1115,890 1085,876 1096,862
+        1104,812 1110,811 1123,832 1131,822 1150,847 1159,839
+        1157,833 1162,833 1161,819 1173,816 1191,800 1213,800
+        1213,795 1218,795 1230,754 1220,730 1192,717 1161,716
+        1159,710 1133,708 1147,696 1141,685 1158,663 1177,668
+        1195,661 1202,649 1237,638 1276,614 1256,586 1234,538
+        1244,531 1240,517 1236,511 1221,516 1213,491 1220,472
+        1249,464 1271,447 1266,440 1271,434 1299,413 1294,407
+        1304,402 1292,389 1310,372 1301,356 1306,353 1300,333
+        1345,309 1362,313 1377,308 1369,280 1365,282 1361,275
+        1365,272 1350,251 1337,242 1324,220 1334,203 1334,187
+        1340,188 1344,164 1336,165 1336,158 1322,147 1258,163
+        1258,149 1245,136 1222,172 1229,187 1222,197 1224,207
+        1195,223 1176,223 1153,237 1157,239 1154,256 1150,255
+        1152,266 1141,283 1145,291 1139,295 1143,299 1134,314
+        1136,322 1132,324 1150,315 1188,309 1165,367 1122,423
+        1075,463 1054,468 1039,487 1013,491 954,534 879,561
+        900,578 878,599 866,581 848,596 831,597 831,578 820,574
+        803,585 794,599 797,602 785,616 772,600 758,606 727,652
+        733,656 740,650 755,660 755,678 743,690 749,697 729,724
+        718,718 698,741 702,755 687,765
       "/>
 
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Le%20Grand%20Caf%C3%A9%2C%20Zeedijk%20145%2C%208370%20Blankenberge"
-         target="_blank" rel="noopener noreferrer"
-         aria-label="Blankenberge – Le Grand Café, opent in een nieuw tabblad">
-        <title>Blankenberge – Le Grand Café</title>
-        <circle cx="599" cy="237" r="24"/>
-      </a>
-
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Joey%20-%20Smash%20Burgers%2C%20Emile%20Braunplein%2012%2C%209000%20Gent"
-         target="_blank" rel="noopener noreferrer"
-         aria-label="Gent – Joey Smash Burgers, opent in een nieuw tabblad">
-        <title>Gent – Joey - Smash Burgers</title>
-        <circle cx="771" cy="347" r="24"/>
-      </a>
-
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=La%20Patate%2C%20De%20Keyserlei%2055%2C%202018%20Antwerpen"
-         target="_blank" rel="noopener noreferrer"
-         aria-label="Antwerpen – La Patate, opent in een nieuw tabblad">
-        <title>Antwerpen – La Patate</title>
-        <circle cx="1014" cy="226" r="24"/>
-      </a>
-
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Manhattn%27s%20Burgers%2C%20Tiensestraat%2026%2C%203000%20Leuven"
-         target="_blank" rel="noopener noreferrer"
-         aria-label="Leuven – Manhattn's Burgers, opent in een nieuw tabblad">
-        <title>Leuven – Manhattn's Burgers</title>
-        <circle cx="1035" cy="424" r="24"/>
-      </a>
-
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Frituur%20Spoor33%2C%20Stationsplein%2015%2C%203350%20Linter"
-         target="_blank" rel="noopener noreferrer"
-         aria-label="Linter – Frituur Spoor33, opent in een nieuw tabblad">
-        <title>Linter – Frituur Spoor33</title>
-        <circle cx="1134" cy="441" r="24"/>
-      </a>
-
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Frietjes%20Halen%2C%20Fonteinstraat%2014%2C%203545%20Halen"
-         target="_blank" rel="noopener noreferrer"
-         aria-label="Halen – Frietjes Halen, opent in een nieuw tabblad">
-        <title>Halen – Frietjes Halen</title>
-        <circle cx="1154" cy="392" r="24"/>
-      </a>
-
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=VET%2C%20Slachthuiskaai%205B%2C%203500%20Hasselt"
-         target="_blank" rel="noopener noreferrer"
-         aria-label="Hasselt – VET, opent in een nieuw tabblad">
-        <title>Hasselt – VET</title>
-        <circle cx="1202" cy="413" r="24"/>
-      </a>
-
+      <g id="bolletjes"></g>
     </svg>
+
+    <footer>
+      Locaties via <a href="https://frietkaart.be/frituur/gent/">Frietkaart.be</a> ·
+      © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-bijdragers</a>
+    </footer>
   </main>
+
+  <script>
+    // Elke regel bevat x | y | naam | straat.
+    const gegevens = `
+1021|794|'t Blauw Kotje|Kortrijksesteenweg 681
+1151|514|'t Friethoekje|Honoré Drubbelstraat
+1011|940|'t Friethuisje|Zandvoordestraat 123
+991|881|'t Lekkerbekje|Grotesteenweg-Noord 51
+1013|516|'t Liefken|Industrieweg
+1044|805|'t Pleintje|Zwijnaardsesteenweg 318
+1151|504|'t Pleintje|Oostakkerdorp
+1042|689|'t Puntzakje|Sint-Veerleplein
+1043|812|Anadolu|Zwijnaardsesteenweg 458
+1058|724|Bach|Lammerstraat 7
+1047|738|Benji's|Sint-Kwintensberg 56;58
+1065|630|Bollekesfrituur|Terneuzenlaan
+1109|704|BXL|Dendermondsesteenweg
+1034|747|Chasse Patat|IJzerlaan 9
+1096|688|Dampoort|Pilorijnstraat
+1137|541|De 3 zwaantjes|Gentstraat 137
+1060|690|De Dulle Friet|Nieuwpoort
+1122|615|De Frietfabriek|Sint-Bernadettestraat 191
+1016|713|De Frietketel|Papegaaistraat 89
+969|687|De Frietschap|Rooigemlaan 185
+970|657|De Frietschap|Brugsesteenweg
+1288|271|De Frietwinkel|Smishoekstraat
+1012|813|De Fritoloog|Voskenslaan 413
+1124|740|De Goeie Goeste|Kerkstraat
+1053|751|De Gouden Saté|Sint-Pietersplein 28
+1047|688|De Lange Friet|Langemunt 37
+1029|716|De Papegaai|Stoppelstraat
+1024|913|Dorpsfriet|Dorpsstraat 36
+1050|785|Emily's|Zwijnaardsesteenweg 153
+1140|787|Friet shop Fiki|Brusselsesteenweg 507
+1246|414|Friet-Uur9042|Moleneinde 30
+1012|728|Frietbar Gent|Martelaarslaan 307
+1058|753|Frietcultuur|Kantienberg
+1015|577|Friethuisje|Molenstraat 218
+1075|721|Frietnes|Lange Violettestraat
+1093|770|Frietshop Chen|Ledebergplein 2
+1140|743|Frietshop Gentbrugge|Tweekapellenstraat
+1150|839|Frietshop Merelbeke Station|Mellestraat 93
+1058|724|FrietTime|Lammerstraat
+1045|691|Frites Atelier|Groentenmarkt 20
+1166|807|Fritstop|Brusselsesteenweg 753
+892|569|Frituur 't Kwadraat|Speistraat
+1062|593|Frituur 't Meuleke|Meulesteedsesteenweg 269
+1038|836|Frituur 't Primeurke|Zwijnaardsesteenweg 708
+1013|668|Frituur Artevelde|Wondelgemstraat 34
+1057|691|Frituur Bij Sint-Jacobs|Walter De Buckplein
+1095|786|Frituur Botermarkt|Hundelgemsesteenweg 10
+1105|705|Frituur Cathy|Nijverheidstraat
+950|641|Frituur Danny|Brugsesteenweg 328
+1050|743|Frituur de Bunch|Sint-Amandstraat 24
+1089|749|Frituur De Keizer|Brusselsepoortstraat
+985|707|Frituur Einde Were|Einde Were 73
+996|716|Frituur Ekkergem|Antonius Triestlaan 45
+962|654|Frituur Fantasie Gent 9000|Brugsesteenweg 153
+1042|692|Frituur Filip|Pensmarkt 8
+976|666|Frituur Fonteintje|Fonteineplein 9A
+1042|694|Frituur Frans Hooiaard|Hooiaard 2
+1038|549|Frituur Frietkampioen|Vierweegsestraat
+1017|693|Frituur Hakuna Patata|Hoogstraat 91
+804|764|Frituur Happy Drongen|Deinsesteenweg
+1055|770|Frituur HEUVELPOORT|Zwijnaardsesteenweg 1A
+1113|706|Frituur La Patata|Heernisplein
+1107|728|Frituur Lily|Vlaamsekaai
+1046|735|Frituur Louiss|Sint-Kwintensberg 34
+1063|752|Frituur Marcel|Ter Platen 4
+1052|755|Frituur Oost|Overpoortstraat
+1181|624|Frituur Oud Bareeltje|Antwerpsesteenweg 890
+1010|555|Frituur Rudy|Botestraat
+1116|665|Frituur Sint-Amands|Antwerpsesteenweg 396
+1139|737|Frituur Smik & Smak|Emanuel Hielstraat
+1100|774|Frituur Snackbar Luc|Langestraat 119
+1051|685|Frituur Sympa|Vrijdagmarkt 6
+1056|646|Frituur Tolpoort|Tolpoort
+1013|621|Frituur Tolpoort|Edmond Van Beverenplein
+1128|756|Frituur Vierweegs|Frederik Burvenichstraat 158;158C
+1059|691|Frituur Vlasmarkt|Vlasmarkt
+1068|702|Frituur Xantyp|Keizer Karelstraat 6
+1067|719|Frituur Zuid|Pieter Vanderdoncktdoorgang
+1012|688|Golden Friet|Begijnhoflaan 131
+1153|590|Het Smulhoekje|Groenstraat
+1111|706|La Patata|Heernisplein
+904|825|Lina's Friethoek|Loofblommestraat 93
+1052|750|Madfries|Sint-Pietersplein
+1118|661|Meerakker|Antwerpsesteenweg
+1014|768|Mister Friet|Koningin Maria Hendrikaplein 39-40
+1044|731|Nederkouter|Sint-Kwintensberg
+1146|790|New Frietshop|Schooldreef 3
+1042|717|Olé Pistolet|Schouwburgstraat
+1116|665|Pitta Can|Antwerpsesteenweg
+986|668|Pitta Canan|Bevrijdingslaan 85
+1011|628|Pitta Yasmin|Frans van Ryhovelaan 160;160A
+1129|756|Pommes Appétit|Frederik Burvenichstraat
+1068|619|Snack & Frituur Muide|Muidepoort 101
+1103|759|Super Friet|Brusselsesteenweg 376
+1058|691|Sympa|Walter De Buckplein
+1059|687|Sympa Veggie|Beverhoutplein
+1048|702|Tartaar Bar|Heilige-Geeststraat 3
+1011|768|Tenderly|Koning Boudewijnstraat 10
+1029|548|Uludag|Vierweegsestraat
+871|713|Zero Six|Antoon Catriestraat 13
+    `;
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    const kaart = document.querySelector("#kaart");
+    const bolletjes = document.querySelector("#bolletjes");
+    const mobiel = matchMedia("(max-width: 720px)");
+    const aanwijzers = new Map();
+    const markeringen = [];
+    let basis;
+    let beeld;
+    let gesleept = false;
+
+    function maakCirkel(klasse, x, y) {
+      const cirkel = document.createElementNS(svgNS, "circle");
+      cirkel.setAttribute("class", klasse);
+      cirkel.setAttribute("cx", x);
+      cirkel.setAttribute("cy", y);
+      return cirkel;
+    }
+
+    for (const regel of gegevens.trim().split("\n")) {
+      const [x, y, naam, straat] = regel.split("|");
+      const label = `${naam} · ${straat}, Gent`;
+      const zoekterm = `${naam}, ${straat}, Gent, België`;
+
+      const link = document.createElementNS(svgNS, "a");
+      link.setAttribute("class", "frituur");
+      link.setAttribute(
+        "href",
+        `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(zoekterm)}`
+      );
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener noreferrer");
+      link.setAttribute("aria-label", label);
+
+      const titel = document.createElementNS(svgNS, "title");
+      titel.textContent = label;
+      const tikvlak = maakCirkel("tikvlak", x, y);
+      const bol = maakCirkel("bol", x, y);
+
+      link.append(titel, tikvlak, bol);
+      bolletjes.append(link);
+      markeringen.push({ x: Number(x), y: Number(y), link, bol, tikvlak });
+    }
+
+    function teken() {
+      kaart.setAttribute("viewBox", [beeld.x, beeld.y, beeld.w, beeld.h].join(" "));
+
+      const zoom = basis.w / beeld.w;
+      const zichtbareStraal = Math.min(12, 4 + 4 * Math.log2(zoom));
+      const tikStraal = Math.min(22, 7 + 7.5 * Math.log2(zoom));
+      const eenhedenPerPixel = beeld.w / Math.max(kaart.clientWidth, 1);
+
+      for (const markering of markeringen) {
+        markering.bol.setAttribute("r", zichtbareStraal * eenhedenPerPixel);
+        markering.tikvlak.setAttribute("r", tikStraal * eenhedenPerPixel);
+      }
+    }
+
+    function herstelWeergave() {
+      basis = mobiel.matches
+        ? { x: 655, y: 122, w: 745, h: 910 }
+        : { x: 0, y: 0, w: 2048, h: 1152 };
+
+      beeld = { ...basis };
+      teken();
+    }
+
+    function begrens(waarde, min, max) {
+      return Math.max(min, Math.min(max, waarde));
+    }
+
+    function verplaats(van, naar, factor = 1) {
+      const kader = kaart.getBoundingClientRect();
+      if (!kader.width || !kader.height) return;
+
+      const breedte = begrens(beeld.w / factor, basis.w / 20, basis.w);
+      const hoogte = breedte * basis.h / basis.w;
+      const x = beeld.x + (van.x - kader.left) * beeld.w / kader.width
+        - (naar.x - kader.left) * breedte / kader.width;
+      const y = beeld.y + (van.y - kader.top) * beeld.h / kader.height
+        - (naar.y - kader.top) * hoogte / kader.height;
+
+      beeld = {
+        x: begrens(x, basis.x, basis.x + basis.w - breedte),
+        y: begrens(y, basis.y, basis.y + basis.h - hoogte),
+        w: breedte,
+        h: hoogte
+      };
+
+      teken();
+    }
+
+    function positie(event) {
+      return { x: event.clientX, y: event.clientY };
+    }
+
+    function midden(a, b) {
+      return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    }
+
+    function afstand(a, b) {
+      return Math.hypot(a.x - b.x, a.y - b.y);
+    }
+
+    kaart.addEventListener("wheel", event => {
+      event.preventDefault();
+      const punt = positie(event);
+      const eenheid = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 600 : 1;
+      const factor = Math.exp(begrens(-event.deltaY * eenheid * .0025, -.8, .8));
+      verplaats(punt, punt, factor);
+    }, { passive: false });
+
+    // Safari kan zoomen op een trackpad als een gesture-event doorgeven.
+    let vorigeSchaal = 1;
+
+    kaart.addEventListener("gesturestart", event => {
+      event.preventDefault();
+      vorigeSchaal = 1;
+    }, { passive: false });
+
+    kaart.addEventListener("gesturechange", event => {
+      event.preventDefault();
+      const kader = kaart.getBoundingClientRect();
+      const punt = {
+        x: Number.isFinite(event.clientX) ? event.clientX : kader.left + kader.width / 2,
+        y: Number.isFinite(event.clientY) ? event.clientY : kader.top + kader.height / 2
+      };
+      verplaats(punt, punt, event.scale / vorigeSchaal);
+      vorigeSchaal = event.scale;
+    }, { passive: false });
+
+    kaart.addEventListener("pointerdown", event => {
+      if (event.button !== 0 || aanwijzers.size >= 2) return;
+      if (!aanwijzers.size) gesleept = false;
+
+      aanwijzers.set(event.pointerId, positie(event));
+      if (aanwijzers.size === 2) gesleept = true;
+    });
+
+    kaart.addEventListener("pointermove", event => {
+      const vorige = aanwijzers.get(event.pointerId);
+      if (!vorige) return;
+
+      const huidige = positie(event);
+      const andere = [...aanwijzers.entries()]
+        .find(([id]) => id !== event.pointerId)?.[1];
+
+      if (!gesleept && afstand(vorige, huidige) < 6) return;
+
+      gesleept = true;
+      if (!kaart.hasPointerCapture(event.pointerId)) {
+        kaart.setPointerCapture(event.pointerId);
+      }
+      kaart.classList.add("slepen");
+      aanwijzers.set(event.pointerId, huidige);
+
+      if (andere) {
+        const factor = Math.max(afstand(huidige, andere), 1)
+          / Math.max(afstand(vorige, andere), 1);
+        verplaats(midden(vorige, andere), midden(huidige, andere), factor);
+      } else {
+        verplaats(vorige, huidige);
+      }
+    });
+
+    function stopSlepen(event) {
+      aanwijzers.delete(event.pointerId);
+      if (!aanwijzers.size) kaart.classList.remove("slepen");
+    }
+
+    window.addEventListener("pointerup", stopSlepen);
+    window.addEventListener("pointercancel", stopSlepen);
+
+    kaart.addEventListener("click", event => {
+      if (!event.detail) return;
+      if (gesleept) {
+        event.preventDefault();
+        return;
+      }
+
+      // Kies het dichtstbijzijnde bolletje als tikvlakken elkaar overlappen.
+      const matrix = kaart.getScreenCTM();
+      if (!matrix) return;
+
+      const punt = new DOMPoint(event.clientX, event.clientY)
+        .matrixTransform(matrix.inverse());
+
+      let dichtste = null;
+      let besteAfstand = Infinity;
+      for (const markering of markeringen) {
+        const verschil = afstand(punt, markering);
+        if (verschil <= markering.tikvlak.r.baseVal.value && verschil < besteAfstand) {
+          dichtste = markering;
+          besteAfstand = verschil;
+        }
+      }
+
+      const aangeklikteLink = event.target.closest("a.frituur");
+      if (dichtste && dichtste.link !== aangeklikteLink) {
+        event.preventDefault();
+        window.open(dichtste.link.getAttribute("href"), "_blank", "noopener,noreferrer");
+      }
+    }, true);
+
+    mobiel.addEventListener("change", herstelWeergave);
+    new ResizeObserver(teken).observe(kaart);
+    herstelWeergave();
+  </script>
 </body>
 </html>
