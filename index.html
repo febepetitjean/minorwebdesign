@@ -192,8 +192,7 @@
     }
 
     @media (hover: none) {
-      #fry05 .fry-label,
-      #fry06 .fry-label {
+      .nav-fry .fry-label {
         opacity: 1;
         visibility: visible;
         transform: translate(-50%, 0);
@@ -238,45 +237,59 @@
   </div>
 
   <nav id="navigationFries" aria-label="Paginanavigatie">
-    <a class="nav-fry" id="fry02" href="02hetbeeld.html" aria-label="02. Het beeld">
+    <a class="nav-fry" id="fry01" href="01hetscherm" aria-label="Editie 01">
       <span class="nav-fry-shape">
         <span class="mayo" aria-hidden="true"></span>
       </span>
-      <span class="fry-label">02. HET BEELD</span>
+      <span class="fry-label">01</span>
     </a>
 
-    <a class="nav-fry" id="fry03" href="03tweeschermen.html" aria-label="03. Twee schermen">
+    <a class="nav-fry" id="fry02" href="02hetbeeld.html" aria-label="Editie 02">
       <span class="nav-fry-shape">
         <span class="mayo" aria-hidden="true"></span>
       </span>
-      <span class="fry-label">03. TWEE SCHERMEN</span>
+      <span class="fry-label">02</span>
     </a>
 
-    <a class="nav-fry" id="fry04" href="04dehandeling.html" aria-label="04. De handeling">
+    <a class="nav-fry" id="fry03" href="03tweeschermen.html" aria-label="Editie 03">
       <span class="nav-fry-shape">
         <span class="mayo" aria-hidden="true"></span>
       </span>
-      <span class="fry-label">04. DE HANDELING</span>
+      <span class="fry-label">03</span>
+    </a>
+
+    <a class="nav-fry" id="fry04" href="04dehandeling.html" aria-label="Editie 04">
+      <span class="nav-fry-shape">
+        <span class="mayo" aria-hidden="true"></span>
+      </span>
+      <span class="fry-label">04</span>
     </a>
 
     <a class="nav-fry"
        id="fry05"
        href="https://febepetitjean.github.io/minorwebdesign/05scrollistijd"
-       aria-label="05. Scroll is tijd">
+       aria-label="Editie 05">
       <span class="nav-fry-shape">
         <span class="mayo" aria-hidden="true"></span>
       </span>
-      <span class="fry-label">05. SCROLL IS TIJD</span>
+      <span class="fry-label">05</span>
     </a>
 
     <a class="nav-fry"
        id="fry06"
        href="https://febepetitjean.github.io/minorwebdesign/06deplaats"
-       aria-label="06. De plaats">
+       aria-label="Editie 06">
       <span class="nav-fry-shape">
         <span class="mayo" aria-hidden="true"></span>
       </span>
-      <span class="fry-label">06. DE PLAATS</span>
+      <span class="fry-label">06</span>
+    </a>
+
+    <a class="nav-fry" id="fry07" href="07verandering" aria-label="Editie 07">
+      <span class="nav-fry-shape">
+        <span class="mayo" aria-hidden="true"></span>
+      </span>
+      <span class="fry-label">07</span>
     </a>
   </nav>
 
@@ -318,11 +331,13 @@
         var rowGap = Math.max(6 * u, 42);
 
         var fries = [
-          { id: "fry02", x: .24, bottom: 4.8 * u + rowGap, angle: -13 },
-          { id: "fry03", x: .50, bottom: 6.5 * u + rowGap, angle: 12 },
-          { id: "fry04", x: .77, bottom: 4.5 * u + rowGap, angle: -10 },
-          { id: "fry05", x: .35, bottom: 4.8 * u, angle: 10 },
-          { id: "fry06", x: .65, bottom: 4.5 * u, angle: -12 }
+          { id: "fry01", x: .15, bottom: 4.8 * u + rowGap, angle: -13 },
+          { id: "fry02", x: .38, bottom: 6.5 * u + rowGap, angle: 12 },
+          { id: "fry03", x: .62, bottom: 4.5 * u + rowGap, angle: -10 },
+          { id: "fry04", x: .85, bottom: 6.1 * u + rowGap, angle: 10 },
+          { id: "fry05", x: .25, bottom: 4.8 * u, angle: 10 },
+          { id: "fry06", x: .50, bottom: 4.5 * u, angle: -12 },
+          { id: "fry07", x: .75, bottom: 5.2 * u, angle: 11 }
         ];
 
         fries.forEach(function (item) {
