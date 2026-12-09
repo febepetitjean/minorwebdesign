@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ef2f4e">
+  <title>FriesFriday — Het woord</title>
+
+  <style>
+    :root {
+      --rood: #ef2f4e;
+      --geel: #ffbf31;
+      --lettertype: "Avenir Next", "Century Gothic", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--rood);
+      color: var(--geel);
+      font-family: var(--lettertype);
+      font-weight: 800;
+    }
+
+    button, a {
+      color: inherit;
+      font: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+      outline: 3px dashed currentColor;
+      outline-offset: 5px;
+    }
+
+    .hoeklink, .sluitknop {
+      position: fixed;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      background: transparent;
+      border: 0;
+      text-decoration: none;
+      font-size: 2rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .indexlink, .sluitknop {
+      top: max(1rem, env(safe-area-inset-top));
+      right: max(1rem, env(safe-area-inset-right));
+    }
+
+    .volgendelink {
+      right: max(1rem, env(safe-area-inset-right));
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      background: var(--rood);
+    }
+
+    main {
+      display: grid;
+      align-items: center;
+      min-height: 100svh;
+      padding: clamp(7rem, 19svh, 15rem) 0 5rem;
+    }
+
+    .vrijdagen {
+      width: 78%;
+      margin: 0 auto;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bestelling {
+      display: block;
+      width: 100%;
+      padding: .08em 0;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      font-size: clamp(1.05rem, 2.45vw, 3.75rem);
+      line-height: 1.14;
+      letter-spacing: -.025em;
+      cursor: pointer;
+    }
+
+    .bestelling:focus-visible {
+      background: var(--geel);
+      color: var(--rood);
+    }
+
+    @media (hover: hover) {
+      .bestelling:hover {
+        background: var(--geel);
+        color: var(--rood);
+      }
+    }
+
+    .datum {
+      white-space: nowrap;
+    }
+
+    .details {
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      max-height: none;
+      margin: 0;
+      padding: 5rem 8vw;
+      border: 0;
+      background: var(--geel);
+      color: var(--rood);
+    }
+
+    .details[open] {
+      display: grid;
+      place-items: center;
+    }
+
+    .details::backdrop {
+      background: var(--geel);
+    }
+
+    .detailinhoud {
+      width: 100%;
+    }
+
+    .detaildatum {
+      margin: 0 0 .65em;
+      font-size: clamp(1rem, 2.5vw, 2rem);
+    }
+
+    .woorden {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .06em .22em;
+      margin: 0;
+      font-size: clamp(2.1rem, 8.5vw, 10rem);
+      line-height: .96;
+      letter-spacing: -.06em;
+    }
+
+    .woord {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      animation: verschijnen 300ms both;
+      animation-delay: calc(var(--volgorde) * 55ms);
+    }
+
+    @keyframes verschijnen {
+      from {
+        opacity: 0;
+        transform: translateY(.35em);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 650px) {
+      .vrijdagen {
+        width: 88%;
+      }
+
+      .bestelling {
+        padding: .36em 0;
+        font-size: clamp(1.15rem, 4.7vw, 1.75rem);
+      }
+
+      .woorden {
+        font-size: clamp(2rem, 10vw, 4rem);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .woord {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav aria-label="Editienavigatie">
+    <a class="hoeklink indexlink" href="../index.html"
+       aria-label="Terug naar de index">☰</a>
+    <a class="hoeklink volgendelink" href="../02hetbeeld/"
+       aria-label="Volgende editie">→</a>
+  </nav>
+
+  <main aria-label="Vrijdagbestellingen">
+    <ul class="vrijdagen">
+      <li><button class="bestelling" type="button" aria-haspopup="dialog"><span class="datum">vrijdag 9/10</span>: <span class="gerecht">kleine friet, zout, mayonaise, viandel &amp; frikandel</span></button></li>
+      <li><button class="bestelling" type="button" aria-haspopup="dialog"><span class="datum">vrijdag 30/10</span>: <span class="gerecht">kleine friet, tomatenketchup, viandel &amp; kipcorn</span></button></li>
+      <li><button class="bestelling" type="button" aria-haspopup="dialog"><span class="datum">vrijdag 13/11</span>: <span class="gerecht">Julientje</span></button></li>
+      <li><button class="bestelling" type="button" aria-haspopup="dialog"><span class="datum">vrijdag 20/11</span>: <span class="gerecht">kleine friet, zout, tomatenketchup, bickyburger</span></button></li>
+      <li><button class="bestelling" type="button" aria-haspopup="dialog"><span class="datum">vrijdag 4/12</span>: <span class="gerecht">kleine friet, mayonaise, stoofvleessaus &amp; viandel</span></button></li>
+    </ul>
+  </main>
+
+  <dialog class="details" aria-labelledby="detaildatum">
+    <button class="sluitknop" type="button" aria-label="Sluiten" autofocus>×</button>
+    <div class="detailinhoud">
+      <p class="detaildatum" id="detaildatum"></p>
+      <p class="woorden"></p>
+    </div>
+  </dialog>
+
+  <script>
+    const details = document.querySelector(".details");
+    const detaildatum = document.querySelector(".detaildatum");
+    const woorden = document.querySelector(".woorden");
+
+    document.querySelectorAll(".bestelling").forEach((bestelling) => {
+      bestelling.addEventListener("click", () => {
+        detaildatum.textContent = bestelling.querySelector(".datum").textContent;
+
+        const gerecht = bestelling.querySelector(".gerecht").textContent;
+        const losseWoorden = gerecht.split(/\s+/).map((woord, volgorde) => {
+          const element = document.createElement("span");
+          element.className = "woord";
+          element.textContent = woord;
+          element.style.setProperty("--volgorde", volgorde);
+          return element;
+        });
+
+        woorden.replaceChildren();
+        losseWoorden.forEach((woord, index) => {
+          if (index > 0) woorden.append(" ");
+          woorden.append(woord);
+        });
+
+        details.showModal();
+        details.scrollTop = 0;
+      });
+    });
+
+    document.querySelector(".sluitknop").addEventListener("click", () => {
+      details.close();
+    });
+  </script>
+</body>
+</html>
