@@ -56,6 +56,8 @@
   let width, height, scale, dpr, centerY;
   let serving = 0, pointer = null, filled = false, lastSalt = -1;
   let packing = null;
+  let friesLeft = fries.length;
+  let readyToEat = false;
   let audio, gain, source;
 
   function resize() {
@@ -237,6 +239,7 @@
 
   function drawPile(x, y, packed) {
     fries.forEach((f, i) => {
+      if (packed && i >= friesLeft) return;
       const dx = packed ? (i % 9 - 4) * 19 : f.x * .58;
       const dy = packed ? Math.floor(i / 9) * 23 + Math.sin(i * 6) * 15 : f.y * .7;
       const angle = packed ? dx * .006 + Math.sin(i * 3) * .32 : f.angle;
@@ -302,11 +305,15 @@
   }
 
   function sprinkle() {
+    if (!friesLeft) return;
     const {x, y} = conePosition();
     const from = shakerPosition();
     for (let i = 0; i < 10; i++) {
-      salt.push({x: from.x, y: from.y - 20, toX: x + (Math.random() - .5) * 167,
-        toY: y + 5 + Math.random() * 43, start: elapsed + Math.random() * .13,
+      const fry = Math.floor(Math.random() * friesLeft);
+      salt.push({fry, x: from.x, y: from.y - 20,
+        toX: x + (fry % 9 - 4) * 19 + (Math.random() - .5) * 10,
+        toY: y + 7 + Math.floor(fry / 9) * 15 + Math.sin(fry * 6) * 12 + Math.random() * 14,
+        start: elapsed + Math.random() * .13,
         size: 1.4 + Math.random() * 1.8});
     }
     if (salt.length > 420) salt.splice(0, salt.length - 420);
@@ -316,7 +323,11 @@
   function drawSalt() {
     for (const grain of salt) {
       const progress = Math.min(1, (elapsed - grain.start) / .55);
-      if (progress < 0) continue;
+      if (progress < 0 || grain.fry >= friesLeft) continue;
+      if (progress === 1 && !readyToEat) {
+        readyToEat = true;
+        canvas.setAttribute('aria-label', 'Ready! Tap to eat. Tik op de frietjes of druk op spatie voor een hap.');
+      }
       const x = grain.x + (grain.toX - grain.x) * progress;
       const y = grain.y + (grain.toY - grain.y) * progress ** 1.6;
       ctx.fillStyle = '#fffaf0';
@@ -325,6 +336,19 @@
       ctx.fillRect(x, y, grain.size, grain.size);
       ctx.strokeRect(x, y, grain.size, grain.size);
     }
+  }
+
+  function eatBite() {
+    friesLeft = Math.max(0, friesLeft - 3);
+    if (!friesLeft) canvas.setAttribute('aria-label', 'De puntzak is leeg.');
+  }
+
+  function drawReadyMessage() {
+    const {x, y} = conePosition();
+    ctx.fillStyle = pink;
+    ctx.font = 'bold 24px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Ready! Tap to eat', x, y - 151);
   }
 
   function frame(ms) {
@@ -374,7 +398,8 @@
         if (!pointer.dragged || Math.abs(pointer.x - x) < 120 && pointer.y < y + 70) sprinkle();
       }
       drawSalt();
-      drawShaker();
+      if (friesLeft) drawShaker();
+      if (readyToEat && friesLeft) drawReadyMessage();
     }
     requestAnimationFrame(frame);
   }
@@ -427,8 +452,9 @@ async function startSound(){
         source.stop(now + .75);
         source = null;
       }
-    } else if (filled) {
-      sprinkle();
+    } else if (filled && friesLeft) {
+      if (readyToEat) eatBite();
+      else sprinkle();
     }
   }
 
@@ -452,7 +478,13 @@ async function startSound(){
     if (state === 'serving') {
       mode = 'none';
       if (!filled && Math.abs(x - b.x) < 216 * b.zoom && y > b.y - 115 * b.zoom && y < b.y + 90 * b.zoom) mode = 'fries';
-      if (filled && Math.hypot(x - shaker.x, y - shaker.y) < 58) mode = 'salt';
+      const cone = conePosition();
+      if (filled && friesLeft && Math.hypot(x - shaker.x, y - shaker.y) < 44) {
+        mode = 'salt';
+      } else if (readyToEat && friesLeft && Math.abs(x - cone.x) < 132 &&
+        y > cone.y - 83 && y < cone.y + 92) {
+        mode = 'eat';
+      }
     }
     if (mode === 'none') return;
     pointer = {id: event.pointerId, x, y, startX: x, startY: y, shakeY: y, mode, dragged: false};
@@ -481,6 +513,8 @@ async function startSound(){
       packing = {x, y, start: elapsed};
     } else if (pointer.mode === 'salt' && !pointer.dragged && elapsed - lastSalt > .14) {
       sprinkle();
+    } else if (pointer.mode === 'eat' && !pointer.dragged) {
+      eatBite();
     } else if (pointer.mode === 'tap' && !pointer.dragged) {
       tap();
     }
