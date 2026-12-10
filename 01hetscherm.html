@@ -3,164 +3,88 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ef2f4e">
+  <meta name="theme-color" content="#ee2f4e">
   <title>FriesFriday — Het woord</title>
-
   <style>
-    :root {
-      --rood: #ef2f4e;
-      --geel: #ffbf31;
-      --lettertype: "Avenir Next", "Century Gothic", system-ui, sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      background: var(--rood);
-      color: var(--geel);
-      font-family: var(--lettertype);
-      font-weight: 800;
+      min-height: 100svh;
+      display: grid;
+      align-items: center;
+      background: #ee2f4e;
+      color: #fff;
+      font-family: "Century Gothic Paneuropean", "Century Gothic", "Avenir Next", sans-serif;
+      font-weight: 700;
     }
 
-    button, a {
-      color: inherit;
-      font: inherit;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    :focus-visible {
-      outline: 3px dashed currentColor;
-      outline-offset: 5px;
-    }
-
-    .hoeklink, .sluitknop {
+    .hoeklink {
       position: fixed;
       z-index: 1;
       display: grid;
       place-items: center;
       width: 48px;
       height: 48px;
-      background: transparent;
-      border: 0;
-      text-decoration: none;
+      right: max(1rem, env(safe-area-inset-right));
+      background: #ee2f4e;
+      color: #ffbd34;
       font-size: 2rem;
       line-height: 1;
-      cursor: pointer;
+      text-decoration: none;
     }
 
-    .indexlink, .sluitknop {
-      top: max(1rem, env(safe-area-inset-top));
-      right: max(1rem, env(safe-area-inset-right));
-    }
+    .indexlink { top: max(1rem, env(safe-area-inset-top)); }
+    .volgendelink { bottom: max(1rem, env(safe-area-inset-bottom)); }
 
-    .volgendelink {
-      right: max(1rem, env(safe-area-inset-right));
-      bottom: max(1rem, env(safe-area-inset-bottom));
-      background: var(--rood);
-    }
+    .compositie { position: relative; }
+    .ontwerp { display: block; width: 100%; height: auto; }
 
-    main {
+    .rij {
+      position: absolute;
+      inset-inline: 0;
+      top: var(--boven);
+      height: var(--hoogte);
       display: grid;
+      grid-template-columns: var(--blokbreedte) minmax(0, 1fr);
       align-items: center;
-      min-height: 100svh;
-      padding: clamp(7rem, 19svh, 15rem) 0 5rem;
+      pointer-events: none;
     }
 
-    .vrijdagen {
-      width: 78%;
-      margin: 0 auto;
+    .datumknop {
+      align-self: stretch;
+      appearance: none;
       padding: 0;
-      list-style: none;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .datumknop:focus-visible {
+      outline: 2px dashed #fff;
+      outline-offset: -4px;
     }
 
     .bestelling {
-      display: block;
-      width: 100%;
-      padding: .08em 0;
-      border: 0;
-      background: transparent;
-      text-align: left;
-      font-size: clamp(1.05rem, 2.45vw, 3.75rem);
-      line-height: 1.14;
-      letter-spacing: -.025em;
-      cursor: pointer;
+      margin: 0;
+      padding-inline: 4vw 3vw;
+      font-size: clamp(.65rem, 3vw, 6rem);
+      line-height: 1.12;
+      overflow-wrap: anywhere;
+      pointer-events: auto;
     }
 
-    .bestelling:focus-visible {
-      background: var(--geel);
-      color: var(--rood);
-    }
-
-    @media (hover: hover) {
-      .bestelling:hover {
-        background: var(--geel);
-        color: var(--rood);
-      }
-    }
-
-    .datum {
+    .schermlezer {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
       white-space: nowrap;
     }
-
-    .details {
-      width: 100%;
-      max-width: none;
-      height: 100%;
-      max-height: none;
-      margin: 0;
-      padding: 5rem 8vw;
-      border: 0;
-      background: var(--geel);
-      color: var(--rood);
-    }
-
-    .details[open] {
-      display: grid;
-      place-items: center;
-    }
-
-    .details::backdrop {
-      background: var(--geel);
-    }
-
-    .detailinhoud {
-      width: 100%;
-    }
-
-    .detaildatum {
-      margin: 0 0 .65em;
-      font-size: clamp(1rem, 2.5vw, 2rem);
-    }
-
-    .woorden {
-      overflow-wrap: anywhere;
-      margin: 0;
-      font-size: clamp(2.1rem, 8.5vw, 10rem);
-      line-height: .96;
-      letter-spacing: -.06em;
-    }
-
-    @media (max-width: 650px) {
-      .vrijdagen {
-        width: 88%;
-      }
-
-      .bestelling {
-        padding: .36em 0;
-        font-size: clamp(1.15rem, 4.7vw, 1.75rem);
-      }
-
-      .woorden {
-        font-size: clamp(2rem, 10vw, 4rem);
-      }
-    }
-
   </style>
 </head>
-
 <body>
   <nav aria-label="Editienavigatie">
     <a class="hoeklink indexlink" href="../index.html"
@@ -169,67 +93,137 @@
        aria-label="Volgende editie">→</a>
   </nav>
 
-  <main aria-label="Vrijdagbestellingen">
-    <ul class="vrijdagen">
-      <li><button class="bestelling" type="button" aria-haspopup="dialog"><span class="datum">vrijdag 9/10</span></button><span class="gerecht" hidden>kleine friet, zout, mayonaise, viandel &amp; frikandel</span></li>
-      <li><button class="bestelling" type="button" aria-haspopup="dialog"><span class="datum">vrijdag 30/10</span></button><span class="gerecht" hidden>kleine friet, tomatenketchup, viandel &amp; kipcorn</span></li>
-      <li><button class="bestelling" type="button" aria-haspopup="dialog"><span class="datum">vrijdag 13/11</span></button><span class="gerecht" hidden>Julientje</span></li>
-      <li><button class="bestelling" type="button" aria-haspopup="dialog"><span class="datum">vrijdag 20/11</span></button><span class="gerecht" hidden>kleine friet, zout, tomatenketchup, bickyburger</span></li>
-      <li><button class="bestelling" type="button" aria-haspopup="dialog"><span class="datum">vrijdag 4/12</span></button><span class="gerecht" hidden>kleine friet, mayonaise, stoofvleessaus &amp; viandel</span></li>
-    </ul>
+  <main class="compositie" aria-label="Vrijdagbestellingen">
+<svg class="ontwerp" aria-hidden="true" focusable="false" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2880 1800">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+        font-family: CenturyGothicPaneuropean-ExtraBold, 'Century Gothic Paneuropean', 'Century Gothic', 'Avenir Next', sans-serif;
+        font-size: 114px;
+        font-weight: 700;
+      }
+
+      .cls-2 {
+        fill: #ee2f4e;
+      }
+
+      .cls-3 {
+        letter-spacing: -.03em;
+      }
+
+      .cls-4 {
+        fill: #ffbd34;
+      }
+    </style>
+  </defs>
+  <rect class="cls-2" x="-105" y="-126.57" width="3146.5" height="2054.6"/>
+  <g>
+    <g>
+      <rect class="cls-4" x="-28.99" y="198.58" width="1284.74" height="246.57"/>
+      <text class="cls-1" transform="translate(193.13 345.02)"><tspan x="0" y="0">VRIJ</tspan><tspan class="cls-3" x="244.18" y="0">D</tspan><tspan x="323.53" y="0">AG 9/10 </tspan></text>
+    </g>
+    <g>
+      <rect class="cls-4" x="-24.08" y="475.84" width="1284.74" height="246.57"/>
+      <text class="cls-1" transform="translate(198.04 622.28)"><tspan x="0" y="0">VRIJ</tspan><tspan class="cls-3" x="244.18" y="0">D</tspan><tspan x="323.53" y="0">AG 30/10 </tspan></text>
+    </g>
+    <g>
+      <rect class="cls-4" x="-23.82" y="767.54" width="1284.74" height="246.57"/>
+      <text class="cls-1" transform="translate(198.3 913.98)"><tspan x="0" y="0">VRIJ</tspan><tspan class="cls-3" x="244.18" y="0">D</tspan><tspan x="323.53" y="0">AG 13/11 </tspan></text>
+    </g>
+    <g>
+      <rect class="cls-4" x="-29.16" y="1066.54" width="1284.74" height="246.57"/>
+      <text class="cls-1" transform="translate(192.9652 1212.9784)"><tspan x="0" y="0">VRIJ</tspan><tspan class="cls-3" x="244.18" y="0">D</tspan><tspan x="323.53" y="0">AG 20/11 </tspan></text>
+    </g>
+    <g>
+      <rect class="cls-4" x="-23.82" y="1354.85" width="1284.74" height="246.57"/>
+      <text class="cls-1" transform="translate(198.3045 1501.294)"><tspan x="0" y="0">VRIJ</tspan><tspan class="cls-3" x="244.18" y="0">D</tspan><tspan x="323.53" y="0">AG 4/12 </tspan></text>
+    </g>
+  </g>
+</svg>
+      <div class="rij" style="--boven: 11.0322%; --hoogte: 13.6983%; --blokbreedte: 43.6024%">
+        <button class="datumknop" type="button" aria-label="vrijdag 9/10" aria-controls="bestelling-1" aria-expanded="false"></button>
+        <p class="bestelling" id="bestelling-1" hidden>
+          <span class="getypte-tekst" aria-hidden="true"></span>
+          <span class="schermlezer">kleine friet, zout, mayonaise, viandel &amp; frikandel</span>
+        </p>
+      </div>
+      <div class="rij" style="--boven: 26.4356%; --hoogte: 13.6983%; --blokbreedte: 43.7729%">
+        <button class="datumknop" type="button" aria-label="vrijdag 30/10" aria-controls="bestelling-2" aria-expanded="false"></button>
+        <p class="bestelling" id="bestelling-2" hidden>
+          <span class="getypte-tekst" aria-hidden="true"></span>
+          <span class="schermlezer">kleine friet, tomatenketchup, viandel &amp; kipcorn</span>
+        </p>
+      </div>
+      <div class="rij" style="--boven: 42.6411%; --hoogte: 13.6983%; --blokbreedte: 43.7819%">
+        <button class="datumknop" type="button" aria-label="vrijdag 13/11" aria-controls="bestelling-3" aria-expanded="false"></button>
+        <p class="bestelling" id="bestelling-3" hidden>
+          <span class="getypte-tekst" aria-hidden="true"></span>
+          <span class="schermlezer">Julientje</span>
+        </p>
+      </div>
+      <div class="rij" style="--boven: 59.2522%; --hoogte: 13.6983%; --blokbreedte: 43.5965%">
+        <button class="datumknop" type="button" aria-label="vrijdag 20/11" aria-controls="bestelling-4" aria-expanded="false"></button>
+        <p class="bestelling" id="bestelling-4" hidden>
+          <span class="getypte-tekst" aria-hidden="true"></span>
+          <span class="schermlezer">kleine friet, zout, tomatenketchup, bickyburger</span>
+        </p>
+      </div>
+      <div class="rij" style="--boven: 75.2694%; --hoogte: 13.6983%; --blokbreedte: 43.7819%">
+        <button class="datumknop" type="button" aria-label="vrijdag 4/12" aria-controls="bestelling-5" aria-expanded="false"></button>
+        <p class="bestelling" id="bestelling-5" hidden>
+          <span class="getypte-tekst" aria-hidden="true"></span>
+          <span class="schermlezer">kleine friet, mayonaise, stoofvleessaus &amp; viandel</span>
+        </p>
+      </div>
   </main>
 
-  <dialog class="details" aria-labelledby="detaildatum" aria-describedby="volledige-bestelling">
-    <button class="sluitknop" type="button" aria-label="Sluiten" autofocus>×</button>
-    <div class="detailinhoud">
-      <p class="detaildatum" id="detaildatum"></p>
-      <p id="volledige-bestelling" hidden></p>
-      <p class="woorden" aria-hidden="true"></p>
-    </div>
-  </dialog>
-
   <script>
-    const details = document.querySelector(".details");
-    const detaildatum = document.querySelector(".detaildatum");
-    const woorden = document.querySelector(".woorden");
-
-    const volledigeBestelling = document.querySelector("#volledige-bestelling");
+    const datumknoppen = document.querySelectorAll(".datumknop");
     const minderBeweging = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let actieveKnop;
     let typTimer;
 
-    document.querySelectorAll(".bestelling").forEach((bestelling) => {
-      bestelling.addEventListener("click", () => {
+    datumknoppen.forEach((knop) => {
+      knop.addEventListener("click", () => {
         window.clearTimeout(typTimer);
 
-        const gerecht = bestelling.nextElementSibling.textContent;
-        detaildatum.textContent = bestelling.textContent;
-        volledigeBestelling.textContent = gerecht;
-        woorden.textContent = minderBeweging.matches ? gerecht : "";
+        if (actieveKnop) {
+          actieveKnop.setAttribute("aria-expanded", "false");
+          actieveKnop.nextElementSibling.hidden = true;
+        }
 
-        details.showModal();
-        details.scrollTop = 0;
+        if (actieveKnop === knop) {
+          actieveKnop = null;
+          return;
+        }
 
-        if (minderBeweging.matches) return;
-
-        const tekens = Array.from(gerecht);
+        actieveKnop = knop;
+        const bestelling = knop.nextElementSibling;
+        const getypteTekst = bestelling.querySelector(".getypte-tekst");
+        const volledigeTekst = bestelling.querySelector(".schermlezer").textContent;
+        const tekens = Array.from(volledigeTekst);
         let positie = 0;
 
-        function typVolgendTeken() {
-          if (!details.open) return;
+        getypteTekst.textContent = "";
+        bestelling.hidden = false;
+        knop.setAttribute("aria-expanded", "true");
 
+        if (minderBeweging.matches) {
+          getypteTekst.textContent = volledigeTekst;
+          return;
+        }
+
+        function typVolgendTeken() {
+          getypteTekst.textContent += tekens[positie];
           positie += 1;
-          woorden.textContent = tekens.slice(0, positie).join("");
           if (positie < tekens.length) {
             typTimer = window.setTimeout(typVolgendTeken, 42);
           }
         }
 
-        typTimer = window.setTimeout(typVolgendTeken, 120);
+        typVolgendTeken();
       });
-    });
-
-    document.querySelector(".sluitknop").addEventListener("click", () => {
-      details.close();
     });
   </script>
 </body>
