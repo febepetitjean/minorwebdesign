@@ -93,7 +93,7 @@ dialog {
 .ticket-scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
 .ticket-scroll img { display: block; width: min(100%, 520px); margin: 0 auto; }
 .sluit { position: fixed; top: var(--rand); right: var(--rand); font: 32px/1 Arial, sans-serif; }
-@media (max-width: 700px), (pointer: coarse) and (hover: none) {
+@media (max-width: 1024px), (pointer: coarse) and (hover: none) {
   body::after { display: none; }
   .prop { width: min(54vw, 245px); cursor: pointer; touch-action: manipulation; }
 }
@@ -138,7 +138,7 @@ const podium = document.querySelector('main');
 const ticket = document.querySelector('dialog');
 const ticketScroll = document.querySelector('.ticket-scroll');
 const woorden = [...document.querySelectorAll('.bestelling li')];
-const mobiel = matchMedia('(max-width: 700px), (pointer: coarse) and (hover: none)');
+const mobiel = matchMedia('(max-width: 1024px), (pointer: coarse) and (hover: none)');
 const minderBeweging = matchMedia('(prefers-reduced-motion: reduce)');
 let sleepgebaar;
 let afstand = 0;
