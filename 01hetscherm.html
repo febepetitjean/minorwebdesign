@@ -136,32 +136,11 @@
     }
 
     .woorden {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: .06em .22em;
+      overflow-wrap: anywhere;
       margin: 0;
       font-size: clamp(2.1rem, 8.5vw, 10rem);
       line-height: .96;
       letter-spacing: -.06em;
-    }
-
-    .woord {
-      max-width: 100%;
-      overflow-wrap: anywhere;
-      animation: verschijnen 300ms both;
-      animation-delay: calc(var(--volgorde) * 55ms);
-    }
-
-    @keyframes verschijnen {
-      from {
-        opacity: 0;
-        transform: translateY(.35em);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
     }
 
     @media (max-width: 650px) {
@@ -179,11 +158,6 @@
       }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .woord {
-        animation: none;
-      }
-    }
   </style>
 </head>
 
@@ -197,19 +171,20 @@
 
   <main aria-label="Vrijdagbestellingen">
     <ul class="vrijdagen">
-      <li><button class="bestelling" type="button" aria-haspopup="dialog"><span class="datum">vrijdag 9/10</span>: <span class="gerecht">kleine friet, zout, mayonaise, viandel &amp; frikandel</span></button></li>
-      <li><button class="bestelling" type="button" aria-haspopup="dialog"><span class="datum">vrijdag 30/10</span>: <span class="gerecht">kleine friet, tomatenketchup, viandel &amp; kipcorn</span></button></li>
-      <li><button class="bestelling" type="button" aria-haspopup="dialog"><span class="datum">vrijdag 13/11</span>: <span class="gerecht">Julientje</span></button></li>
-      <li><button class="bestelling" type="button" aria-haspopup="dialog"><span class="datum">vrijdag 20/11</span>: <span class="gerecht">kleine friet, zout, tomatenketchup, bickyburger</span></button></li>
-      <li><button class="bestelling" type="button" aria-haspopup="dialog"><span class="datum">vrijdag 4/12</span>: <span class="gerecht">kleine friet, mayonaise, stoofvleessaus &amp; viandel</span></button></li>
+      <li><button class="bestelling" type="button" aria-haspopup="dialog"><span class="datum">vrijdag 9/10</span></button><span class="gerecht" hidden>kleine friet, zout, mayonaise, viandel &amp; frikandel</span></li>
+      <li><button class="bestelling" type="button" aria-haspopup="dialog"><span class="datum">vrijdag 30/10</span></button><span class="gerecht" hidden>kleine friet, tomatenketchup, viandel &amp; kipcorn</span></li>
+      <li><button class="bestelling" type="button" aria-haspopup="dialog"><span class="datum">vrijdag 13/11</span></button><span class="gerecht" hidden>Julientje</span></li>
+      <li><button class="bestelling" type="button" aria-haspopup="dialog"><span class="datum">vrijdag 20/11</span></button><span class="gerecht" hidden>kleine friet, zout, tomatenketchup, bickyburger</span></li>
+      <li><button class="bestelling" type="button" aria-haspopup="dialog"><span class="datum">vrijdag 4/12</span></button><span class="gerecht" hidden>kleine friet, mayonaise, stoofvleessaus &amp; viandel</span></li>
     </ul>
   </main>
 
-  <dialog class="details" aria-labelledby="detaildatum">
+  <dialog class="details" aria-labelledby="detaildatum" aria-describedby="volledige-bestelling">
     <button class="sluitknop" type="button" aria-label="Sluiten" autofocus>×</button>
     <div class="detailinhoud">
       <p class="detaildatum" id="detaildatum"></p>
-      <p class="woorden"></p>
+      <p id="volledige-bestelling" hidden></p>
+      <p class="woorden" aria-hidden="true"></p>
     </div>
   </dialog>
 
@@ -218,27 +193,38 @@
     const detaildatum = document.querySelector(".detaildatum");
     const woorden = document.querySelector(".woorden");
 
+    const volledigeBestelling = document.querySelector("#volledige-bestelling");
+    const minderBeweging = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let typTimer;
+
     document.querySelectorAll(".bestelling").forEach((bestelling) => {
       bestelling.addEventListener("click", () => {
-        detaildatum.textContent = bestelling.querySelector(".datum").textContent;
+        window.clearTimeout(typTimer);
 
-        const gerecht = bestelling.querySelector(".gerecht").textContent;
-        const losseWoorden = gerecht.split(/\s+/).map((woord, volgorde) => {
-          const element = document.createElement("span");
-          element.className = "woord";
-          element.textContent = woord;
-          element.style.setProperty("--volgorde", volgorde);
-          return element;
-        });
-
-        woorden.replaceChildren();
-        losseWoorden.forEach((woord, index) => {
-          if (index > 0) woorden.append(" ");
-          woorden.append(woord);
-        });
+        const gerecht = bestelling.nextElementSibling.textContent;
+        detaildatum.textContent = bestelling.textContent;
+        volledigeBestelling.textContent = gerecht;
+        woorden.textContent = minderBeweging.matches ? gerecht : "";
 
         details.showModal();
         details.scrollTop = 0;
+
+        if (minderBeweging.matches) return;
+
+        const tekens = Array.from(gerecht);
+        let positie = 0;
+
+        function typVolgendTeken() {
+          if (!details.open) return;
+
+          positie += 1;
+          woorden.textContent = tekens.slice(0, positie).join("");
+          if (positie < tekens.length) {
+            typTimer = window.setTimeout(typVolgendTeken, 42);
+          }
+        }
+
+        typTimer = window.setTimeout(typVolgendTeken, 120);
       });
     });
 
