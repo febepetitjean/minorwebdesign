@@ -10,11 +10,10 @@
 body {margin:0;background:var(--red);font-family:"Avenir Next",Arial,sans-serif;color:white}
 main {display:block;min-height:100vh}
 .moment {height:100vh;height:100svh;display:grid;place-items:center}
-time {display:flex;flex-direction:column;align-items:center;gap:3vh;color:white}
+time {display:flex;flex-direction:column;align-items:center;gap:calc(3vh + 16px);color:white}
 #clock {overflow:hidden;width:min(92vw,245vh);height:auto;display:block}
 .calendar {font-weight:750;text-transform:uppercase;text-align:center;font-size:clamp(14px,min(4.65vw,2.4vh),32px);letter-spacing:.015em}
 
-#weekday::after {content:"";display:inline-block;width:.27em;height:.27em;vertical-align:middle;border-radius:50%;background:white;margin:0 .55em}
 .places {background:var(--red);padding:36px 7vw 52px;margin:auto;max-width:1280px}
 h1 {font-size:clamp(32px,3vw,72px);line-height:1.04;letter-spacing:-.055em;margin:0 0 .8em;font-weight:850}
 ul {list-style:none;padding:0;margin:0}
@@ -30,15 +29,16 @@ li a:is(:hover,:focus-visible) strong {color:white;text-decoration:underline;tex
 nav a {position:fixed;top:max(14px,env(safe-area-inset-top));right:18px;width:clamp(54px,5vw,76px);aspect-ratio:1;display:grid;place-items:center;z-index:3;background:transparent}
 nav img {width:76%;height:auto}
 @media(min-width:761px){
+ time {position:relative;top:8px}
  .calendar {font-size:clamp(24px,min(3.2vw,5vh),72px)}
 }
 @media(max-width:760px){
  main {display:block}
- .moment {position:static;height:auto;padding:62px 0 32px}
- time {gap:20px}
+ .moment {position:static;height:auto;padding:104px 0 32px}
+ time {gap:36px}
  #clock {width:min(95vw,150svh)}
  .places {padding:36px 7vw 52px;min-height:42svh}
- h1 {font-size:clamp(31px,9vw,46px)}
+ h1 {font-size:clamp(26px,7.5vw,39px)}
  nav a {right:10px;top:10px}
 }
 </style>
@@ -51,7 +51,7 @@ nav img {width:76%;height:auto}
   <div class="moment">
     <time id="moment">
       <canvas id="clock" width="1740" height="340" role="img" aria-label="Belgische tijd"></canvas>
-      <span class="calendar"><span id="weekday"></span><span id="date"></span></span>
+      <span class="calendar"><span id="weekday"></span> <span id="date"></span></span>
     </time>
   </div>
   <section class="places" aria-labelledby="heading">
