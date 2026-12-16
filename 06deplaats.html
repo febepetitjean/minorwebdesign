@@ -80,9 +80,9 @@
     .edition-nav .home { top: max(10px, env(safe-area-inset-top)); }
 
     @media (max-width: 720px) {
-      main { align-content: start; padding: 3rem 0 4rem; }
+      main { min-height: 100dvh; align-content: center; }
       h1 { font-size: 13vw; left: 5vw; justify-self: start; transform: translateY(28%); }
-      #kaart { width: 100%; }
+      #kaart { width: min(100%, 76dvh); }
     }
   </style>
 </head>
