@@ -7,16 +7,16 @@
 <style>
 * {box-sizing:border-box}
 :root {--red:#ee2f4e;--gold:#ffda65}
-body {margin:0;background:white;font-family:"Avenir Next",Arial,sans-serif;color:white}
-main {display:grid;grid-template-columns:55% 45%;min-height:100vh}
+body {margin:0;background:var(--red);font-family:"Avenir Next",Arial,sans-serif;color:white}
+main {display:grid;grid-template-columns:68% 32%;min-height:100vh}
 .moment {position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center}
-time {display:flex;flex-direction:column;align-items:center;gap:4vh;color:var(--red)}
-#clock {overflow:hidden;width:min(48vw,135vh,930px);height:auto;display:block}
+time {display:flex;flex-direction:column;align-items:center;gap:3vh;color:white}
+#clock {overflow:hidden;width:min(64vw,188vh);height:auto;display:block}
 .calendar {font-weight:750;text-transform:uppercase;text-align:center;font-size:clamp(14px,min(4.65vw,2.4vh),32px);letter-spacing:.015em}
-#digital {display:block;margin-top:.18em;font-size:1.75em;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-#weekday::after {content:"";display:inline-block;width:.27em;height:.27em;vertical-align:middle;border-radius:50%;background:#ffbf31;margin:0 .55em}
-.places {background:var(--red);padding:clamp(90px,12vh,155px) 5vw 52px}
-h1 {font-size:clamp(32px,3.55vw,72px);line-height:1.04;letter-spacing:-.055em;margin:0 0 .8em;font-weight:850}
+
+#weekday::after {content:"";display:inline-block;width:.27em;height:.27em;vertical-align:middle;border-radius:50%;background:white;margin:0 .55em}
+.places {background:var(--red);padding:clamp(90px,12vh,155px) 2.3vw 52px}
+h1 {font-size:clamp(32px,3vw,72px);line-height:1.04;letter-spacing:-.055em;margin:0 0 .8em;font-weight:850}
 ul {list-style:none;padding:0;margin:0}
 li {border-top:1px solid #ffffff65}
 li:last-child {border-bottom:1px solid #ffffff65}
@@ -25,15 +25,15 @@ strong {color:var(--gold);font-size:clamp(22px,2.05vw,38px);letter-spacing:-.035
 small,#status {font-size:clamp(15px,1.12vw,20px);line-height:1.4}
 #status:empty {display:none}
 li a:is(:hover,:focus-visible) strong {color:white;text-decoration:underline;text-underline-offset:.15em}
-.source {font-size:14px;line-height:1.5;margin:32px 0 0}
-.source a {color:white;text-underline-offset:3px}
+
+
 nav a {position:fixed;top:max(14px,env(safe-area-inset-top));right:18px;width:clamp(54px,5vw,76px);aspect-ratio:1;display:grid;place-items:center;z-index:3;background:transparent}
 nav img {width:76%;height:auto}
 @media(max-width:760px){
  main {display:block}
  .moment {position:static;height:auto;padding:62px 0 32px}
  time {gap:20px}
- #clock {width:min(90vw,115svh,610px)}
+ #clock {width:min(95vw,150svh)}
  .places {padding:36px 7vw 52px;min-height:42svh}
  h1 {font-size:clamp(31px,9vw,46px)}
  nav a {right:10px;top:10px}
@@ -47,15 +47,15 @@ nav img {width:76%;height:auto}
 <main>
   <div class="moment">
     <time id="moment">
-      <canvas id="clock" width="1180" height="340" role="img" aria-label="Belgische tijd"></canvas>
-      <span class="calendar"><span id="weekday"></span><span id="date"></span><span id="digital"></span></span>
+      <canvas id="clock" width="1740" height="340" role="img" aria-label="Belgische tijd"></canvas>
+      <span class="calendar"><span id="weekday"></span><span id="date"></span></span>
     </time>
   </div>
   <section class="places" aria-labelledby="heading">
     <h1 id="heading">Nu open in Gent</h1>
     <p id="status" role="status"></p>
     <ul id="places"></ul>
-    <p class="source" id="source-note">Volgens de openingsuren op <a href="https://frietkaart.be/frituur/gent/" target="_blank" rel="noopener">Frietkaart</a>.</p>
+
   </section>
 </main>
 <script type="application/json" id="backup">[{"name":"'t Blauw Kotje","address":{"@type":"PostalAddress","streetAddress":"Kortrijksesteenweg 681","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Apr-Sep We,Th 11:30-14:00,17:00-22:00; Apr-Sep Tu,Su 17:00-22:00; Apr-Sep Fr 11:30-14:00,17:00-23:00; Apr-Sep Sa 17:00-23:00; Oct-Mar Tu,Sa,Su 17:00-22:00; Oct-Mar We-Fr 11:30-14:00,17:00-22:00"},{"name":"'t Friethoekje","address":{"@type":"PostalAddress","streetAddress":"Honoré Drubbelstraat","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Tu off; We-Fr 11:30-21:00; Sa-Su 16:30-21:00"},{"name":"'t Friethuisje","address":{"@type":"PostalAddress","streetAddress":"Zandvoordestraat 123","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Tu 17:00-21:00; We-Th 11:30-13:30, 17:00-21:00; Fr-Sa 11:30-13:30, 17:00-22:00; Su 11:30-13:30, 17:00-21:30"},{"name":"'t Lekkerbekje","address":{"@type":"PostalAddress","streetAddress":"Grotesteenweg-Noord 51","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Fr 11:30-13:30,17:00-22:00; PH off"},{"name":"'t Liefken","address":{"@type":"PostalAddress","streetAddress":"Industrieweg","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo 11:30-14:00,17:00-22:00; Tu off; We-Th 11:30-14:00,17:00-22:00; Fr 11:30-14:00,17:00-23:00; Sa-Su 11:30-14:00,17:00-22:00"},{"name":"'t Pleintje","address":{"@type":"PostalAddress","streetAddress":"Zwijnaardsesteenweg 318","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo,We-Fr 11:30-14:00,17:00-21:30; Sa-Su 17:00-21:30; PH off"},{"name":"'t Pleintje","address":{"@type":"PostalAddress","streetAddress":"Oostakkerdorp","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo 16:30-23:00; Tu-Su 11:30-23:00"},{"name":"Bach","address":{"@type":"PostalAddress","streetAddress":"Lammerstraat 7","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Fr 10:30-18:00; Sa 11:30-18:00"},{"name":"Benji's","address":{"@type":"PostalAddress","streetAddress":"Sint-Kwintensberg 56;58","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"08:00-23:00"},{"name":"Bollekesfrituur","address":{"@type":"PostalAddress","streetAddress":"Terneuzenlaan","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Th-Su 17:30-22:00"},{"name":"Chasse Patat","address":{"@type":"PostalAddress","streetAddress":"IJzerlaan 9","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo 11:30-14:00, 17:00-22:00; Su 17:00-21:00; Tu 17:00-22:00; We-Fr 11:30-14:00, 17:00-22:00"},{"name":"Dampoort","address":{"@type":"PostalAddress","streetAddress":"Pilorijnstraat","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"10:00-23:00"},{"name":"De 3 zwaantjes","address":{"@type":"PostalAddress","streetAddress":"Gentstraat 137","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo,We off; Tu,Th 17:00-21:00; Fr 17:00-22:00; Sa,Su 17:00-21:00"},{"name":"De Frietfabriek","address":{"@type":"PostalAddress","streetAddress":"Sint-Bernadettestraat 191","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Th 17:00-21:00; Fr-Su 17:00-21:00"},{"name":"De Frietketel","address":{"@type":"PostalAddress","streetAddress":"Papegaaistraat 89","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo,Su 17:00-22:00; Tu-Th 11:30-14:00,17:00-22:00; Fr 11:30-14:00,17:00-23:00"},{"name":"De Frietschap","address":{"@type":"PostalAddress","streetAddress":"Rooigemlaan 185","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Tu-Sa 11:30-13:30; Tu-Th, Su 17:00-22:00; Fr, Sa 17:00-23:00"},{"name":"De Frietschap","address":{"@type":"PostalAddress","streetAddress":"Brugsesteenweg","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Fr 11:30-13:30, 17:00-22:00; Su 17:00-22:00"},{"name":"De Frietwinkel","address":{"@type":"PostalAddress","streetAddress":"Smishoekstraat","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Tu 11:00-14:00,17:00-21:00; We 11:00-13:30,17:00-22:00; Th-Fr 11:00-14:00,17:00-21:00; Sa-Su 17:00-21:00"},{"name":"De Fritoloog","address":{"@type":"PostalAddress","streetAddress":"Voskenslaan 413","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Fr 11:30-14:00, 17:00-22:30; Su 17:00-22:30; PH off"},{"name":"De Goeie Goeste","address":{"@type":"PostalAddress","streetAddress":"Kerkstraat","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Tu off"},{"name":"De Gouden Saté","address":{"@type":"PostalAddress","streetAddress":"Sint-Pietersplein 28","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo 17:00-04:00, Tu-We 11:00-15:00,16:00-04:00, Th 11:00-15:00,16:00-24:00; Fr 17:00-24:00"},{"name":"De Lange Friet","address":{"@type":"PostalAddress","streetAddress":"Langemunt 37","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Th 11:00-22:00; Fr-Sa 11:00-23:30; Su 11:00-22:00"},{"name":"De Papegaai","address":{"@type":"PostalAddress","streetAddress":"Stoppelstraat","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo 17:30-21:30; Tu-Fr 11:30-14:00, 17:00-22:00; Su 17:30-21:30"},{"name":"Emily's","address":{"@type":"PostalAddress","streetAddress":"Zwijnaardsesteenweg 153","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Fr 11:30-14:00,17:00-22:00; Su 17:00-22:00"},{"name":"Friet shop Fiki","address":{"@type":"PostalAddress","streetAddress":"Brusselsesteenweg 507","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Fr 17:30-22:00; Su 17:30-22:00; Sa closed"},{"name":"Frietbar Gent","address":{"@type":"PostalAddress","streetAddress":"Martelaarslaan 307","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Fr 11:00-22:00; Sa-Su 16:30-22:00"},{"name":"Frietcultuur","address":{"@type":"PostalAddress","streetAddress":"Kantienberg","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo 11:00-00:00; Tu-Th 11:00-01:00; Fr 11:00-00:00; Sa 17:00-23:30; Su 11:00-00:00"},{"name":"Friethuisje","address":{"@type":"PostalAddress","streetAddress":"Molenstraat 218","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Tu off"},{"name":"Frietshop Chen","address":{"@type":"PostalAddress","streetAddress":"Ledebergplein 2","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo off; Tu 17:00-23:00; We-Sa 11:30-14:00,17:00-23:00; Su 17:00-23:00"},{"name":"Frietshop Gentbrugge","address":{"@type":"PostalAddress","streetAddress":"Tweekapellenstraat","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo off; Tu-Th 11:30-13:45,17:00-23:00; Fr-Sa 11:30-13:45,17:00-00:00; Su 11:30-13:45,17:00-22:00"},{"name":"Frietshop Merelbeke Station","address":{"@type":"PostalAddress","streetAddress":"Mellestraat 93","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Tu 11:30-14:00,17:30-23:00; We off; Th-Sa 11:30-14:00,17:30-23:00; Su 17:30-23:00"},{"name":"FrietTime","address":{"@type":"PostalAddress","streetAddress":"Lammerstraat","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Su 11:30-14:00,17:00-01:00; SH 17:00-01:00"},{"name":"Frites Atelier","address":{"@type":"PostalAddress","streetAddress":"Groentenmarkt 20","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Su 11:30-21:00"},{"name":"Fritstop","address":{"@type":"PostalAddress","streetAddress":"brusselsesteenweg 753","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo 17:00-22:00; Tu-Sa 11:30-14:00,17:00-22:00; Su off"},{"name":"Frituur 't Kwadraat","address":{"@type":"PostalAddress","streetAddress":"Speistraat","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo 11:00-14:00, 16:00-22:00; Tu 17:00-22:00; We-Fr 11:00-14:00, 16:00-22:00; Sa-Su 17:00-22:00"},{"name":"Frituur 't Meuleke","address":{"@type":"PostalAddress","streetAddress":"Meulesteedsesteenweg 269","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo off; Fr 13:30-16:30"},{"name":"Frituur 't Primeurke","address":{"@type":"PostalAddress","streetAddress":"Zwijnaardsesteenweg 708","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Tu-Fr 11:30-13:15, 17:00-20:00; Sa-Su 17:00-20:00"},{"name":"Frituur Bij Sint-Jacobs","address":{"@type":"PostalAddress","streetAddress":"Walter De Buckplein","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-We 00:00-01:00,11:30-00:00; Th 00:00-02:00,11:30-00:00; Fr 00:00-03:00,11:30-00:00; Sa-Su 00:00-06:00,11:30-00:00"},{"name":"Frituur Botermarkt","address":{"@type":"PostalAddress","streetAddress":"Hundelgemsesteenweg 10","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo 17:30-21:30; Sa off; Su 17:30-21:30"},{"name":"Frituur Cathy","address":{"@type":"PostalAddress","streetAddress":"Nijverheidstraat","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Fr-Su 18:00-21:30"},{"name":"Frituur Danny","address":{"@type":"PostalAddress","streetAddress":"Brugsesteenweg 328","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Tu-Th 11:40-13:30,17:00-22:30; Fr-Sa 11:40-13:30,17:00-23:00; Su 17:00-22:00"},{"name":"Frituur Einde Were","address":{"@type":"PostalAddress","streetAddress":"Einde Were 73","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Tu-Fr 11:30-13:30, 17:00-22:00; Sa-Su 17:00-22:00; PH 17:00-22:00"},{"name":"Frituur Ekkergem","address":{"@type":"PostalAddress","streetAddress":"Antonius Triestlaan 45","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Fr 11:30-14:00,17:00-23:00; Sa off; Su 17:00-23:00"},{"name":"Frituur Fantasie Gent 9000","address":{"@type":"PostalAddress","streetAddress":"Brugsesteenweg 153","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Tu 11:30-13:30,17:00-22:00; We off; Th-Su 11:30-13:30,17:00-22:00"},{"name":"Frituur Filip","address":{"@type":"PostalAddress","streetAddress":"Pensmarkt 8","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-We 12:00-20:30; Th-Fr 11:30-20:30; Sa-Su 11:30-21:00"},{"name":"Frituur Fonteintje","address":{"@type":"PostalAddress","streetAddress":"Fonteineplein 9A","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Su, Tu-Fr 17:00-22:00; Sa 17:00-23:00"},{"name":"Frituur Frietkampioen","address":{"@type":"PostalAddress","streetAddress":"Vierweegsestraat","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo,Th,Fr 11:30-14:00,17:00-23:30; Sa,Su 17:00-23:00"},{"name":"Frituur Hakuna Patata","address":{"@type":"PostalAddress","streetAddress":"Hoogstraat 91","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Fr 17:00-22:00; Sa-Su 17:00-23:00"},{"name":"Frituur Happy Drongen","address":{"@type":"PostalAddress","streetAddress":"Deinsesteenweg","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo 11:30-14:00, 17:00-21:30; We-Th 11:30-14:00, 17:00-21:30; Fr-Sa 11:30-14:00, 17:00-22:00; Su 11:30-14:00, 17:00-21:30"},{"name":"Frituur HEUVELPOORT","address":{"@type":"PostalAddress","streetAddress":"Zwijnaardsesteenweg 1A","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo 11:30-14:00,17:00-23:00; Tu off; We-Th 11:30-14:00,17:00-23:00; Fr 17:00-23:00; Sa-Su 11:30-14:00,17:00-23:00"},{"name":"Frituur La Patata","address":{"@type":"PostalAddress","streetAddress":"Heernisplein","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo 17:00-00:00; Tu 00:00-01:00, 17:00-00:00; We 00:00-01:00; Th 17:00-00:00; Fr 00:00-01:30, 17:00-00:00; Sa 00:00-03:00, 17:00-00:00; Su 00:00-03:00, 17:00-23:00"},{"name":"Frituur Lily","address":{"@type":"PostalAddress","streetAddress":"Vlaamsekaai","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Fr 11:30-13:30,17:00-22:00; Sa-Su off"},{"name":"Frituur Louiss","address":{"@type":"PostalAddress","streetAddress":"Sint-Kwintensberg 34","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Su 17:15-21:30"},{"name":"Frituur Marcel","address":{"@type":"PostalAddress","streetAddress":"Ter Platen 4","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Fr 17:30-22:30; Sa 17:30-22:00; Su 17:30-21:30"},{"name":"Frituur Oost","address":{"@type":"PostalAddress","streetAddress":"Overpoortstraat","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Sa-Su off"},{"name":"Frituur Oud Bareeltje","address":{"@type":"PostalAddress","streetAddress":"Antwerpsesteenweg 890","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Tu-Su 11:30-14:00,17:00-22:00; Tu 17:00-22:00"},{"name":"Frituur Rudy","address":{"@type":"PostalAddress","streetAddress":"Botestraat","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo off; Tu 17:00-22:00; We-Su 12:00-13:30,17:00-22:00"},{"name":"Frituur Sint-Amands","address":{"@type":"PostalAddress","streetAddress":"Antwerpsesteenweg 396","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Tu-Th 11:30-13:45,17:00-22:45; Fr 11:30-13:45,17:00-23:30; Sa 17:00-23:30; Su 17:00-22:45"},{"name":"Frituur Smik & Smak","address":{"@type":"PostalAddress","streetAddress":"Emanuel Hielstraat","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Tu 17:00-21:30; We 11:30-13:30,17:00-21:30; Th off; Fr 11:30-13:30,17:00-21:30; Sa-Su 17:00-21:30"},{"name":"Frituur Snackbar Luc","address":{"@type":"PostalAddress","streetAddress":"Langestraat 119","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo 11:30-14:00,17:00-22:30; Tu off; We 17:00-23:00; Th-Su 11:30-14:00,17:00-23:00"},{"name":"Frituur Tolpoort","address":{"@type":"PostalAddress","streetAddress":"Tolpoort","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Fr 11:30-14:00,17:00-02:00, Sa 17:00-03:00, Su 17:00-02:00"},{"name":"Frituur Tolpoort","address":{"@type":"PostalAddress","streetAddress":"Edmond Van Beverenplein","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Fr 11:00-00:00; Sa-Su 00:00-01:00, 16:00-00:00"},{"name":"Frituur Vierweegs","address":{"@type":"PostalAddress","streetAddress":"Frederik Burvenichstraat 158;158C","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Th 11:30-21:00; Fr-Sa 11:30-22:00; Su 17:00-22:00"},{"name":"Frituur Vlasmarkt","address":{"@type":"PostalAddress","streetAddress":"Vlasmarkt","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Tu off; We 19:00-00:00; Th 00:00-03:00,19:00-00:00; Fr 00:00-05:00,19:00-00:00; Sa-Su 00:00-07:00,19:00-00:00"},{"name":"Frituur Zuid","address":{"@type":"PostalAddress","streetAddress":"Pieter Vanderdoncktdoorgang","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"12:00-14:00,17:30-22:00; We off; Su,PH 17:00-22:00"},{"name":"Golden Friet","address":{"@type":"PostalAddress","streetAddress":"Begijnhoflaan 131","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Sa 11:00-21:45"},{"name":"Het Smulhoekje","address":{"@type":"PostalAddress","streetAddress":"Groenstraat","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"We off; Su 17:00-23:00"},{"name":"Lina's Friethoek","address":{"@type":"PostalAddress","streetAddress":"Loofblommestraat 93","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"We-Fr 11:30-13:30,17:30-21:00; Sa-Su 17:30-21:00"},{"name":"Madfries","address":{"@type":"PostalAddress","streetAddress":"Sint-Pietersplein","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Tu-Th 16:30-23:00; Fr-Sa 16:30-00:00; Su 16:30-21:00"},{"name":"Meerakker","address":{"@type":"PostalAddress","streetAddress":"Antwerpsesteenweg","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Tu,Th-Fr 11:30-14:00,17:30-22:00; PH,Sa-Su 17:30-22:00"},{"name":"Nederkouter","address":{"@type":"PostalAddress","streetAddress":"Sint-Kwintensberg","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Su 11:00-23:00"},{"name":"New Frietshop","address":{"@type":"PostalAddress","streetAddress":"Schooldreef 3","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo 11:30-13:30; Tu off; We-Th 11:30-13:30,17:00-23:00; Fr-Sa 11:30-13:30,17:00-00:00; Su 17:00-23:00"},{"name":"Pitta Can","address":{"@type":"PostalAddress","streetAddress":"Antwerpsesteenweg","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Th 11:30-24:00; Fr 11:30-01:00; Sa 16:00-01:00; Su 16:00-24:00"},{"name":"Pitta Canan","address":{"@type":"PostalAddress","streetAddress":"Bevrijdingslaan 85","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"We-Mo 11:30-22:00"},{"name":"Pitta Yasmin","address":{"@type":"PostalAddress","streetAddress":"Frans van Ryhovelaan 160;160A","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Su, Tu-Th 16:00-23:00; Fr-Sa 16:00-23:55"},{"name":"Pommes Appétit","address":{"@type":"PostalAddress","streetAddress":"Frederik Burvenichstraat","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Th 11:30-21:00; Fr-Sa 11:30-22:00; Su 17:00-22:00"},{"name":"Snack & Frituur Muide","address":{"@type":"PostalAddress","streetAddress":"Muidepoort 101","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo 11:30-22:00; Tu off; We-Sa 11:30-22:00; Su 15:00-22:00"},{"name":"Super Friet","address":{"@type":"PostalAddress","streetAddress":"Brusselsesteenweg 376","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo 17:45-21:00; Tu off; We-Su 17:45-21:30"},{"name":"Sympa","address":{"@type":"PostalAddress","streetAddress":"Walter De Buckplein","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-We 00:00-01:00,11:30-00:00; Th 00:00-02:00,11:30-00:00; Fr 00:00-03:00,11:30-00:00; Sa-Su 00:00-06:00,11:30-00:00"},{"name":"Sympa Veggie","address":{"@type":"PostalAddress","streetAddress":"Beverhoutplein","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo 00:00-11:00; Tu 17:00-23:00; Fr-Sa 17:00-03:00, Su 17:00-00:00"},{"name":"Tartaar Bar","address":{"@type":"PostalAddress","streetAddress":"Heilige-Geeststraat 3","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Mo-Su 11:30-22:00"},{"name":"Tenderly","address":{"@type":"PostalAddress","streetAddress":"Koning Boudewijnstraat 10","addressLocality":"Gent","addressCountry":"BE"},"openingHours":"Tu 10:00-14:00; We-Fr 10:00-14:00, 17:00-21:30; Sa 11:45-14:45, 17:00-21:30;PH off"}]</script>
@@ -155,13 +155,29 @@ let lastList = "";
 const face = document.querySelector('#clock');
 const ctx = face.getContext('2d');
 const digits = new Image(), fry = new Image();
+const sprites=new Map();
+function piece(img,x,y,w,h){
+  const key=img===fry?'fry':x;
+  if(sprites.has(key))return sprites.get(key);
+  const c=document.createElement('canvas');
+  c.width=w;c.height=h;
+  const g=c.getContext('2d');
+  g.drawImage(img,x,y,w,h,0,0,w,h);
+  const pixels=g.getImageData(0,0,w,h), d=pixels.data;
+  for(let i=0;i<d.length;i+=4){
+    const white=Math.min(d[i],d[i+1],d[i+2]);
+    d[i+3]*=Math.min(1,Math.max(0,(250-white)/36));
+  }
+  g.putImageData(pixels,0,0);
+  sprites.set(key,c);
+  return c;
+}
 let drawnTime = '';
 function drawTime(value) {
   if (!digits.naturalWidth || !fry.naturalWidth || value === drawnTime) return;
-  ctx.fillStyle = 'white';
-  ctx.fillRect(0,0,1180,340);
+  ctx.clearRect(0,0,face.width,face.height);
   ctx.imageSmoothingQuality = 'high';
-  ctx.globalCompositeOperation = 'multiply';
+
   // Original glyphs and colon from the supplied design.
   const glyphs = {
     '1':[444,470,169,310], '7':[640,465,218,313],
@@ -170,7 +186,7 @@ function drawTime(value) {
   function digit(number,x) {
     if (glyphs[number]) {
       const [u,v,w,h] = glyphs[number];
-      ctx.drawImage(digits,u,v,w,h,x-w/2,v-454,w,h);
+      ctx.drawImage(piece(digits,u,v,w,h),x-w/2,v-454,w,h);
       return;
     }
     // Assemble remaining digits with a single fry from the former clock.
@@ -186,16 +202,16 @@ function drawTime(value) {
       ctx.save();
       ctx.translate(x+dx,y);
       ctx.rotate(angle);
-      ctx.drawImage(fry,635,612,230,64,-length/2,-25,length,50);
+      ctx.drawImage(piece(fry,635,612,230,64),-length/2,-25,length,50);
       ctx.restore();
     }
   }
-  digit(value[0],120);
-  digit(value[1],369);
-  ctx.drawImage(digits,912,525,62,216,559,71,62,216);
-  digit(value[3],807);
-  digit(value[4],1058);
-  ctx.globalCompositeOperation = 'source-over';
+  for(let pair=0;pair<3;pair++){
+    const left=pair*630;
+    digit(value[pair*3],left+120);
+    digit(value[pair*3+1],left+360);
+    if(pair<2)ctx.drawImage(piece(digits,912,525,62,216),left+524,62,62,216);
+  }
   drawnTime = value;
 }
 digits.onload = fry.onload = () => render();
@@ -204,12 +220,12 @@ fry.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACAAAAAUACAYAAADTcLLwAAA
 
 function render(now = new Date()) {
   const local = Object.fromEntries(parts.formatToParts(now).map(({ type, value }) => [type, value]));
-  document.querySelector("#digital").textContent = [local.hour,local.minute,local.second].join(":");
+
   moment.dateTime = now.toISOString();
   document.querySelector("#weekday").textContent = weekdayFormat.format(now);
   document.querySelector("#date").textContent = dateFormat.format(now);
-  drawTime(local.hour + ":" + local.minute);
-  face.setAttribute("aria-label", "Belgische tijd " + local.hour + ":" + local.minute);
+  drawTime([local.hour,local.minute,local.second].join(":"));
+  face.setAttribute("aria-label", "Belgische tijd " + [local.hour,local.minute,local.second].join(":"));
   const today = new Date(Date.UTC(+local.year, +local.month - 1, +local.day));
   const open = places.filter(place => isOpen(place.rules, today, +local.hour * 60 + +local.minute));
   const signature = JSON.stringify(open.map(({ name, address }) => [name, address]));
@@ -237,7 +253,7 @@ function render(now = new Date()) {
 }
 
 async function refreshHours() {
-  const note = document.querySelector("#source-note");
+
   try {
     const response = await fetch(source, { credentials: "omit", cache: "no-cache", signal: AbortSignal.timeout(10000) });
     if (!response.ok) throw new Error("Frietkaart is onbereikbaar");
@@ -248,14 +264,12 @@ async function refreshHours() {
       const latest = prepare(data.itemListElement.map(entry => entry.item).filter(Boolean));
       if (!latest.length) continue;
       places = latest;
-      note.firstChild.textContent = "Volgens de openingsuren op ";
+
       render();
       return;
     }
     throw new Error("Geen openingsuren gevonden");
-  } catch {
-    note.firstChild.textContent = "Volgens de laatst beschikbare openingsuren van ";
-  }
+  } catch { /* Behoud de ingebouwde openingsuren. */ }
 }
 
 let timer;
