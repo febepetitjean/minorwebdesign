@@ -79,14 +79,62 @@ const small=matchMedia('(max-width: 900px), (pointer: coarse) and (hover: none)'
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let index=-1, drag=null, flight=null, gone=false;
 try {index=Number(localStorage.getItem('ff03-bon') ?? -1)} catch {}
+let timer, version=0, folding=[], ready=false;
 function render(){
+ const current=++version;
+ clearTimeout(timer);
+ folding.forEach(a=>a.cancel());
+ folding=[];
  drag=null;
  if(flight) flight.cancel();
  flight=null;
  gone=false;
- prop.hidden=small.matches;
+ ready=false;
+ prop.disabled=true;
+ prop.hidden=true;
  prop.style.transform=pose(0,0,0);
- tickets.forEach((img,i)=>img.hidden=!small.matches || i!==index);
+ tickets.forEach((img,i)=>img.hidden=i!==index);
+ if(small.matches)return;
+ const ticket=tickets[index];
+ function start(){
+   if(current!==version)return;
+   timer=setTimeout(()=>{
+     if(current!==version)return;
+     function finish(){
+       if(current!==version)return;
+       ticket.hidden=true;
+       prop.hidden=false;
+       folding.forEach(a=>a.cancel());
+       folding=[];
+       prop.disabled=false;
+       ready=true;
+     }
+     if(reduced.matches || !ticket.animate){finish();return}
+     prop.hidden=false;
+     const options={duration:760,fill:'both',easing:'ease-in-out'};
+     const fold=ticket.animate([
+       {transform:'translateX(1.4%)',opacity:1,offset:0},
+       {transform:'rotate(-5deg) skewX(5deg) scale(.93,.74)',filter:'contrast(1.15)',offset:.28},
+       {transform:'rotate(9deg) skewY(-9deg) scale(.68,.47)',filter:'contrast(1.4)',opacity:1,offset:.49},
+       {transform:'rotate(-13deg) scale(.48,.26)',opacity:0,offset:.72},
+       {transform:'scale(.42,.24)',opacity:0}
+     ],options);
+     const ball=prop.animate([
+       {transform:pose(0,0,-28)+' scale(.65,.97)',opacity:0,offset:0},
+       {transform:pose(0,0,-24)+' scale(.73,1.08)',opacity:0,offset:.47},
+       {transform:pose(0,0,7)+' scale(1.04,.92)',opacity:1,offset:.71},
+       {transform:pose(0,0,0),opacity:1}
+     ],options);
+     folding=[fold,ball];
+     ball.onfinish=finish;
+   },2500);
+ }
+ if(ticket.complete)start();
+ else ticket.addEventListener('load',start,{once:true});
+}
+function recenter(){
+ drag=null;
+ prop.style.transform=pose(0,0,0);
 }
 function next(){
  index=(index+1)%tickets.length;
@@ -109,7 +157,7 @@ function toss(x,y,vx,vy){
  flight.onfinish=()=>{if(gone)prop.hidden=true};
 }
 prop.onpointerdown=e=>{
- if(gone||!e.isPrimary||e.button!==0)return;
+ if(!ready||gone||!e.isPrimary||e.button!==0)return;
  prop.setPointerCapture(e.pointerId);
  drag={id:e.pointerId,x:e.clientX,y:e.clientY,samples:[[e.timeStamp,0,0]]};
 };
@@ -128,9 +176,9 @@ prop.onpointerup=e=>{
  drag=null;
  const dt=Math.max(16,e.timeStamp-time);
  if(Math.hypot(x,y)>12)toss(x,y,(x-a)/dt,(y-b)/dt);
- else render();
+ else recenter();
 };
-prop.onlostpointercapture=()=>{if(drag)render()};
+prop.onlostpointercapture=()=>{if(drag)recenter()};
 main.onclick=e=>{
  if(e.target.closest('nav,.prop'))return;
  if(small.matches||gone)next();
@@ -139,8 +187,11 @@ document.onkeydown=e=>{
  if(e.target.closest('nav')||e.repeat||!['Enter',' '].includes(e.key))return;
  e.preventDefault();
  if(small.matches||gone)next();
- else if(!drag)toss(0,0,1,-.45);
+ else if(ready&&!drag)toss(0,0,1,-.45);
 };
-small.addEventListener('change',render);
+small.addEventListener('change',()=>{
+ if(small.matches) render();
+ else next();
+});
 next();
 </script></body></html>
