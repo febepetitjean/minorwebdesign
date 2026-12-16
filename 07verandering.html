@@ -8,14 +8,14 @@
 * {box-sizing:border-box}
 :root {--red:#ee2f4e;--gold:#ffda65}
 body {margin:0;background:var(--red);font-family:"Avenir Next",Arial,sans-serif;color:white}
-main {display:grid;grid-template-columns:68% 32%;min-height:100vh}
-.moment {position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center}
+main {display:block;min-height:100vh}
+.moment {height:100vh;height:100svh;display:grid;place-items:center}
 time {display:flex;flex-direction:column;align-items:center;gap:3vh;color:white}
-#clock {overflow:hidden;width:min(64vw,188vh);height:auto;display:block}
+#clock {overflow:hidden;width:min(92vw,245vh);height:auto;display:block}
 .calendar {font-weight:750;text-transform:uppercase;text-align:center;font-size:clamp(14px,min(4.65vw,2.4vh),32px);letter-spacing:.015em}
 
 #weekday::after {content:"";display:inline-block;width:.27em;height:.27em;vertical-align:middle;border-radius:50%;background:white;margin:0 .55em}
-.places {background:var(--red);padding:clamp(90px,12vh,155px) 2.3vw 52px}
+.places {background:var(--red);padding:36px 7vw 52px;margin:auto;max-width:1280px}
 h1 {font-size:clamp(32px,3vw,72px);line-height:1.04;letter-spacing:-.055em;margin:0 0 .8em;font-weight:850}
 ul {list-style:none;padding:0;margin:0}
 li {border-top:1px solid #ffffff65}
@@ -29,6 +29,9 @@ li a:is(:hover,:focus-visible) strong {color:white;text-decoration:underline;tex
 
 nav a {position:fixed;top:max(14px,env(safe-area-inset-top));right:18px;width:clamp(54px,5vw,76px);aspect-ratio:1;display:grid;place-items:center;z-index:3;background:transparent}
 nav img {width:76%;height:auto}
+@media(min-width:761px){
+ .calendar {font-size:clamp(24px,min(3.2vw,5vh),72px)}
+}
 @media(max-width:760px){
  main {display:block}
  .moment {position:static;height:auto;padding:62px 0 32px}
