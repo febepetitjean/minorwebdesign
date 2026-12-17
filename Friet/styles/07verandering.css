@@ -1,0 +1,168 @@
+    * {
+        box-sizing: border-box
+    }
+
+    :root {
+        --red: #ee2f4e;
+        --gold: #ffda65
+    }
+
+    body {
+        margin: 0;
+        background: var(--red);
+        font-family: "Avenir Next", Arial, sans-serif;
+        color: white
+    }
+
+    main {
+        display: block;
+        min-height: 100vh
+    }
+
+    .moment {
+        padding-top: clamp(96px, 18svh, 240px);
+        display: grid;
+        place-items: center
+    }
+
+    time {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: calc(6vh + 32px);
+        color: white
+    }
+
+    #clock {
+        overflow: hidden;
+        width: min(92vw, 245vh);
+        height: auto;
+        display: block
+    }
+
+    .calendar {
+        font-weight: 750;
+        text-transform: uppercase;
+        text-align: center;
+        font-size: clamp(14px, min(4.65vw, 2.4vh), 32px);
+        letter-spacing: .015em
+    }
+
+    .places {
+        background: var(--red);
+        padding: 72px 7vw 52px;
+        margin: auto;
+        max-width: 1280px
+    }
+
+    h1 {
+        font-size: clamp(32px, 3vw, 72px);
+        line-height: 1.04;
+        letter-spacing: -.055em;
+        margin: 0 0 .5em;
+        font-weight: 850
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0
+    }
+
+    li {
+        border-top: 1px solid #ffffff65
+    }
+
+    li:last-child {
+        border-bottom: 1px solid #ffffff65
+    }
+
+    li a {
+        display: grid;
+        gap: 5px;
+        padding: clamp(16px, 2.4vh, 30px) 0;
+        color: white;
+        text-decoration: none
+    }
+
+    strong {
+        color: var(--gold);
+        font-size: clamp(22px, 2.05vw, 38px);
+        letter-spacing: -.035em;
+        line-height: 1.12
+    }
+
+    small,
+    #status {
+        font-size: clamp(15px, 1.12vw, 20px);
+        line-height: 1.4
+    }
+
+    #status:empty {
+        display: none
+    }
+
+    li a:is(:hover, :focus-visible) strong {
+        color: white;
+        text-decoration: underline;
+        text-underline-offset: .15em
+    }
+
+
+    nav a {
+        position: fixed;
+        top: max(14px, env(safe-area-inset-top));
+        right: 18px;
+        width: clamp(54px, 5vw, 76px);
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        z-index: 3;
+        background: transparent
+    }
+
+    nav img {
+        width: 76%;
+        height: auto
+    }
+
+    @media(min-width:761px) {
+
+        .calendar {
+            font-size: clamp(24px, min(3.2vw, 5vh), 72px)
+        }
+    }
+
+    @media(max-width:760px) {
+        main {
+            display: block
+        }
+
+        .moment {
+            position: static;
+            height: auto;
+            padding: 104px 0 0
+        }
+
+        time {
+            gap: 72px
+        }
+
+        #clock {
+            width: min(95vw, 150svh)
+        }
+
+        .places {
+            padding: 56px 7vw 52px;
+            min-height: 42svh
+        }
+
+        h1 {
+            font-size: clamp(26px, 7.5vw, 39px)
+        }
+
+        nav a {
+            right: 10px;
+            top: 10px
+        }
+    }
