@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="nl-BE">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fries Friday — Bestelling van de dag</title>
+<link rel="stylesheet" href="../styles/01hetscherm.css">
+
+<nav aria-label="Fries Friday-edities">
+  <a class="home" href="../index.html" aria-label="Terug naar de homepage"><img alt=""
+      src="data:image/webp;base64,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"></a>
+</nav>
+<main tabindex="0" role="button"
+  aria-label="Blijf anderhalve seconde stilstaan of houd ingedrukt. Met Enter kies je de snack in het midden.">
+  <div id="wall" aria-hidden="true">
+    <div style="--time:65s">curryworst curryworst speciaal lange hamburger lange hamburger speciaal viandel viandel
+      speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode cervela witte cervela
+      lookworst saté kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly
+      mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets
+      chicken fingers chicken wings bicky burger bicky cheese bicky chicken bicky crispy bicky rib curryworst curryworst
+      speciaal lange hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano
+      kipcorn cervela cervela speciaal rode cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté
+      brochette kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket
+      vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky
+      cheese bicky chicken bicky crispy bicky rib </div>
+    <div style="--time:66s">ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet
+      mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken
+      fingers chicken wings bicky burger bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie
+      hamburger cheeseburger kipburger visburger ribster ribburger loempia miniloempia kiploempia bamischijf nasischijf
+      kaassoufflé lucifer pikanto ragoezi sito stick taco ardeense saté brochette kipbrochette zigeunerstick berenpoot
+      berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen
+      kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky cheese bicky chicken bicky crispy bicky
+      rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger ribster ribburger loempia miniloempia
+      kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco </div>
+    <div style="--time:67s">bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie hamburger
+      cheeseburger kipburger visburger ribster ribburger loempia miniloempia kiploempia bamischijf nasischijf
+      kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst boulette gehaktbal gehaktstaaf
+      frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks ajuinringen
+      calamares scampi fishsticks mini mexicano bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky
+      veggie hamburger cheeseburger kipburger visburger ribster ribburger loempia miniloempia kiploempia bamischijf
+      nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst boulette gehaktbal
+      gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks
+      ajuinringen calamares scampi fishsticks mini mexicano </div>
+    <div style="--time:68s">pikanto ragoezi sito stick taco krokidel smulrol braadworst boulette gehaktbal gehaktstaaf
+      frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks ajuinringen
+      calamares scampi fishsticks mini mexicano mini curryworst mini viandel mini bouletjes mini loempia's mini snacks
+      bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal lange hamburger lange hamburger
+      speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano pikanto ragoezi sito stick taco krokidel
+      smulrol braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies
+      aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini
+      curryworst mini viandel mini bouletjes mini loempia's mini snacks bittergarnituur julientje rombautje mitraillette
+      curryworst curryworst speciaal lange hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet
+      speciaal sito mexicano </div>
+    <div style="--time:69s">calamares scampi fishsticks mini mexicano mini curryworst mini viandel mini bouletjes mini
+      loempia's mini snacks bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal lange
+      hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela
+      cervela speciaal rode cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté brochette
+      kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket calamares scampi
+      fishsticks mini mexicano mini curryworst mini viandel mini bouletjes mini loempia's mini snacks bittergarnituur
+      julientje rombautje mitraillette curryworst curryworst speciaal lange hamburger lange hamburger speciaal viandel
+      viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode cervela witte cervela
+      lookworst saté kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly
+      mammoet mammoet speciaal kaaskroket </div>
+    <div style="--time:70s">boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode cervela witte
+      cervela lookworst saté kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap
+      grizzly mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes
+      kipnuggets chicken fingers chicken wings bicky burger bicky cheese bicky chicken bicky crispy bicky rib bicky
+      royal bicky veggie hamburger cheeseburger kipburger visburger boulet boulet speciaal sito mexicano kipcorn cervela
+      cervela speciaal rode cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté brochette
+      kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket
+      vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky
+      cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger
+    </div>
+    <div style="--time:71s">grizzly mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket
+      bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky cheese bicky chicken bicky
+      crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger ribster ribburger loempia
+      miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol
+      braadworst boulette gehaktbal gehaktstaaf grizzly mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket
+      goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky cheese bicky
+      chicken bicky crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger ribster
+      ribburger loempia miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco
+      krokidel smulrol braadworst boulette gehaktbal gehaktstaaf </div>
+    <div style="--time:72s">hamburger cheeseburger kipburger visburger ribster ribburger loempia miniloempia kiploempia
+      bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst boulette
+      gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes
+      mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini curryworst mini viandel mini bouletjes
+      mini loempia's mini snacks bittergarnituur hamburger cheeseburger kipburger visburger ribster ribburger loempia
+      miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol
+      braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten
+      kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini curryworst mini viandel
+      mini bouletjes mini loempia's mini snacks bittergarnituur </div>
+    <div style="--time:73s">braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies
+      aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini
+      curryworst mini viandel mini bouletjes mini loempia's mini snacks bittergarnituur julientje rombautje mitraillette
+      curryworst curryworst speciaal lange hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet
+      speciaal sito mexicano kipcorn cervela cervela speciaal rode cervela witte cervela lookworst braadworst boulette
+      gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes
+      mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini curryworst mini viandel mini bouletjes
+      mini loempia's mini snacks bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal lange
+      hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela
+      cervela speciaal rode cervela witte cervela lookworst </div>
+    <div style="--time:74s">mini bouletjes mini loempia's mini snacks bittergarnituur julientje rombautje mitraillette
+      curryworst curryworst speciaal lange hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet
+      speciaal sito mexicano kipcorn cervela cervela speciaal rode cervela witte cervela lookworst saté kipsaté
+      kalkoensaté ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal
+      kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets mini bouletjes mini
+      loempia's mini snacks bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal lange
+      hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela
+      cervela speciaal rode cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté brochette
+      kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket
+      vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets </div>
+    <div style="--time:75s">cervela speciaal rode cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté
+      brochette kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket
+      vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky
+      cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger
+      ribster ribburger loempia miniloempia kiploempia bamischijf cervela speciaal rode cervela witte cervela lookworst
+      saté kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet
+      mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken
+      fingers chicken wings bicky burger bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie
+      hamburger cheeseburger kipburger visburger ribster ribburger loempia miniloempia kiploempia bamischijf </div>
+    <div style="--time:76s">goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky
+      burger bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger
+      visburger ribster ribburger loempia miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto
+      ragoezi sito stick taco krokidel smulrol braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst
+      vleessaté minisaté kipspies aardappelkroketten goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers
+      chicken wings bicky burger bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie hamburger
+      cheeseburger kipburger visburger ribster ribburger loempia miniloempia kiploempia bamischijf nasischijf
+      kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst boulette gehaktbal gehaktstaaf
+      frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten </div>
+    <div style="--time:77s">loempia miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi
+      sito stick taco krokidel smulrol braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté
+      minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks mini
+      mexicano mini curryworst mini viandel mini bouletjes mini loempia's mini snacks bittergarnituur julientje
+      rombautje mitraillette curryworst curryworst speciaal lange hamburger loempia miniloempia kiploempia bamischijf
+      nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst boulette gehaktbal
+      gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks
+      ajuinringen calamares scampi fishsticks mini mexicano mini curryworst mini viandel mini bouletjes mini loempia's
+      mini snacks bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal lange hamburger </div>
+    <div style="--time:78s">vleessaté minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks ajuinringen
+      calamares scampi fishsticks mini mexicano mini curryworst mini viandel mini bouletjes mini loempia's mini snacks
+      bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal lange hamburger lange hamburger
+      speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode
+      cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté brochette kipbrochette vleessaté minisaté
+      kipspies aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini
+      curryworst mini viandel mini bouletjes mini loempia's mini snacks bittergarnituur julientje rombautje mitraillette
+      curryworst curryworst speciaal lange hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet
+      speciaal sito mexicano kipcorn cervela cervela speciaal rode cervela witte cervela lookworst saté kipsaté
+      kalkoensaté ardeense saté brochette kipbrochette </div>
+    <div style="--time:79s">mitraillette curryworst curryworst speciaal lange hamburger lange hamburger speciaal viandel
+      viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode cervela witte cervela
+      lookworst saté kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly
+      mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets
+      chicken fingers chicken wings bicky burger bicky cheese bicky chicken bicky crispy mitraillette curryworst
+      curryworst speciaal lange hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet speciaal sito
+      mexicano kipcorn cervela cervela speciaal rode cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense
+      saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket
+      garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky
+      burger bicky cheese bicky chicken bicky crispy </div>
+    <div style="--time:80s">kalkoensaté ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly
+      mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets
+      chicken fingers chicken wings bicky burger bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky
+      veggie hamburger cheeseburger kipburger visburger ribster ribburger loempia miniloempia kiploempia bamischijf
+      nasischijf kaassoufflé lucifer pikanto ragoezi sito stick kalkoensaté ardeense saté brochette kipbrochette
+      zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket
+      goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky cheese bicky
+      chicken bicky crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger ribster
+      ribburger loempia miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito stick
+    </div>
+    <div style="--time:81s">bicky burger bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie
+      hamburger cheeseburger kipburger visburger ribster ribburger loempia miniloempia kiploempia bamischijf nasischijf
+      kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst boulette gehaktbal gehaktstaaf
+      frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks ajuinringen
+      calamares scampi fishsticks bicky burger bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky
+      veggie hamburger cheeseburger kipburger visburger ribster ribburger loempia miniloempia kiploempia bamischijf
+      nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst boulette gehaktbal
+      gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks
+      ajuinringen calamares scampi fishsticks </div>
+    <div style="--time:82s">lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst boulette gehaktbal
+      gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks
+      ajuinringen calamares scampi fishsticks mini mexicano mini curryworst mini viandel mini bouletjes mini loempia's
+      mini snacks bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal lange hamburger lange
+      hamburger speciaal viandel viandel speciaal boulet boulet speciaal sito lucifer pikanto ragoezi sito stick taco
+      krokidel smulrol braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies
+      aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini
+      curryworst mini viandel mini bouletjes mini loempia's mini snacks bittergarnituur julientje rombautje mitraillette
+      curryworst curryworst speciaal lange hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet
+      speciaal sito </div>
+    <div style="--time:83s">ajuinringen calamares scampi fishsticks mini mexicano mini curryworst mini viandel mini
+      bouletjes mini loempia's mini snacks bittergarnituur julientje rombautje mitraillette curryworst curryworst
+      speciaal lange hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano
+      kipcorn cervela cervela speciaal rode cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté
+      brochette kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal ajuinringen calamares
+      scampi fishsticks mini mexicano mini curryworst mini viandel mini bouletjes mini loempia's mini snacks
+      bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal lange hamburger lange hamburger
+      speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode
+      cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick
+      berenpoot berenhap grizzly mammoet mammoet speciaal </div>
+    <div style="--time:65s">viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode
+      cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick
+      berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket
+      bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky cheese bicky chicken bicky
+      crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger viandel speciaal boulet boulet speciaal
+      sito mexicano kipcorn cervela cervela speciaal rode cervela witte cervela lookworst saté kipsaté kalkoensaté
+      ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket
+      garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky
+      burger bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger
+    </div>
+    <div style="--time:66s">berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket
+      bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky cheese bicky chicken bicky
+      crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger ribster ribburger loempia
+      miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol
+      braadworst boulette gehaktbal berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket
+      goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky cheese bicky
+      chicken bicky crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger ribster
+      ribburger loempia miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco
+      krokidel smulrol braadworst boulette gehaktbal </div>
+    <div style="--time:67s">bicky veggie hamburger cheeseburger kipburger visburger ribster ribburger loempia
+      miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol
+      braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten
+      kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini curryworst mini viandel
+      mini bouletjes mini loempia's mini snacks bicky veggie hamburger cheeseburger kipburger visburger ribster
+      ribburger loempia miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco
+      krokidel smulrol braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies
+      aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini
+      curryworst mini viandel mini bouletjes mini loempia's mini snacks </div>
+    <div style="--time:68s">smulrol braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté
+      kipspies aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini
+      curryworst mini viandel mini bouletjes mini loempia's mini snacks bittergarnituur julientje rombautje mitraillette
+      curryworst curryworst speciaal lange hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet
+      speciaal sito mexicano kipcorn cervela cervela speciaal rode cervela witte cervela smulrol braadworst boulette
+      gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes
+      mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini curryworst mini viandel mini bouletjes
+      mini loempia's mini snacks bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal lange
+      hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela
+      cervela speciaal rode cervela witte cervela </div>
+    <div style="--time:69s">mini viandel mini bouletjes mini loempia's mini snacks bittergarnituur julientje rombautje
+      mitraillette curryworst curryworst speciaal lange hamburger lange hamburger speciaal viandel viandel speciaal
+      boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode cervela witte cervela lookworst saté
+      kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet
+      speciaal kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes mini viandel mini bouletjes
+      mini loempia's mini snacks bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal lange
+      hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela
+      cervela speciaal rode cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté brochette
+      kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket
+      vleeskroket goulashkroket bitterballen kippenboutjes </div>
+    <div style="--time:70s">cervela cervela speciaal rode cervela witte cervela lookworst saté kipsaté kalkoensaté
+      ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket
+      garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky
+      burger bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger
+      visburger ribster ribburger loempia miniloempia kiploempia cervela cervela speciaal rode cervela witte cervela
+      lookworst saté kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly
+      mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets
+      chicken fingers chicken wings bicky burger bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky
+      veggie hamburger cheeseburger kipburger visburger ribster ribburger loempia miniloempia kiploempia </div>
+    <div style="--time:71s">vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken
+      wings bicky burger bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie hamburger
+      cheeseburger kipburger visburger ribster ribburger loempia miniloempia kiploempia bamischijf nasischijf
+      kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst boulette gehaktbal gehaktstaaf
+      frikandel paardenworst vleessaté minisaté kipspies vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets
+      chicken fingers chicken wings bicky burger bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky
+      veggie hamburger cheeseburger kipburger visburger ribster ribburger loempia miniloempia kiploempia bamischijf
+      nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst boulette gehaktbal
+      gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies </div>
+    <div style="--time:72s">ribburger loempia miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto
+      ragoezi sito stick taco krokidel smulrol braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst
+      vleessaté minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks
+      mini mexicano mini curryworst mini viandel mini bouletjes mini loempia's mini snacks bittergarnituur julientje
+      rombautje mitraillette curryworst curryworst speciaal ribburger loempia miniloempia kiploempia bamischijf
+      nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst boulette gehaktbal
+      gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks
+      ajuinringen calamares scampi fishsticks mini mexicano mini curryworst mini viandel mini bouletjes mini loempia's
+      mini snacks bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal </div>
+    <div style="--time:73s">paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks
+      ajuinringen calamares scampi fishsticks mini mexicano mini curryworst mini viandel mini bouletjes mini loempia's
+      mini snacks bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal lange hamburger lange
+      hamburger speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal
+      rode cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté brochette paardenworst vleessaté
+      minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks mini
+      mexicano mini curryworst mini viandel mini bouletjes mini loempia's mini snacks bittergarnituur julientje
+      rombautje mitraillette curryworst curryworst speciaal lange hamburger lange hamburger speciaal viandel viandel
+      speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode cervela witte cervela
+      lookworst saté kipsaté kalkoensaté ardeense saté brochette </div>
+    <div style="--time:74s">rombautje mitraillette curryworst curryworst speciaal lange hamburger lange hamburger
+      speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode
+      cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick
+      berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket
+      bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky cheese bicky chicken
+      rombautje mitraillette curryworst curryworst speciaal lange hamburger lange hamburger speciaal viandel viandel
+      speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode cervela witte cervela
+      lookworst saté kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly
+      mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets
+      chicken fingers chicken wings bicky burger bicky cheese bicky chicken </div>
+    <div style="--time:75s">kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap
+      grizzly mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes
+      kipnuggets chicken fingers chicken wings bicky burger bicky cheese bicky chicken bicky crispy bicky rib bicky
+      royal bicky veggie hamburger cheeseburger kipburger visburger ribster ribburger loempia miniloempia kiploempia
+      bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi kipsaté kalkoensaté ardeense saté brochette kipbrochette
+      zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket
+      goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky cheese bicky
+      chicken bicky crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger ribster
+      ribburger loempia miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi </div>
+    <div style="--time:76s">chicken wings bicky burger bicky cheese bicky chicken bicky crispy bicky rib bicky royal
+      bicky veggie hamburger cheeseburger kipburger visburger ribster ribburger loempia miniloempia kiploempia
+      bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst boulette
+      gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes
+      mozzarellasticks ajuinringen calamares scampi chicken wings bicky burger bicky cheese bicky chicken bicky crispy
+      bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger ribster ribburger loempia
+      miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol
+      braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten
+      kaashapjes mozzarellasticks ajuinringen calamares scampi </div>
+    <div style="--time:77s">kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst boulette
+      gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes
+      mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini curryworst mini viandel mini bouletjes
+      mini loempia's mini snacks bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal lange
+      hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet speciaal kaassoufflé lucifer pikanto
+      ragoezi sito stick taco krokidel smulrol braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst
+      vleessaté minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks
+      mini mexicano mini curryworst mini viandel mini bouletjes mini loempia's mini snacks bittergarnituur julientje
+      rombautje mitraillette curryworst curryworst speciaal lange hamburger lange hamburger speciaal viandel viandel
+      speciaal boulet boulet speciaal </div>
+    <div style="--time:78s">mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini curryworst mini
+      viandel mini bouletjes mini loempia's mini snacks bittergarnituur julientje rombautje mitraillette curryworst
+      curryworst speciaal lange hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet speciaal sito
+      mexicano kipcorn cervela cervela speciaal rode cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense
+      saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mozzarellasticks ajuinringen
+      calamares scampi fishsticks mini mexicano mini curryworst mini viandel mini bouletjes mini loempia's mini snacks
+      bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal lange hamburger lange hamburger
+      speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode
+      cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick
+      berenpoot berenhap grizzly mammoet </div>
+    <div style="--time:79s">viandel viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela
+      speciaal rode cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté brochette kipbrochette
+      zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket
+      goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky cheese bicky
+      chicken bicky crispy bicky rib bicky royal bicky veggie hamburger cheeseburger viandel viandel speciaal boulet
+      boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode cervela witte cervela lookworst saté kipsaté
+      kalkoensaté ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal
+      kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken
+      wings bicky burger bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie hamburger
+      cheeseburger </div>
+    <div style="--time:80s">berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket
+      goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky cheese bicky
+      chicken bicky crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger ribster
+      ribburger loempia miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco
+      krokidel smulrol braadworst boulette berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket
+      vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky
+      cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger
+      ribster ribburger loempia miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito
+      stick taco krokidel smulrol braadworst boulette </div>
+    <div style="--time:81s">bicky royal bicky veggie hamburger cheeseburger kipburger visburger ribster ribburger
+      loempia miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel
+      smulrol braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies
+      aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini
+      curryworst mini viandel mini bouletjes mini loempia's bicky royal bicky veggie hamburger cheeseburger kipburger
+      visburger ribster ribburger loempia miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto
+      ragoezi sito stick taco krokidel smulrol braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst
+      vleessaté minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks
+      mini mexicano mini curryworst mini viandel mini bouletjes mini loempia's </div>
+    <div style="--time:82s">krokidel smulrol braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté
+      minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks mini
+      mexicano mini curryworst mini viandel mini bouletjes mini loempia's mini snacks bittergarnituur julientje
+      rombautje mitraillette curryworst curryworst speciaal lange hamburger lange hamburger speciaal viandel viandel
+      speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode cervela krokidel smulrol
+      braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten
+      kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini curryworst mini viandel
+      mini bouletjes mini loempia's mini snacks bittergarnituur julientje rombautje mitraillette curryworst curryworst
+      speciaal lange hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano
+      kipcorn cervela cervela speciaal rode cervela </div>
+    <div style="--time:83s">mini curryworst mini viandel mini bouletjes mini loempia's mini snacks bittergarnituur
+      julientje rombautje mitraillette curryworst curryworst speciaal lange hamburger lange hamburger speciaal viandel
+      viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode cervela witte cervela
+      lookworst saté kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly
+      mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen mini curryworst mini
+      viandel mini bouletjes mini loempia's mini snacks bittergarnituur julientje rombautje mitraillette curryworst
+      curryworst speciaal lange hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet speciaal sito
+      mexicano kipcorn cervela cervela speciaal rode cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense
+      saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket
+      garnaalkroket vleeskroket goulashkroket bitterballen </div>
+    <div style="--time:65s">kipcorn cervela cervela speciaal rode cervela witte cervela lookworst saté kipsaté
+      kalkoensaté ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal
+      kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken
+      wings bicky burger bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie hamburger
+      cheeseburger kipburger visburger ribster ribburger loempia miniloempia kipcorn cervela cervela speciaal rode
+      cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick
+      berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket
+      bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky cheese bicky chicken bicky
+      crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger ribster ribburger loempia
+      miniloempia </div>
+    <div style="--time:66s">garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken
+      fingers chicken wings bicky burger bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie
+      hamburger cheeseburger kipburger visburger ribster ribburger loempia miniloempia kiploempia bamischijf nasischijf
+      kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst boulette gehaktbal gehaktstaaf
+      frikandel paardenworst vleessaté minisaté garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes
+      kipnuggets chicken fingers chicken wings bicky burger bicky cheese bicky chicken bicky crispy bicky rib bicky
+      royal bicky veggie hamburger cheeseburger kipburger visburger ribster ribburger loempia miniloempia kiploempia
+      bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst boulette
+      gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté </div>
+    <div style="--time:67s">ribster ribburger loempia miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer
+      pikanto ragoezi sito stick taco krokidel smulrol braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst
+      vleessaté minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks
+      mini mexicano mini curryworst mini viandel mini bouletjes mini loempia's mini snacks bittergarnituur julientje
+      rombautje mitraillette curryworst ribster ribburger loempia miniloempia kiploempia bamischijf nasischijf
+      kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst boulette gehaktbal gehaktstaaf
+      frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks ajuinringen
+      calamares scampi fishsticks mini mexicano mini curryworst mini viandel mini bouletjes mini loempia's mini snacks
+      bittergarnituur julientje rombautje mitraillette curryworst </div>
+    <div style="--time:68s">frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes
+      mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini curryworst mini viandel mini bouletjes
+      mini loempia's mini snacks bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal lange
+      hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela
+      cervela speciaal rode cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté frikandel
+      paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares
+      scampi fishsticks mini mexicano mini curryworst mini viandel mini bouletjes mini loempia's mini snacks
+      bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal lange hamburger lange hamburger
+      speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode
+      cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté </div>
+    <div style="--time:69s">julientje rombautje mitraillette curryworst curryworst speciaal lange hamburger lange
+      hamburger speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal
+      rode cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick
+      berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket
+      bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky cheese julientje rombautje
+      mitraillette curryworst curryworst speciaal lange hamburger lange hamburger speciaal viandel viandel speciaal
+      boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode cervela witte cervela lookworst saté
+      kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet
+      speciaal kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers
+      chicken wings bicky burger bicky cheese </div>
+    <div style="--time:70s">saté kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick berenpoot
+      berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen
+      kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky cheese bicky chicken bicky crispy bicky
+      rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger ribster ribburger loempia miniloempia
+      kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto saté kipsaté kalkoensaté ardeense saté brochette
+      kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket
+      vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky
+      cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger
+      ribster ribburger loempia miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto </div>
+    <div style="--time:71s">chicken fingers chicken wings bicky burger bicky cheese bicky chicken bicky crispy bicky rib
+      bicky royal bicky veggie hamburger cheeseburger kipburger visburger ribster ribburger loempia miniloempia
+      kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst
+      boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes
+      mozzarellasticks ajuinringen calamares chicken fingers chicken wings bicky burger bicky cheese bicky chicken bicky
+      crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger ribster ribburger loempia
+      miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol
+      braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten
+      kaashapjes mozzarellasticks ajuinringen calamares </div>
+    <div style="--time:72s">nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst
+      boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes
+      mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini curryworst mini viandel mini bouletjes
+      mini loempia's mini snacks bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal lange
+      hamburger lange hamburger speciaal viandel viandel speciaal boulet nasischijf kaassoufflé lucifer pikanto ragoezi
+      sito stick taco krokidel smulrol braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté
+      minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks mini
+      mexicano mini curryworst mini viandel mini bouletjes mini loempia's mini snacks bittergarnituur julientje
+      rombautje mitraillette curryworst curryworst speciaal lange hamburger lange hamburger speciaal viandel viandel
+      speciaal boulet </div>
+    <div style="--time:73s">kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini
+      curryworst mini viandel mini bouletjes mini loempia's mini snacks bittergarnituur julientje rombautje mitraillette
+      curryworst curryworst speciaal lange hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet
+      speciaal sito mexicano kipcorn cervela cervela speciaal rode cervela witte cervela lookworst saté kipsaté
+      kalkoensaté ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly kaashapjes
+      mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini curryworst mini viandel mini bouletjes
+      mini loempia's mini snacks bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal lange
+      hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela
+      cervela speciaal rode cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté brochette
+      kipbrochette zigeunerstick berenpoot berenhap grizzly </div>
+    <div style="--time:74s">lange hamburger speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano
+      kipcorn cervela cervela speciaal rode cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté
+      brochette kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket
+      vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky
+      cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie hamburger lange hamburger speciaal viandel
+      viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode cervela witte cervela
+      lookworst saté kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly
+      mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets
+      chicken fingers chicken wings bicky burger bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky
+      veggie hamburger </div>
+    <div style="--time:75s">zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket
+      vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky
+      cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger
+      ribster ribburger loempia miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito
+      stick taco krokidel smulrol braadworst zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal
+      kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken
+      wings bicky burger bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie hamburger
+      cheeseburger kipburger visburger ribster ribburger loempia miniloempia kiploempia bamischijf nasischijf
+      kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst </div>
+    <div style="--time:76s">bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger ribster
+      ribburger loempia miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco
+      krokidel smulrol braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies
+      aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini
+      curryworst mini viandel mini bouletjes bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger
+      visburger ribster ribburger loempia miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto
+      ragoezi sito stick taco krokidel smulrol braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst
+      vleessaté minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks
+      mini mexicano mini curryworst mini viandel mini bouletjes </div>
+    <div style="--time:77s">taco krokidel smulrol braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst
+      vleessaté minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks
+      mini mexicano mini curryworst mini viandel mini bouletjes mini loempia's mini snacks bittergarnituur julientje
+      rombautje mitraillette curryworst curryworst speciaal lange hamburger lange hamburger speciaal viandel viandel
+      speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal taco krokidel smulrol braadworst
+      boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes
+      mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini curryworst mini viandel mini bouletjes
+      mini loempia's mini snacks bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal lange
+      hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela
+      cervela speciaal </div>
+    <div style="--time:78s">mini mexicano mini curryworst mini viandel mini bouletjes mini loempia's mini snacks
+      bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal lange hamburger lange hamburger
+      speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode
+      cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick
+      berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket mini
+      mexicano mini curryworst mini viandel mini bouletjes mini loempia's mini snacks bittergarnituur julientje
+      rombautje mitraillette curryworst curryworst speciaal lange hamburger lange hamburger speciaal viandel viandel
+      speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode cervela witte cervela
+      lookworst saté kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly
+      mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket </div>
+    <div style="--time:79s">mexicano kipcorn cervela cervela speciaal rode cervela witte cervela lookworst saté kipsaté
+      kalkoensaté ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal
+      kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken
+      wings bicky burger bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie hamburger
+      cheeseburger kipburger visburger ribster ribburger loempia mexicano kipcorn cervela cervela speciaal rode cervela
+      witte cervela lookworst saté kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick berenpoot
+      berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen
+      kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky cheese bicky chicken bicky crispy bicky
+      rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger ribster ribburger loempia </div>
+    <div style="--time:80s">kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets
+      chicken fingers chicken wings bicky burger bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky
+      veggie hamburger cheeseburger kipburger visburger ribster ribburger loempia miniloempia kiploempia bamischijf
+      nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst boulette gehaktbal
+      gehaktstaaf frikandel paardenworst vleessaté kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen
+      kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky cheese bicky chicken bicky crispy bicky
+      rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger ribster ribburger loempia miniloempia
+      kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst
+      boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté </div>
+    <div style="--time:81s">visburger ribster ribburger loempia miniloempia kiploempia bamischijf nasischijf kaassoufflé
+      lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst boulette gehaktbal gehaktstaaf frikandel
+      paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares
+      scampi fishsticks mini mexicano mini curryworst mini viandel mini bouletjes mini loempia's mini snacks
+      bittergarnituur julientje rombautje mitraillette visburger ribster ribburger loempia miniloempia kiploempia
+      bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst boulette
+      gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes
+      mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini curryworst mini viandel mini bouletjes
+      mini loempia's mini snacks bittergarnituur julientje rombautje mitraillette </div>
+    <div style="--time:82s">gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes
+      mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini curryworst mini viandel mini bouletjes
+      mini loempia's mini snacks bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal lange
+      hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela
+      cervela speciaal rode cervela witte cervela lookworst saté kipsaté kalkoensaté gehaktstaaf frikandel paardenworst
+      vleessaté minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks
+      mini mexicano mini curryworst mini viandel mini bouletjes mini loempia's mini snacks bittergarnituur julientje
+      rombautje mitraillette curryworst curryworst speciaal lange hamburger lange hamburger speciaal viandel viandel
+      speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode cervela witte cervela
+      lookworst saté kipsaté kalkoensaté </div>
+    <div style="--time:83s">bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal lange
+      hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela
+      cervela speciaal rode cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté brochette
+      kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket
+      vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger
+      bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal lange hamburger lange hamburger
+      speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode
+      cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick
+      berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket
+      bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger </div>
+    <div style="--time:65s">lookworst saté kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick
+      berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket
+      bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky cheese bicky chicken bicky
+      crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger ribster ribburger loempia
+      miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer lookworst saté kipsaté kalkoensaté ardeense saté
+      brochette kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket
+      vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky
+      cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger
+      ribster ribburger loempia miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer </div>
+    <div style="--time:66s">kipnuggets chicken fingers chicken wings bicky burger bicky cheese bicky chicken bicky
+      crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger ribster ribburger loempia
+      miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol
+      braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten
+      kaashapjes mozzarellasticks ajuinringen kipnuggets chicken fingers chicken wings bicky burger bicky cheese bicky
+      chicken bicky crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger ribster
+      ribburger loempia miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco
+      krokidel smulrol braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies
+      aardappelkroketten kaashapjes mozzarellasticks ajuinringen </div>
+    <div style="--time:67s">bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol
+      braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté kipspies aardappelkroketten
+      kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini curryworst mini viandel
+      mini bouletjes mini loempia's mini snacks bittergarnituur julientje rombautje mitraillette curryworst curryworst
+      speciaal lange hamburger lange hamburger speciaal viandel viandel speciaal bamischijf nasischijf kaassoufflé
+      lucifer pikanto ragoezi sito stick taco krokidel smulrol braadworst boulette gehaktbal gehaktstaaf frikandel
+      paardenworst vleessaté minisaté kipspies aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares
+      scampi fishsticks mini mexicano mini curryworst mini viandel mini bouletjes mini loempia's mini snacks
+      bittergarnituur julientje rombautje mitraillette curryworst curryworst speciaal lange hamburger lange hamburger
+      speciaal viandel viandel speciaal </div>
+    <div style="--time:68s">aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks mini
+      mexicano mini curryworst mini viandel mini bouletjes mini loempia's mini snacks bittergarnituur julientje
+      rombautje mitraillette curryworst curryworst speciaal lange hamburger lange hamburger speciaal viandel viandel
+      speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode cervela witte cervela
+      lookworst saté kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap
+      aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini
+      curryworst mini viandel mini bouletjes mini loempia's mini snacks bittergarnituur julientje rombautje mitraillette
+      curryworst curryworst speciaal lange hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet
+      speciaal sito mexicano kipcorn cervela cervela speciaal rode cervela witte cervela lookworst saté kipsaté
+      kalkoensaté ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap </div>
+    <div style="--time:69s">lange hamburger lange hamburger speciaal viandel viandel speciaal boulet boulet speciaal
+      sito mexicano kipcorn cervela cervela speciaal rode cervela witte cervela lookworst saté kipsaté kalkoensaté
+      ardeense saté brochette kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket
+      garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky
+      burger bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie lange hamburger lange hamburger
+      speciaal viandel viandel speciaal boulet boulet speciaal sito mexicano kipcorn cervela cervela speciaal rode
+      cervela witte cervela lookworst saté kipsaté kalkoensaté ardeense saté brochette kipbrochette zigeunerstick
+      berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket garnaalkroket vleeskroket goulashkroket
+      bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky burger bicky cheese bicky chicken bicky
+      crispy bicky rib bicky royal bicky veggie </div>
+    <div style="--time:70s">kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet speciaal kaaskroket
+      garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers chicken wings bicky
+      burger bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger
+      visburger ribster ribburger loempia miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto
+      ragoezi sito stick taco krokidel smulrol kipbrochette zigeunerstick berenpoot berenhap grizzly mammoet mammoet
+      speciaal kaaskroket garnaalkroket vleeskroket goulashkroket bitterballen kippenboutjes kipnuggets chicken fingers
+      chicken wings bicky burger bicky cheese bicky chicken bicky crispy bicky rib bicky royal bicky veggie hamburger
+      cheeseburger kipburger visburger ribster ribburger loempia miniloempia kiploempia bamischijf nasischijf
+      kaassoufflé lucifer pikanto ragoezi sito stick taco krokidel smulrol </div>
+    <div style="--time:71s">bicky crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger
+      ribster ribburger loempia miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito
+      stick taco krokidel smulrol braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté
+      kipspies aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini
+      curryworst mini viandel bicky crispy bicky rib bicky royal bicky veggie hamburger cheeseburger kipburger visburger
+      ribster ribburger loempia miniloempia kiploempia bamischijf nasischijf kaassoufflé lucifer pikanto ragoezi sito
+      stick taco krokidel smulrol braadworst boulette gehaktbal gehaktstaaf frikandel paardenworst vleessaté minisaté
+      kipspies aardappelkroketten kaashapjes mozzarellasticks ajuinringen calamares scampi fishsticks mini mexicano mini
+      curryworst mini viandel </div>
+  </div>
+</main>
+<output><small>je bestelling van vandaag</small><strong></strong></output>
+
+<script src="../scripts/01hetscherm.js"></script>
+
+</html>
